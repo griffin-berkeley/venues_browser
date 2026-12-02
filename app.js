@@ -125,7 +125,12 @@ function renderEssay() {
       <div class="hot"><b>${pct(nOther, ITEMS.length)}</b><span>full collection now: ${nOther} of ${ITEMS.length}</span></div></div>`,
     confusion: () => { const M = E.confusion_matrix, L = M.labels;
       const hc = L.indexOf(M.highlight_col), last = M.rows.length - 1;
-      const cell = (v, r, c) => `<td class="${c === hc ? "col" + (r === 0 ? " top" : "") + (r === last ? " bot" : "") : ""}${v >= 0.5 ? " hi" : ""}" style="--v:${Math.round(v * 100)}%" title="${esc(L[r])} → ${esc(L[c])}: ${v.toFixed(2)}">${v ? v.toFixed(2) : "·"}</td>`;
+      // viridis-style ramp, recoloured to the site: dark blue -> blue -> teal -> site green -> yellow
+      const RAMP = [[0, [28, 43, 107]], [0.3, [53, 87, 230]], [0.55, [42, 150, 160]], [0.78, [47, 191, 138]], [1, [253, 231, 37]]];
+      const cmColor = v => { let k = 0; while (k < RAMP.length - 2 && v > RAMP[k + 1][0]) k++;
+        const [a0, c0] = RAMP[k], [a1, c1] = RAMP[k + 1], u = Math.min(1, Math.max(0, (v - a0) / (a1 - a0)));
+        return `rgb(${c0.map((x, j) => Math.round(x + (c1[j] - x) * u)).join(",")})`; };
+      const cell = (v, r, c) => `<td class="${c === hc ? "col" + (r === 0 ? " top" : "") + (r === last ? " bot" : "") : ""}" style="background:${cmColor(v)};color:${v >= 0.6 ? "#1c2b6b" : "#f3e468"}" title="${esc(L[r])} → ${esc(L[c])}: ${v.toFixed(2)}">${v ? v.toFixed(2) : "·"}</td>`;
       return `<div class="fig cm"><div class="cm-scroll"><table>
         <thead><tr><th class="ax">true ↓ / predicted →</th>${L.map((l, c) => `<th scope="col"${c === hc ? ' class="col-h"' : ""}><span>${esc(l)}</span></th>`).join("")}</tr></thead>
         <tbody>${M.rows.map((row, r) => `<tr><th scope="row">${esc(L[r])}</th>${row.map((v, c) => cell(v, r, c)).join("")}</tr>`).join("")}</tbody>
