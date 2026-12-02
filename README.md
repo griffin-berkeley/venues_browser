@@ -60,6 +60,7 @@ Every venue that is a business (clubs, bars, small rooms, theaters, event spaces
 |---|---|
 | `config.json` | site text, type cards (`typeCards.questions` can give each type a one-line prompt), map settings, facets, search fields, sort options, detail fields |
 | `app.js` | facet engine and UI |
+| `wave.js` | hero soundwave: bars react to cursor position and speed, click/tap sends a pulse; pauses off-screen, static under reduced motion |
 | `bm25.js` | BM25 search, identical to the course notebook (tokenizer `[a-z0-9]+(?:'[a-z]+)?`, `idf = log(N/df)`, k1=1.2, b=0.75; document = venue name + crawled text) |
 | `build_data.py` | spreadsheet + geocodes + status (+ crawled text) → `data/items.json` |
 | `geocode.py` | Nominatim lookup, 1 request/s, cached in `data/geocode_cache.json` |
