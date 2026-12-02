@@ -184,6 +184,7 @@
       "label": "Still open?",
       "order": [
         "No closure reports",
+        "Open (assumed)",
         "Closing or at risk",
         "Closed",
         "Renamed / now another venue",
