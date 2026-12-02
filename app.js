@@ -32,6 +32,7 @@ async function init() {
   INDEX = new BM25(ITEMS, CFG.searchFields);
   renderStatic();
   renderPredictions();
+  renderChats();
   readHash(); render();
   initMap();
   initCapSlider();
@@ -453,6 +454,37 @@ function renderDock(n) {
 }
 
 // ---------- detail ----------
+// ---------- text-message interludes between sections ----------
+// config.chats: [{ before: "<section id>", messages: [{ from: "me" | "them", text }] }]
+// Each one plays once when it scrolls into view: my bubble pops in, "Delivered" appears,
+// then the other person's typing dots show for a moment before their reply lands.
+function renderChats() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (CFG.chats || []).forEach((chat, n) => {
+    const before = document.getElementById(chat.before); if (!before) return;
+    const box = document.createElement("div");
+    box.className = "chat"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Text conversation");
+    box.innerHTML = `<div class="chat-thread">${chat.messages.map((m, k) =>
+      `${m.from === "them" ? `<div class="bubble typing them" data-k="${k}" aria-hidden="true"><i></i><i></i><i></i></div>` : ""}
+       <div class="bubble ${m.from === "me" ? "me" : "them"}" data-k="${k}">${esc(m.text)}</div>
+       ${m.from === "me" && (chat.messages[k + 1] || {}).from !== "me" ? `<div class="receipt" data-k="${k}">Delivered</div>` : ""}`).join("")}</div>`;
+    before.parentNode.insertBefore(box, before);
+    const steps = [...box.querySelectorAll(".bubble:not(.typing), .typing, .receipt")];
+    const show = el => el.classList.add("in"), hide = el => el.classList.remove("in");
+    if (reduce) { box.querySelectorAll(".bubble:not(.typing), .receipt").forEach(show); return; }
+    const play = () => {
+      let t = 250;
+      chat.messages.forEach((m, k) => {
+        const msg = box.querySelector(`.bubble:not(.typing)[data-k="${k}"]`), dots = box.querySelector(`.typing[data-k="${k}"]`), rc = box.querySelector(`.receipt[data-k="${k}"]`);
+        if (m.from === "them" && dots) { setTimeout(() => show(dots), t); t += 1300; setTimeout(() => { hide(dots); show(msg); }, t); }
+        else { setTimeout(() => show(msg), t); if (rc) setTimeout(() => show(rc), t + 450); t += rc ? 900 : 600; }
+        t += 500;
+      });
+    };
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { play(); o.disconnect(); } }, { threshold: 0.6 }).observe(box);
+  });
+}
+
 // ---------- 05: machine-labeled venues (types predicted by the HW3 classifier) ----------
 async function renderPredictions() {
   const P = CFG.predictions; if (!P || !$("#predictions")) return;

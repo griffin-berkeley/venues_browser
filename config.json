@@ -529,5 +529,20 @@
       "[Placeholder.] Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod."
     ],
     "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label."
-  }
+  },
+  "chats": [
+    {
+      "before": "types-section",
+      "messages": [
+        {
+          "from": "me",
+          "text": "I wanna go out"
+        },
+        {
+          "from": "them",
+          "text": "what do you wanna see?"
+        }
+      ]
+    }
+  ]
 }
