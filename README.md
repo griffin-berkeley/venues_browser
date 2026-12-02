@@ -41,7 +41,18 @@ python3 build_data.py                                   # -> data/items.json + d
 
 `build_data.py` drops exact-duplicate rows, treats a Sell Cap of 0 as unknown, maps each city to a region (`REGION` dict), and merges the geocode and status files. A venue with no status row is "Not yet checked"; one whose OSM feature carries a lifecycle tag (`disused:*`, `was:*`, `end_date`) is marked Closed with that source.
 
-The first-pass statuses marked `AI first pass - verify` came from a language model's general knowledge (as of mid-2026), not from a checked source. Verify them before relying on them.
+### How "Still open?" was checked (Dec 2026)
+
+Every venue that is a business (clubs, bars, small rooms, theaters, event spaces, galleries, shops) was checked against news coverage, the venue's own website text (from the crawl) and ticketing/listing sites. Each finding, its evidence and a source URL are in `data/raw/status_research.csv`; `data/raw/venue_status.csv` holds the resulting status per venue:
+
+| status | meaning |
+|---|---|
+| No closure reports | current shows/listings and no closure news; not a guarantee it is open |
+| Closing or at risk | announced closure, demolition/sale threat, or reopening after a closure |
+| Closed | news or the venue reports it closed (some rest only on listing sites; see the evidence) |
+| Renamed / now another venue | the same room operates under another name |
+| Unclear | conflicting or no coverage |
+| Not checked | parks, plazas, campuses, museums, stadiums, hotels, fraternities: not searched |
 
 ## Files
 

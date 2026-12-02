@@ -117,6 +117,10 @@
       "Still open?"
     ],
     [
+      "status_note",
+      "Status evidence"
+    ],
+    [
       "status_source",
       "Status source"
     ],
@@ -179,10 +183,14 @@
       "field": "status",
       "label": "Still open?",
       "order": [
-        "Open",
+        "No closure reports",
+        "Closing or at risk",
         "Closed",
-        "Not yet checked"
-      ]
+        "Renamed / now another venue",
+        "Unclear",
+        "Not checked"
+      ],
+      "description": "Checked Dec 2026 against news coverage, venue websites and listings. 'No closure reports' is not a guarantee it is open."
     },
     {
       "field": "website",

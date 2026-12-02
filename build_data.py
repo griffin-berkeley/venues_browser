@@ -107,7 +107,9 @@ for i, r in df.iterrows():
         getattr(gr, "geo_match", None), "City only")
     sr = status.get(r["Venue"].lower())
     if sr is not None and sr.status:
-        it["status"], it["status_source"] = sr.status, sr.status_source
+        it["status"] = sr.status
+        if sr.status_note: it["status_note"] = sr.status_note
+        if sr.status_source: it["status_source"] = sr.status_source
     elif gr is not None and osm_closed(gr.osm_tags, it["url"]):
         it["status"], it["status_source"] = "Closed", "OpenStreetMap lifecycle tag - verify"
     else:
@@ -123,7 +125,7 @@ json.dump(items, open(a.out, "w"), ensure_ascii=False, indent=1)
 # Enriched copy of the original spreadsheet with the new columns appended
 enr = df.copy()
 for col, key in [("Address", "address"), ("Latitude", "lat"), ("Longitude", "lon"),
-                 ("Location precision", "location_precision"), ("Still open?", "status"), ("Status source", "status_source")]:
+                 ("Location precision", "location_precision"), ("Still open?", "status"), ("Status evidence", "status_note"), ("Status source", "status_source")]:
     enr[col] = [it.get(key) for it in items]
 enr.to_excel(a.xlsx_out, index=False)
 print(f"wrote {a.xlsx_out}")

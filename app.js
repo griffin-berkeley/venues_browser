@@ -303,7 +303,7 @@ function renderResults(hits, scores) {
     const it = ITEMS[i], type = [...VALS[i][T.field]][0] || "";
     const capW = it.capacity ? Math.max(3, 100 * Math.log10(it.capacity) / lmax) : 0;
     const sn = snippetFor(it);
-    const status = it.status === "Closed" ? " · closed" : "";
+    const status = it.status === "Closed" ? " · closed" : it.status === "Closing or at risk" ? " · at risk" : "";
     return `<li><button class="vcard" data-i="${i}">
       <span class="stamp${T.residual.includes(type) ? " resid" : ""}">${esc(type)}${esc(status)}</span>
       <h4>${highlight(it.venue)}</h4>
