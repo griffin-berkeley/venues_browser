@@ -36,9 +36,9 @@ button,select,input{font:inherit;color:inherit}
 body{padding-left:var(--rail)}
 .stage{margin-left:calc(-1*max(4vw,16px))}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-.band{padding:85vh max(4vw,16px) 6vh;scroll-margin-top:-78vh}   /* the open top is where the dots reshape */
+.band{padding:14vh max(4vw,16px)}
 .band>.wrap,.hero>.panel{background:var(--paper);border:1px solid var(--line);padding:48px 44px 52px}
-@media (max-width:600px){.band{padding:70vh 12px 5vh;scroll-margin-top:-62vh}.band>.wrap,.hero>.panel{padding:28px 18px 32px}}
+@media (max-width:600px){.band{padding:9vh 12px}.band>.wrap,.hero>.panel{padding:28px 18px 32px}}
 
 /* type */
 .display{font-family:var(--display);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}

@@ -42,106 +42,25 @@
     const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
     const F = Math.max(FW, FH) * 0.85, CAM = 2.6;
     const paths = LEVELS.map(() => new Path2D());
-    if (!SHAPES) SHAPES = buildShapes();
-    const mt = SHAPES && !reduce ? morphTarget() : null, sh = mt && SHAPES[mt.id], w = sh ? mt.w : 0;
-    const railW = rail && rail.offsetWidth < rail.offsetHeight ? rail.offsetWidth * SCALE : 0;
-    const mcx = (railW + FW) / 2, mcy = FH / 2, S = Math.min(FW - railW, FH) * 0.4;
-    const swirl = Math.sin(Math.PI * w) * 0.9 * (1 - w * 0.5);   // the dots spiral in on their way to the picture
-    const cs = Math.cos(swirl), ss = Math.sin(swirl);
-    PTS.forEach((p, i) => {
+    for (const p of PTS) {
       const x = p.u * 1.7, z = p.v * 1.7, y = 0.14 * Math.sin(p.u * 3 + s * 0.002) * Math.cos(p.v * 2.5 + t * 0.0003);
       const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw;   // yaw
       const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;     // pitch
       const x3 = x1 * cr - y2 * sr, y3 = x1 * sr + y2 * cr;   // roll
       const d = z2 + CAM;
-      let X, Y, r, k;
-      if (d < 0.35) { X = mcx; Y = mcy; r = 0; k = 0; }
-      else { X = FW / 2 + x3 * F / d; Y = FH / 2 + y3 * F / d; r = 0.02 * F / d; k = Math.min(LEVELS.length - 1, Math.floor(Math.abs(d - focus) * 2.2)); }
-      if (w > 0.001) {
-        const j = PERM[i] % sh.n, tx = mcx + sh.x[j] * S, ty = mcy + sh.y[j] * S;
-        const lx = X + (tx - X) * w - mcx, ly = Y + (ty - Y) * w - mcy;
-        X = mcx + lx * cs - ly * ss; Y = mcy + lx * ss + ly * cs;
-        r += (Math.max(0.9, sh.r * S) - r) * w;
-        if (w > 0.6) k = 0;
-      } else if (d < 0.35) { p.px = p.py = null; return; }
+      if (d < 0.35) { p.px = p.py = null; continue; }
+      const X = FW / 2 + x3 * F / d, Y = FH / 2 + y3 * F / d, r = 0.02 * F / d;
+      const k = Math.min(LEVELS.length - 1, Math.floor(Math.abs(d - focus) * 2.2));
       capsule(paths[k], X, Y, p.px ?? X, p.py ?? Y, r);
       p.px = X; p.py = Y;
-    });
+    }
     fx.clearRect(0, 0, FW, FH);
-    const tint = [INK, "#8a94a6", "#3557e6", "#2fbf8a"];
-    paths.forEach((path, k) => { fx.fillStyle = tint[k]; fx.filter = LEVELS[k] ? `blur(${LEVELS[k]}px)` : "none"; fx.fill(path); });
+    fx.fillStyle = INK;
+    paths.forEach((path, k) => { fx.filter = LEVELS[k] ? `blur(${LEVELS[k]}px)` : "none"; fx.fill(path); });
     fx.filter = "none";
   }
 
 
-  // ---------- 1b. section shapes ----------
-  // Before each section there is an open stretch of page (the band's tall top padding). While it passes the
-  // middle of the screen, the field's dots swirl out of the plane and settle into a picture of that section:
-  //   venue type -> one column of dots per type, height = number of venues
-  //   location   -> every venue's dot at its real latitude/longitude
-  //   browse     -> a grid of index cards
-  //   notes      -> the HW3 confusion matrix, each cell a cluster sized by its value
-  // Shapes are built in a normalized box [-1, 1] and scaled to the screen when drawn.
-  let SHAPES = null;
-  const PERM = PTS.map((_, i) => i).sort((a, b) => Math.sin(a * 12.9898) * 43758.5 % 1 - Math.sin(b * 12.9898) * 43758.5 % 1);
-  const fit = (xs, ys, r) => {   // centre and scale points into [-1, 1], keeping aspect
-    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-    const k = 2 / Math.max(maxX - minX, maxY - minY, 1e-9), cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-    return { x: xs.map(v => (v - cx) * k), y: ys.map(v => (v - cy) * k), r: r * k, n: xs.length };
-  };
-  function buildShapes() {
-    if (typeof ITEMS === "undefined" || !ITEMS || typeof CFG === "undefined" || !CFG) return null;
-    const M = PTS.length, out = {};
-    // venue type columns
-    const cnt = new Map();
-    ITEMS.forEach(it => { const v = it.venue_type || "Unlabeled"; cnt.set(v, (cnt.get(v) || 0) + 1); });
-    const types = [...cnt.entries()].sort((a, b) => b[1] - a[1]), total = ITEMS.length;
-    { const xs = [], ys = [], W = 5;
-      types.forEach(([, c], col) => {
-        const n = Math.max(W, Math.round(M * c / total));
-        for (let j = 0; j < n; j++) { xs.push(col * (W + 1.6) + (j % W)); ys.push(-Math.floor(j / W)); }
-      });
-      out["types-section"] = fit(xs, ys, 0.36); }
-    // venue map
-    { const xs = [], ys = [], cc = (CFG.map && CFG.map.cityCoords) || {};
-      const B = CFG.map && CFG.map.bounds, inB = p => !B || (p[0] >= B[0][0] && p[0] <= B[1][0] && p[1] >= B[0][1] && p[1] <= B[1][1]);
-      const pts = ITEMS.map(it => it.lat != null ? [it.lat, it.lon] : cc[it.city]).filter(p => p && inB(p));   // far outliers would shrink the Bay
-      const lat0 = pts.reduce((s, p) => s + p[0], 0) / pts.length, kx = Math.cos(lat0 * Math.PI / 180);
-      for (let j = 0; j < M; j++) {
-        const [la, lo] = pts[j % pts.length], a = j * 2.39996, rr = 0.004 * Math.sqrt(Math.floor(j / pts.length));
-        xs.push((lo + rr * Math.cos(a)) * kx); ys.push(-(la + rr * Math.sin(a)));
-      }
-      out["map-section"] = fit(xs, ys, 0.006); }
-    // card grid
-    { const xs = [], ys = [], C = 30;
-      for (let j = 0; j < M; j++) { const i = j % C, k = Math.floor(j / C); xs.push(i + Math.floor(i / 6) * 1.4); ys.push(k + Math.floor(k / 6) * 1.4); }
-      out["browse"] = fit(xs, ys, 0.36); }
-    // confusion matrix
-    { const cm = CFG.essay && CFG.essay.confusion_matrix, xs = [], ys = [];
-      if (cm) {
-        const per = Math.floor(M / cm.rows.length);
-        cm.rows.forEach((row, r) => row.forEach((v, c) => {
-          const n = Math.round(v * per);
-          for (let j = 0; j < n; j++) { const a = j * 2.39996, rr = 0.045 * Math.sqrt(j); xs.push(c + rr * Math.cos(a)); ys.push(r + rr * Math.sin(a)); }
-        }));
-        out["essay"] = fit(xs, ys, 0.032);
-      } }
-    return out;
-  }
-  // how strongly each section's shape is showing (0..1): peaks when its open stretch is mid-screen
-  let SECS = [];
-  const findSecs = () => { SECS = ["types-section", "map-section", "browse", "essay"].map(id => document.getElementById(id)).filter(Boolean)
-    .map(el => ({ id: el.id, el, pad: parseFloat(getComputedStyle(el).paddingTop) || 0 })); };
-  function morphTarget() {
-    let best = null;
-    for (const s of SECS) {
-      const top = s.el.getBoundingClientRect().top, c = top + s.pad * 0.5;
-      const d = Math.abs(c - innerHeight / 2) / (s.pad * 0.5 + innerHeight * 0.35);
-      const w = d >= 1 ? 0 : (t => t * t * (3 - 2 * t))(Math.min(1, (1 - d) * 1.6));
-      if (w > 0 && (!best || w > best.w)) best = { id: s.id, w };
-    }
-    return best;
-  }
 
   // ---------- 2. dot-matrix title ----------
   const tc = document.getElementById("title-dots"), tx = tc && tc.getContext("2d");
@@ -263,11 +182,11 @@
 
   // ---------- run ----------
   const redrawStill = () => { drawField(0, 0); drawTitle(0, 0); shapeRail(0, 0); };
-  sizeField(); findSecs();
+  sizeField();
   document.addEventListener("title-ready", buildTitle);
   if (document.getElementById("title")?.dataset.lines) buildTitle();
   let rt;
-  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { sizeField(); findSecs(); buildTitle(); if (reduce) redrawStill(); }, 120); });
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { sizeField(); buildTitle(); if (reduce) redrawStill(); }, 120); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readInk(); if (reduce) redrawStill(); });
   new MutationObserver(() => { readInk(); if (reduce) redrawStill(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (reduce) { redrawStill(); return; }
