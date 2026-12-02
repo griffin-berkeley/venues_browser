@@ -18,7 +18,7 @@
 html{scroll-behavior:smooth}
 body{overflow-x:clip;margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
 /* xerox grain */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:.07;mix-blend-mode:multiply;
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1300;opacity:.07;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){body::before{mix-blend-mode:screen;opacity:.05}}
 ::selection{background:var(--red);color:var(--red-ink)}
@@ -219,7 +219,7 @@ mark{background:var(--hl);color:#111;padding:0 2px}
 
 /* ---------- dock (sticky filter state) ---------- */
 .dock[hidden]{display:none}
-.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);
+.dock{position:fixed;left:50%;bottom:146px;transform:translateX(-50%);z-index:1200;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);
   background:var(--ink);color:var(--paper);padding:8px 8px 8px 12px;box-shadow:4px 4px 0 var(--red)}
 .dock-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .chip{all:unset;cursor:pointer;white-space:nowrap;font:700 12px var(--mono);text-transform:uppercase;border:2px solid var(--paper);padding:4px 8px}
@@ -246,15 +246,16 @@ dd .chip:hover{color:var(--red-ink)}
 .hint{font:12px var(--mono);color:var(--ink-2);margin-top:16px}
 
 /* ---------- stage dive (scroll-driven line drawing) ---------- */
-.dive{height:200vh;border-top:3px solid var(--line);position:relative}
-.dive-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:0 max(3vw,12px);overflow:hidden}
-#dive-svg{width:100%;max-width:1240px;height:auto;max-height:90vh}
+.dive-bar{position:fixed;left:0;right:0;bottom:0;height:130px;z-index:1100;background:var(--paper);border-top:3px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 0 color-mix(in srgb,var(--paper) 70%,transparent)}
+body{padding-bottom:130px}
+@media (max-width:600px){.dive-bar{height:96px}body{padding-bottom:96px}.dock{bottom:108px}}
+#dive-svg{display:block;width:100%;height:100%}
 #dive-svg .ln{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #dive-svg .ln.thin{stroke-width:2.5}
 #dive-svg .ln.red{stroke:var(--red);stroke-width:4.5}
 #dive-svg .hint{font:400 30px var(--marker);fill:var(--red)}
-@media (prefers-reduced-motion:reduce){.dive{height:auto}.dive-pin{position:static;height:auto;padding:40px 16px}}
-@media (max-width:600px){.dive{height:170vh}#dive-svg .ln{stroke-width:5}}
+@media (max-width:600px){#dive-svg .ln{stroke-width:5}}
 /* squiggle under section labels, drawn in when it scrolls into view */
 .label{position:relative;padding-bottom:12px}
 .squig{position:absolute;left:0;bottom:-4px;width:min(240px,60vw);height:16px;overflow:visible}

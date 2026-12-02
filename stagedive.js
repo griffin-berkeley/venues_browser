@@ -1,5 +1,5 @@
-// Scroll-driven line drawing: a guitarist plays, leaps off the stage and crowd-surfs.
-// Progress 0..1 comes from how far the pinned scene has been scrolled through.
+// Fixed banner at the bottom of the screen: a line-drawn guitarist plays, leaps off the stage and crowd-surfs.
+// Progress 0..1 is how far down the whole page you have scrolled; the view follows the guitarist like a camera.
 // Also: hand-drawn squiggles that draw in under section headings when they appear.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,17 +15,18 @@
     const STAGE_X = 420, FLOOR = 430, STAGE_Y = 300;
 
     // static set: stage, amp stack, mic stand, barrier
-    el("path", { class: "ln", d: `M20 ${STAGE_Y} H${STAGE_X} V${FLOOR} M20 ${STAGE_Y + 14} H${STAGE_X - 8}` });
-    el("path", { class: "ln thin", d: `M0 ${FLOOR} H1200` });
+    el("path", { class: "ln", d: `M-2400 ${STAGE_Y} H${STAGE_X} V${FLOOR} M-2400 ${STAGE_Y + 14} H${STAGE_X - 8}` });
+    [-700, -260].forEach(ax => { el("rect", { class: "ln", x: ax, y: 150, width: 110, height: 150 }); el("circle", { class: "ln", cx: ax + 55, cy: 225, r: 26 }); }); // more amps off to the left
+    el("path", { class: "ln thin", d: `M-2400 ${FLOOR} H3600` });
     el("rect", { class: "ln", x: 50, y: 150, width: 110, height: 150 });
     el("rect", { class: "ln", x: 50, y: 110, width: 110, height: 40 });
     const cones = [[105, 195], [105, 255]].map(([cx, cy]) => [el("circle", { class: "ln", cx, cy, r: 24 }), el("circle", { class: "ln thin", cx, cy, r: 8 })]);
     el("path", { class: "ln thin", d: `M330 ${STAGE_Y} L345 205 M330 ${STAGE_Y} L315 ${STAGE_Y - 2} M330 ${STAGE_Y} L345 ${STAGE_Y - 2} M345 205 L372 190` });
-    el("path", { class: "ln", d: `M${STAGE_X + 20} ${FLOOR - 48} H1200`, "stroke-dasharray": "2 9" }); // pit barrier line, dotted
+    el("path", { class: "ln", d: `M${STAGE_X + 20} ${FLOOR - 48} H3600`, "stroke-dasharray": "2 9" }); // pit barrier line, dotted
 
     // crowd: heads and two arms each
     const crowd = [];
-    for (let x = 470; x <= 1180; x += 38) {
+    for (let x = 470; x <= 3600; x += 38) {
       const y = FLOOR - 70 - (x * 7 % 13), head = el("circle", { class: "ln", cx: x, cy: y, r: 11 });
       el("path", { class: "ln", d: `M${x} ${y + 11} V${FLOOR}` });
       const armL = el("path", { class: "ln" }), armR = el("path", { class: "ln" });
@@ -48,10 +49,10 @@
       [0.00, 250, 217, 0,   [ 40, 70, -30, -60,  14, 0, -14, 0]],
       [0.22, 320, 217, 4,   [ 40, 70, -30, -60,  14, 0, -14, 0]],
       [0.32, 390, 238, 18,  [ 70, 40,  20, -40,  60, -90, 30, -80]], // crouch at the edge
-      [0.46, 530, 140, 55,  [150, 10, 170, -10, 10, -20, -10, -30]], // airborne, arms up
+      [0.46, 540, 185, 55,  [150, 10, 170, -10, 10, -20, -10, -30]], // airborne, arms up
       [0.62, 670, 262, 88,  [150, 0, 175, 0,  0, -10, -12, -20]],     // over the pit
       [0.80, 870, 268, 92,  [140, 10, 170, 0,  -6, -14, 8, -10]],     // surfing
-      [1.00, 1060, 266, 90, [120, 30, 175, 0,  4, -20, -6, -10]],
+      [1.00, 1500, 266, 90, [120, 30, 175, 0,  4, -20, -6, -10]],
     ];
     const D = Math.PI / 180;
     function poseAt(p) {
@@ -61,9 +62,9 @@
     }
     const set = (ln, x1, y1, x2, y2) => { ln.setAttribute("x1", x1); ln.setAttribute("y1", y1); ln.setAttribute("x2", x2); ln.setAttribute("y2", y2); };
 
-    function draw(p) {
+    function draw(p, s = 0) {
       const { x, y, rot, j } = poseAt(p);
-      const strum = p < 0.3 ? Math.sin(p * 120) * 22 : 0; // strumming while playing; scroll is the tempo
+      const strum = p < 0.3 ? Math.sin(s / 14) * 22 : 0; // strumming while playing; scrolling is the tempo
       const r = rot * D, up = [Math.sin(r), -Math.cos(r)];              // torso direction from hip to neck
       const nx = x + up[0] * 70, ny = y + up[1] * 70;                     // neck
       const hx = x + up[0] * 92, hy = y + up[1] * 92;                     // head centre
@@ -89,34 +90,30 @@
       // crowd arms: reach up as the diver approaches over the pit
       for (const c of crowd) {
         const near = p > 0.42 ? Math.exp(-(((c.x - x) / 150) ** 2)) : 0;
-        const wave = Math.sin(p * 40 + c.seed) * 6;
+        const wave = Math.sin(s / 40 + c.seed) * 6;
         const lift = clamp(near * 1.2 + 0.15 + (c.seed % 3) * 0.05);
         const reach = lerp(14, 70, lift), spread = lerp(16, 6, lift);
         c.armL.setAttribute("d", `M${c.x} ${c.y + 18} l${-spread} ${-reach + wave}`);
         c.armR.setAttribute("d", `M${c.x} ${c.y + 18} l${spread} ${-reach - wave}`);
       }
       // speakers pulse while the song is playing
-      const thump = p < 0.35 ? 1 + 0.12 * Math.abs(Math.sin(p * 60)) : 1;
+      const thump = p < 0.35 ? 1 + 0.12 * Math.abs(Math.sin(s / 25)) : 1;
       cones.forEach(([c]) => c.setAttribute("r", 24 * thump));
       hint.style.opacity = clamp(1 - p * 6);
-      // narrow screens: zoom in and follow the guitarist like a camera
-      if (innerWidth < 700) {
-        const vw = 620, vx = clamp(x - vw * 0.45, 0, 1200 - vw);
-        svg.setAttribute("viewBox", `${vx.toFixed(1)} 90 ${vw} 360`);
-        hint.setAttribute("x", vx + vw - 16); hint.setAttribute("text-anchor", "end");
-      } else { svg.setAttribute("viewBox", "0 70 1200 380"); hint.setAttribute("x", 500); hint.setAttribute("text-anchor", "start"); }
+      // camera: show the scene band y 80..440 at the banner's aspect ratio, following the guitarist
+      const vh = 360, vw = vh * (svg.clientWidth || 1200) / (svg.clientHeight || 120);
+      const vx = clamp(x - vw * 0.4, -2400, 3600 - vw);
+      svg.setAttribute("viewBox", `${vx.toFixed(1)} 80 ${vw.toFixed(1)} ${vh}`);
+      hint.setAttribute("x", Math.max(x + 160, vx + 20)); hint.setAttribute("y", 170);
     }
 
     let ticking = false;
-    const progress = () => {
-      const b = wrap.getBoundingClientRect(), span = b.height - innerHeight;
-      return span > 0 ? clamp(-b.top / span) : 0;
-    };
-    if (reduce) draw(0.85);
+    const progress = () => { const span = document.documentElement.scrollHeight - innerHeight; return span > 0 ? clamp(scrollY / span) : 0; };
+    if (reduce) { draw(0.85); addEventListener("resize", () => draw(0.85)); }
     else {
-      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; draw(progress()); }); } };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; draw(progress(), scrollY); }); } };
       addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
-      draw(progress());
+      draw(progress(), scrollY);
     }
   }
 
