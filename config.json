@@ -338,7 +338,6 @@
       },
       {
         "source": "HW3 · Classification · Writeup 3",
-        "stat": "confusion",
         "quote": "The most frequent confusion is bar/restaurants that were mistaken to be clubs. This is extremely asymmetric, 18 bars/restaurants were predicted to be clubs but zero clubs were predicted to be bars/restaurants. To me this speaks to an arbitrary way in which I categorized bar venues. The venues labeled “bars” could just as easily be grouped with “nightclubs” as they could \"restaurants\", with some “bars” probably feeling more like a club if they have a DJ and dim lighting or a dancefloor and some like a restaurant if they have a food menu or tables to eat at.",
         "action": {
           "label": "Compare bars and clubs",
@@ -528,7 +527,8 @@
       "[Placeholder.] Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum, nullam quis risus eget urna mollis ornare vel eu leo.",
       "[Placeholder.] Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod."
     ],
-    "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label."
+    "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label.",
+    "cm_heading": "Category confusion on hand-labeled venues (HW3)"
   },
   "chats_saved_for_later": [
     {

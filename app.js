@@ -114,17 +114,9 @@ function render() {
 
 // ---------- hero ----------
 // ---------- 03: essay cards (the author's own words from earlier homework) ----------
-function renderEssay() {
-  const E = CFG.essay; if (!E) return;
-  $("#essay-kicker").textContent = E.kicker || ""; $("#essay-heading").innerHTML = `<span>${esc(E.heading || "")}</span>`;
-  const T = CFG.typeCards, resid = T.residual[0];
-  const HF = T.handField || T.field;   // the essay compares hand labels only
-  const nOther = ITEMS.filter((_, i) => VALS[i][HF].has(resid)).length;
-  const pct = (a, b) => Math.round(100 * a / b) + "%";
-  const stat = {
-    other: () => `<div class="fig two"><div><b>${pct(E.other_sample.n, E.other_sample.total)}</b><span>HW3 sample: ${E.other_sample.n} of ${E.other_sample.total}</span></div>
-      <div class="hot"><b>${pct(nOther, ITEMS.length)}</b><span>full collection now: ${nOther} of ${ITEMS.length}</span></div></div>`,
-    confusion: () => { const M = E.confusion_matrix, L = M.labels;
+// HW3 confusion matrix (row-normalized), viridis-style colours recoloured to the site
+function confusionFigure() {
+  const M = CFG.essay.confusion_matrix, L = M.labels;
       const hc = L.indexOf(M.highlight_col), last = M.rows.length - 1;
       // viridis-style ramp, recoloured to the site: dark blue -> blue -> teal -> site green -> yellow
       const RAMP = [[0, [28, 43, 107]], [0.3, [53, 87, 230]], [0.55, [42, 150, 160]], [0.78, [47, 191, 138]], [1, [253, 231, 37]]];
@@ -135,7 +127,34 @@ function renderEssay() {
       return `<div class="fig cm"><div class="cm-scroll"><div class="cm-box"><table>
         <thead><tr><th class="ax">true ↓ / predicted →</th>${L.map((l, c) => `<th scope="col"${c === hc ? ' class="col-h"' : ""}><span>${esc(l)}</span></th>`).join("")}</tr></thead>
         <tbody>${M.rows.map((row, r) => `<tr><th scope="row">${esc(L[r])}</th>${row.map((v, c) => cell(v, r, c)).join("")}</tr>`).join("")}</tbody>
-      </table><i class="cm-glow" aria-hidden="true"></i></div></div><small>${esc(M.caption)}</small></div>`; },
+      </table><i class="cm-glow" aria-hidden="true"></i></div></div><small>${esc(M.caption)}</small></div>`;
+}
+
+// yellow glow around the highlighted matrix column (table cells can't carry a box-shadow, so it's an overlay)
+function glowCol() {
+  document.querySelectorAll(".cm-box").forEach(box => {
+    const cells = box.querySelectorAll("td.col"), g = box.querySelector(".cm-glow");
+    if (!cells.length || !g) return;
+    const a = cells[0], z = cells[cells.length - 1];
+    Object.assign(g.style, { left: a.offsetLeft + "px", top: a.offsetTop + "px", width: a.offsetWidth + "px", height: z.offsetTop + z.offsetHeight - a.offsetTop + "px" });
+  });
+}
+function watchGlow() {
+  glowCol(); document.fonts && document.fonts.ready.then(glowCol);
+  if (window.ResizeObserver) document.querySelectorAll(".cm-box table").forEach(t => { if (!t._glow) { t._glow = 1; new ResizeObserver(glowCol).observe(t); } });
+}
+
+function renderEssay() {
+  const E = CFG.essay; if (!E) return;
+  $("#essay-kicker").textContent = E.kicker || ""; $("#essay-heading").innerHTML = `<span>${esc(E.heading || "")}</span>`;
+  const T = CFG.typeCards, resid = T.residual[0];
+  const HF = T.handField || T.field;   // the essay compares hand labels only
+  const nOther = ITEMS.filter((_, i) => VALS[i][HF].has(resid)).length;
+  const pct = (a, b) => Math.round(100 * a / b) + "%";
+  const stat = {
+    other: () => `<div class="fig two"><div><b>${pct(E.other_sample.n, E.other_sample.total)}</b><span>HW3 sample: ${E.other_sample.n} of ${E.other_sample.total}</span></div>
+      <div class="hot"><b>${pct(nOther, ITEMS.length)}</b><span>full collection now: ${nOther} of ${ITEMS.length}</span></div></div>`,
+    confusion: () => confusionFigure(),
     p10: () => { const P = E.p10, ks = Object.keys(P), mean = ks.reduce((s, k) => s + P[k], 0) / ks.length;
       return `<div class="fig p10">${ks.map(k => `<div class="row${P[k] === 0 ? " zero" : ""}"><span>${esc(k)}</span><i style="--w:${100 * P[k]}%"></i><b>${P[k].toFixed(1)}</b></div>`).join("")}
       <small>precision@10 per query · mean ${mean.toFixed(2)} (HW4)</small></div>`; },
@@ -146,15 +165,7 @@ function renderEssay() {
       ${c.stat && stat[c.stat] ? stat[c.stat]() : ""}
       ${c.action ? `<button type="button" class="qgo" data-k="${k}">${esc(c.action.label)} →</button>` : ""}
     </article>`).join("");
-  // yellow glow around the highlighted matrix column (table cells can't carry a box-shadow, so it's an overlay)
-  const glowCol = () => document.querySelectorAll(".cm-box").forEach(box => {
-    const cells = box.querySelectorAll("td.col"), g = box.querySelector(".cm-glow");
-    if (!cells.length || !g) return;
-    const a = cells[0], z = cells[cells.length - 1];
-    Object.assign(g.style, { left: a.offsetLeft + "px", top: a.offsetTop + "px", width: a.offsetWidth + "px", height: z.offsetTop + z.offsetHeight - a.offsetTop + "px" });
-  });
-  glowCol(); document.fonts && document.fonts.ready.then(glowCol);
-  if (window.ResizeObserver) document.querySelectorAll(".cm-box table").forEach(t => new ResizeObserver(glowCol).observe(t));
+  watchGlow();
   $("#essay-cards").querySelectorAll(".qgo").forEach(b => b.onclick = () => {
     const A = E.cards[+b.dataset.k].action;
     if (A.venue) { const i = ITEMS.findIndex(d => d.venue === A.venue); if (i >= 0) showDetail(i); return; }
@@ -191,7 +202,6 @@ function renderStatic() {
     [cities, "cities"],
     [share("place", "San Francisco") + "%", "in San Francisco"],
     [fmt(caps[Math.floor(caps.length / 2)]), "median sell capacity"],
-    [share(CFG.typeCards.handField || CFG.typeCards.field, resid) + "%", `hand-typed “${resid}”`, true],
     [Math.round(100 * ITEMS.filter(d => d.status === "Closed").length / n) + "%", "now closed"],
   ];
   $("#stats").dataset.n = stats.length;   /* column count comes from CSS by data-n */
@@ -512,6 +522,11 @@ async function renderPredictions() {
     state.sel = { predicted_type: [b.dataset.t] }; state.q = ""; state.cap = null; state.page = 0; $("#q").value = ""; go();
     $("#browse").scrollIntoView({ behavior: "smooth" });
   });
+  // how the same classifier mixed up the categories on hand-labeled venues (HW3)
+  if ($("#pred-cm") && CFG.essay && CFG.essay.confusion_matrix) {
+    $("#pred-cm").innerHTML = `<h3 class="pred-sub">${esc(P.cm_heading || "Category confusion on hand-labeled venues")}</h3>` + confusionFigure();
+    watchGlow();
+  }
   // every prediction, most confident first
   const SHOW = 12;
   const line = i => { const it = ITEMS[i];
