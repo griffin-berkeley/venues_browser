@@ -193,6 +193,7 @@ function renderStatic() {
     [share(CFG.typeCards.handField || CFG.typeCards.field, resid) + "%", `hand-typed “${resid}”`, true],
     [Math.round(100 * ITEMS.filter(d => d.status === "Closed").length / n) + "%", "now closed"],
   ];
+  $("#stats").dataset.n = stats.length;   /* column count comes from CSS by data-n */
   $("#stats").innerHTML = stats.map(([b, s, hot]) => `<div class="stat${hot ? " hot" : ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 }
 
@@ -430,6 +431,7 @@ async function renderPredictions() {
   const pct = x => Math.round(100 * x) + "%";
   const idx = ITEMS.map((it, i) => it.predicted_type ? i : -1).filter(i => i >= 0)
     .sort((a, b) => ITEMS[b].prediction_confidence - ITEMS[a].prediction_confidence);
+  if (S) $("#pred-stats").dataset.n = 4;
   if (S) $("#pred-stats").innerHTML = [
     [fmt(S.predicted), "machine labeled venues"],
     [pct(S.cv_accuracy), `model accuracy on labeled venues (${S.cv_folds}-fold)`, true],
