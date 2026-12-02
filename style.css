@@ -15,7 +15,7 @@
   --hot:linear-gradient(120deg,var(--blue),#5b7fa8 55%,var(--green));   /* selected / hover states */
   --line-grad:linear-gradient(90deg,var(--blue),var(--grey),var(--green));
   --trip:0;   /* 0..1, set by dots.js from scroll speed */
-  --rail:112px;
+  --rail:0px;   /* the banner now runs across the top (see --bar) */
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#000; --paper-2:#1a1a1a; --ink:#fff; --ink-2:#9a9a9a; --line:#fff; --red:#fff; --red-ink:#000; --hl:#fff; --hl-ink:#000;
@@ -369,39 +369,30 @@ footer.wrap{max-width:none}
 footer:not(:empty){font:13px/1.6 var(--mono);color:var(--ink-2)}
 #footer{background:var(--paper);border:1px solid var(--line);padding:22px 26px;max-width:1180px;margin:0 auto 80px}
 
-/* ---------- side rail: a liquid, slowly melting strip; its right edge is reshaped every frame by dots.js ---------- */
-.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:1250;display:flex;flex-direction:column;align-items:stretch;padding:18px 30px 18px 10px;
+/* ---------- top banner: a liquid, slowly melting strip across the top; its bottom edge is reshaped every frame by dots.js ---------- */
+:root{--bar:64px}
+html{scroll-padding-top:calc(var(--bar) + 8px)}
+body{padding-top:var(--bar)}
+.rail{position:fixed;left:0;right:0;top:0;height:calc(var(--bar) + 14px);z-index:1250;display:flex;flex-direction:row;align-items:flex-start;gap:10px;
+  padding:12px max(4vw,16px) 0;
   background:radial-gradient(circle,rgba(255,255,255,.22) 1.6px,transparent 2px) 0 0/9px 9px,
-             linear-gradient(180deg,#05070d,#1c2b6b 22%,var(--blue) 38%,#6f7a8c 55%,var(--green) 72%,#0d2b22 88%,#05070d);
-  background-size:9px 9px,100% 260%;animation:ooze 26s ease-in-out infinite alternate}
-@keyframes ooze{to{background-position:0 0,0 100%}}
-.rail a{color:#fff;text-decoration:none;font:400 15px/1 var(--bubble);text-shadow:0 1px 6px rgba(0,0,0,.45)}
-.rail-home{display:block;text-align:center;font-size:20px!important;letter-spacing:.02em;padding:8px 0 14px}
-.rail ol{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.rail ol a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;transition:background .3s,color .3s,border-radius 1.2s}
-.rail ol a b{font:400 22px/1 var(--bubble)}
+             linear-gradient(90deg,#05070d,#1c2b6b 20%,var(--blue) 40%,#6f7a8c 60%,var(--green) 80%,#05070d);
+  background-size:9px 9px,260% 100%;animation:ooze 26s ease-in-out infinite alternate}
+@keyframes ooze{to{background-position:0 0,100% 0}}
+.rail a{color:#fff;text-decoration:none;font:400 16px/1 var(--bubble);text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rail ol a{display:flex;flex-direction:row;align-items:baseline;gap:6px;padding:9px 14px;white-space:nowrap;
+  border-radius:40% 60% 55% 45%/50% 45% 55% 50%;transition:background .3s,color .3s,border-radius 1.2s}
+.rail ol a b{font:400 16px/1 var(--bubble)}
 .rail ol a:hover{background:rgba(255,255,255,.16);border-radius:55% 45% 40% 60%/45% 55% 50% 50%}
 .rail ol a.on{background:#fff;color:#05070d;text-shadow:none}
 .rail a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.rail-mark{margin-top:auto;align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);font:400 24px/1 var(--bubble);
-  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.85);letter-spacing:.04em;white-space:nowrap}
-@media (max-height:620px){.rail-mark{display:none}}
-/* phones: the rail becomes a strip across the top, with a liquid bottom edge */
-@media (max-width:760px){
-  :root{--rail:0px}
-  body{padding-top:52px}
-  .rail{bottom:auto;right:0;width:auto;height:66px;flex-direction:row;align-items:flex-start;padding:12px 10px 0;gap:8px;
-    background:radial-gradient(circle,rgba(255,255,255,.22) 1.5px,transparent 1.9px) 0 0/8px 8px,
-               linear-gradient(90deg,#05070d,#1c2b6b 20%,var(--blue) 40%,#6f7a8c 60%,var(--green) 80%,#05070d);
-    background-size:8px 8px,260% 100%;animation-name:ooze-x}
-  @keyframes ooze-x{to{background-position:0 0,100% 0}}
-  .rail-home{padding:6px 6px 0 0;font-size:17px!important}
-  .rail ol{flex-direction:row;margin:0;gap:2px;overflow-x:auto;scrollbar-width:none}
-  .rail ol a{flex-direction:row;padding:6px 9px;gap:5px;white-space:nowrap;font-size:13px}
-  .rail ol a b{font-size:13px}
-  .rail-mark{display:none}
-  .stage{top:52px;height:calc(100svh - 52px)}
-}
+.rail-mark{margin-left:auto;align-self:center;margin-top:-6px;font:400 22px/1 var(--bubble);white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.85);letter-spacing:.04em}
+@media (max-width:900px){.rail-mark{display:none}}
+@media (max-width:600px){:root{--bar:52px}.rail{padding:10px 10px 0}.rail ol a{padding:6px 9px;font-size:13px}.rail ol a b{font-size:13px}}
+.stage{top:var(--bar);height:calc(100svh - var(--bar))}
+#facets{top:calc(var(--bar) + 16px);max-height:calc(100vh - var(--bar) - 32px)}
 
 /* ---------- stage-dive banner (off for now: its markup is commented out in index.html) ---------- */
 .dive-bar{position:fixed;left:0;right:0;bottom:0;height:130px;z-index:1100;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
