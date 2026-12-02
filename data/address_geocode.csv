@@ -57,8 +57,8 @@ Thirsty Bear,37.785469,-122.39964,"661 Howard St, San Francisco",amenity,https:/
 Virgil's Sea Room,37.746919,-122.419361,"3152 Mission St, San Francisco",building,https://maps.roadtrippers.com/us/san-francisco-ca/food-drink/virgils-sea-room,
 Cafe Stritch,37.330611,-121.886015,"374 S 1st St, San Jose",building,https://spothero.com/san-francisco/cafe-stritch-parking,Some listings say 372 S 1st St
 The Fifth Arrow,37.787682,-122.409875,"430 Mason St, San Francisco",place,https://abc7news.com/fifth-arrow-august-hall-music-special-events/5633624,Beneath August Hall (420 Mason)
-Zeta Psi - UC Berkeley,37.869078,-122.253179,"2728 Bancroft Way, Berkeley",building,https://www.cbsnews.com/sanfrancisco/news/20-year-old-found-dead-at-frat-house-in-berkeley/,From 2014 news coverage; verify
-Phi Kappa Tau - University of California - Berkeley,37.868242,-122.251631,"2335 Piedmont Ave, Berkeley",building,https://siviq.co/nonprofits/organizations/940767695/phi-kappa-tau,From a tax filing address; verify
+Zeta Psi - UC Berkeley,37.869078,-122.253179,"2728 Bancroft Way, Berkeley",building,https://lead.berkeley.edu/cal-greeks/find-a-chapter/,Cal Greeks Find A Chapter (updated Fall 2026); listed as not recognized by the University
+Phi Kappa Tau - University of California - Berkeley,37.868242,-122.251631,"2335 Piedmont Ave, Berkeley",building,https://lead.berkeley.edu/cal-greeks/find-a-chapter/,Cal Greeks Find A Chapter (updated Fall 2026)
 Anna Head Hall - UC Berkeley,37.866227,-122.257808,"2537 Haste St, Berkeley",place,https://dac.berkeley.edu/navigating-berkeley/buildings/buildings-z,Anna Head Alumnae Hall
 Redwood Amphitheater,37.880447,-122.246789,"200 Centennial Dr, Berkeley",tertiary,https://botanicalgarden.berkeley.edu/summer-concerts,UC Botanical Garden
 The Loom Oakland,37.780931,-122.240615,"2150 Livingston St, Oakland",place,https://venues.tripleseat.com/venues/oakland/the-loom-1,Listings vary (2150-2220 Livingston); entrance at Livingston St & 22nd Ave
@@ -76,3 +76,6 @@ Arena Green East,37.334949,-121.898452,"340 Sharks Way, San Jose",place,https://
 Sigma Chi - Santa Clara University,37.345306,-121.941136,"950 Bellomy St, Santa Clara",place,https://new.express.adobe.com/page/NhtKa/,Chapter's own page; a nonprofit database lists 590 Lafayette St
 SF Spirit Yacht,37.798219,-122.394725,"Pier 3, San Francisco",man_made,https://www.cityexperiences.com/san-francisco/city-cruises/directions/,City Cruises' main landing (Hornblower Landing); boat may depart elsewhere
 Commodore Cruises,37.798219,-122.394725,"Pier 3, San Francisco",man_made,https://www.cityexperiences.com/san-francisco/city-cruises/directions/,City Cruises' main landing (Hornblower Landing); boat may depart elsewhere
+Kappa Alpha Order - University of California - Berkeley,37.866828,-122.2514,"2425 Piedmont Ave, Berkeley",building,https://lead.berkeley.edu/cal-greeks/find-a-chapter/,Cal Greeks Find A Chapter (updated Fall 2026); confirmed by collector
+Kappa Kappa Gamma - University of California (Berkeley),37.868442,-122.252566,"2328 Piedmont Ave, Berkeley",building,https://lead.berkeley.edu/cal-greeks/find-a-chapter/,Cal Greeks Find A Chapter (updated Fall 2026)
+Chi Psi - UC Berkeley,37.86875,-122.251817,"2311 Piedmont Ave, Berkeley",building,https://lead.berkeley.edu/cal-greeks/find-a-chapter/,Cal Greeks Find A Chapter (updated Fall 2026); listed as not recognized (HQ closed the chapter); Delta Sigma Phi now listed at same address
