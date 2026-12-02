@@ -90,6 +90,10 @@ def osm_closed(tags, url):
     old_site = t.get("disused:website") or t.get("abandoned:website")
     return not (old_site and url and dom(old_site) != dom(url)) and not (old_site and not url)
 
+pred = {}
+if Path("data/predicted_types.csv").exists():   # output of classify_unlabeled.py
+    pred = {r["Venue"].strip().lower(): r for r in pd.read_csv("data/predicted_types.csv", dtype=str).fillna("").to_dict("records")}
+
 items = []
 for i, r in df.iterrows():
     cap = r["Sell Cap"]
@@ -128,6 +132,11 @@ for i, r in df.iterrows():
         it["status"], it["status_source"] = "Closed", "OpenStreetMap lifecycle tag - verify"
     else:
         it["status"] = "Not yet checked"
+    pr = pred.get(r["Venue"].lower())
+    if pr and it["venue_type"] is None:
+        it["predicted_type"] = pr["predicted_type"]
+        it["prediction_confidence"] = round(float(pr["confidence"]), 3)
+        it["prediction_note"] = f'{float(pr["confidence"]):.0%} confident; runner-up {pr["runner_up"]} ({float(pr["runner_up_p"]):.0%})'
     if text.get(r["Venue"].lower()):
         it["text"] = text[r["Venue"].lower()]
     if crawl:

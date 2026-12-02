@@ -5034,6 +5034,9 @@
   "address_note": "Part of Guadalupe River Park next to SAP Center",
   "status": "Open (assumed)",
   "status_note": "Public landmark (park, plaza, museum, stadium, convention center or similar): reviewed and marked open by the project author, not searched",
+  "predicted_type": "Arena/Stadium",
+  "prediction_confidence": 0.268,
+  "prediction_note": "27% confident; runner-up Other (23%)",
   "searchable": "Website had too little text"
  },
  {
@@ -5366,6 +5369,9 @@
   "status": "Closing or at risk",
   "status_note": "Still operating; reported in 2026 to be looking for a buyer",
   "status_source": "https://www.hickswithsticks.com/2026/08/11/bay-area-music-venues-rise-and-fall/",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.342,
+  "prediction_note": "34% confident; runner-up Bar/Resturant (25%)",
   "searchable": "Website had too little text"
  },
  {
@@ -5385,6 +5391,9 @@
   "status": "Closed",
   "status_note": "Closed July 2016 when Monarch's owners bought it; reopened as Great Northern",
   "status_source": "https://discotech.me/san-francisco/mighty-sf-closed-reopening-as-great-northern/",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "text": "Mighty, San Francisco - EAW: Eastern Acoustic Works For 10 years, San Francisco club Mighty has hosted a lineup of what the owner Sean Manchester calls “the top touring DJs in the world.” For 10 years, San Francisco club Mighty has hosted a lineup of what the owner Sean Manchester calls “the top touring DJs in the world.” Yet the club’s sound system didn’t always live up to its stellar track record for attracting DJ talent. “When we first took over the club in 2006 it had probably the worst reputation for sound in the city,” Manchester said. As part of an overall remodel, Mighty hired JK Sound in March 2013 to revamp the 5,500 sq. ft. club’s audio. “All directions were leading to the new Avalon,” said Bradley Katz, JK’s audio specialist. “I’d been working with the EAW QX series, which uses the same high-mid they’re using in the Avalon. I’m a firm believer in their high-mid, so Avalon was a no-brainer for me.” Katz flew four Avalon Club.two cabinets in a laser-measured perfect square around Mighty’s dancefloor. While Mighty’s DJs and patrons love the Avalon sound, that’s not the cabinets’ only benefit. “They’re gorgeous,” Manchester said, “and one cabinet replaces stacks that took up a big chunk of floor space. That’s opened up sight lines all around the room. It’s a much more appealing space now for our regular dance nights, but also for our corporate events during the week.” Ironically, Mighty’s old sound system was a legendary Richard Long & Associates (RLA) rig, but Katz said it was installed improperly, and by the time that six of its eight subwoofer units blew out, he was able to replace the whole sub stack with two Avalon Sub.two cabinets. Later, JK delivered an even more spine-shaking bass to Mighty’s dancefloor with six Avalon Sub.two cabinets stacked horizontally in two columns. “I don’t think anyone’s done this configuration of subs before,” Katz said. “Subs should be felt almost as much as they should be heard, and here you’ll definitely feel your shirts and pants move.” Now, Manchester isn’t worried about his investments with the Avalon system filling the room running at only about 50 percent of its power. “I think this system’s probably bulletproof now,” he said. Best of all, in just eight months after installing its Avalon sound system, Manchester said Mighty is recognized as one of the best-sounding clubs in San Francisco, earning a 2014 Nitey Award nomination for Best Venue Sound. “We’ve gone from the absolute bottom to the pinnacle,” he said.",
   "searchable": "Website text indexed"
  },
@@ -5403,6 +5412,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Public landmark (park, plaza, museum, stadium, convention center or similar): reviewed and marked open by the project author, not searched",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.687,
+  "prediction_note": "69% confident; runner-up Small Room (7%)",
   "text": "Asian Art Museum - Home The Asian Art Museum of San Francisco houses one of the most comprehensive Asian art collections in the world. Ha Chong-Hyun: Retrospective Ha Chong-Hyun: Retrospective A sensory journey through sixty years of innovative abstraction from one of Korea’s most influential contemporary artists. Manage {vendor_count} vendors Read more about these purposes",
   "searchable": "Website text indexed"
  },
@@ -5421,6 +5433,9 @@
   "location_precision": "Address (hand-checked match)",
   "status": "Open (assumed)",
   "status_note": "Public landmark (park, plaza, museum, stadium, convention center or similar): reviewed and marked open by the project author, not searched",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.704,
+  "prediction_note": "70% confident; runner-up Club (8%)",
   "text": "Embarcadero Plaza - Wikipedia Embarcadero Plaza , previously known as Justin Herman Plaza from its opening in 1972 until 2017, is a 4.1-acre (1.7 ha) plaza near the intersection of Market Street and The Embarcadero in San Francisco 's Financial District , in the U.S. state of California . [ 1 ] [ 2 ] It was completed in 1972 and is owned and operated by the San Francisco Recreation & Parks Department . [ 3 ] The plaza is composed of two halves: Embarcadero Plaza North and Embarcadero Plaza South. [ 4 ] [ 5 ] Embarcadero Plaza is bordered by Sue Bierman Park on the north, The Embarcadero on the northeast, Don Chee Way busway on the southeast, [ 6 ] a combination of Steuart Street, Market Street , and Embarcadero Center on the southwest, and a combination of Embarcadero Center and Clay Street on the west. [ 1 ] Embarcadero Plaza North contains the Abraham Lincoln Brigade Monument , the Vaillancourt Fountain , a sunken brick hardscape, and temporary padel courts. [ 1 ] [ 7 ] Embarcadero Plaza South contains R-Evolution (Cochrane) , bocce courts, the Don Chee Way hardscape, and a crosswalk. [ 6 ] [ 8 ] [ 9 ] The Ferry Building Park could be a great open space with canals, lagoons, and fountains that would revive the marine flavor by actually bringing the Bay back into the area. The atmosphere of European ports could be injected with handsome paving, sidewalk cafes, and fine restaurants. The freeway should be painted dark, and large trees should be planted to suppress its sight and its sounds. Difficult as all this may be, establish the Ferry Building Park area as a vibrant, alive, colorful place, used by day and at night, and it will send a tingle up the spine of Market Street. The design of Embarcadero Plaza is credited to Don Carter (principal-in-charge) with help from Mario J. Ciampi and John Bolles . The original concept was devised by Lawrence Halprin , who described five distinct districts of Market Street in the 1962 report What to do About Market Street [ 11 ] starting at the Embarcadero and ending at Van Ness. [ 10 ] In retrospect, Halprin's vision for Market was described as a \"pedestrian-oriented series of linked civic spaces\" [ 12 ] which were later realized as the open spaces running from Embarcadero Plaza (in the northeast) to UN Plaza in the southwest. Halprin described an early concept for what he called Ferry Building Park in the 1962 What to do About Market Street report, proposing to bring San Francisco Bay and the original harbor closer to Market, as \"the [Embarcadero] Freeway and the Ferry building have created an impenetrable barrier, at street level, to one of San Francisco's most priceless assets – its marine setting\" and offering ways to minimize the visual and aural impact of the double-decked freeway. [ 10 ] The controversial Vaillancourt Fountain dominates the northeast end of the plaza. [ 13 ] The large plaza could accommodate large crowds, and the roaring fountain was designed to drown out noise from the Embarcadero Freeway , which was completed in 1959 and ran along the east side of the plaza from its opening in 1972 until the freeway was torn down in 1991. [ 14 ] [ 15 ] Early history and construction The space occupied by Embarcadero Plaza was acquired in the 1950s and 1960s by the San Francisco Redevelopment Agency (SFRA) . [ 1 ] The space had been previously used for private buildings and parking before acquisition. The plaza was part of the Golden Gateway Redevelopment Project run by SFRA. [ 16 ] [ 17 ] The designers of the plaza include Lawrence Halprin & Associates in conjunction with Mario Ciampi & Associates and John Bolles & Associates. [ 1 ] The SFRA began construction of the plaza in the late 1960s, with construction finishing in 1972. The Vaillancourt Fountain , located on the Northern end of the plaza, was finished in 1971. [ 18 ] While it was referred to as “Embarcadero Plaza” during design and construction, it was renamed Justin Herman Plaza in 1974 in honor of M. Justin Herman , executive director of the SFRA from 1959 to 1971, [ 19 ] who died suddenly in 1971. The sculpture La Chiffonnière was installed in the northern portion of the plaza, closer to Market Street in 1981. In 1983, the plaza was renovated with tiered seating, expanded steps, and an outdoor stage platform. [ 1 ] The 1989 Loma Prieta earthquake caused significant damage to the adjacent Embarcadero Freeway, leading to the freeway’s demolition in 1991, causing the surrounding area to open up. Around the same time in the late 1980s, the plaza became a world-renowned skateboarding destination during the rise of modern street skateboarding . [ 20 ] [ 21 ] Further renovations to the plaza were discussed beginning in the early 1990s, with more modest renovation taking place between 1998 and 2001 in parallel to the creation of Harry Bridges Plaza. [ 1 ] [ 22 ] In 2008, the Abraham Lincoln Brigade Monument was installed between the Vaillancourt Fountain and the Embarcadero. [ 23 ] The monument is dedicated t",
   "searchable": "Website text indexed"
  },
@@ -5439,6 +5454,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Public landmark (park, plaza, museum, stadium, convention center or similar): reviewed and marked open by the project author, not searched",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.657,
+  "prediction_note": "66% confident; runner-up Arena/Stadium (10%)",
   "searchable": "Crawl failed (timeout/other)"
  },
  {
@@ -5476,6 +5494,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "University, campus venue or fraternity house: marked open by the project author, not searched",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.621,
+  "prediction_note": "62% confident; runner-up Small Room (13%)",
   "text": "San Francisco Conservatory of Music Music is one of the most formative and impactful avenues to advance the human experience. SFCM's pioneering curriculum draws on the bold, innovative creativity of San Francisco to provide unparalleled training for the 21st century musician and nurture the musical art of tomorrow. Music is essential to life. Education is the best promise for tomorrow. Where music meets opportunity. Curriculum for What's Next Develop your artistry while gaining expertise in technology, entrepreneurship, and contemporary practice. Build your career working alongside leading artists and professionals shaping the music industry today. Join a collaborative and inclusive community where your growth as an artist and a person matters. Application Deadline Extended Apply for Fall 2027 by December 3. SFCM is thrilled to announce a new chapter in the story of the Conservatory's historic Guitar Department : Beginning in Fall 2027, faculty member Meng Su will lead the department as Chair. Between its faculty and the artists across its Global Creative Alliance —Opus 3 Artists, Askonas Holt, and PENTATONE Music—the San Francisco Conservatory of Music will be well-represented at the 2027 GRAMMY Awards. With enough GRAMMYs to break a poorly installed shelf, Giancarlo Guerrero's reputation precedes him: Tenures with the Minnesota Orchestra, Eugene Symphony, Nashville Symphony, Wrocław Philharmonic, and the Sarasota Orchestra (among others) have made him one of the most visible conductors of the 2 If you're a Pulitzer Prize-winner in town for a lecture , and you need a pianist, you call SFCM. Faculty members from SFCM's Voice and Composition Departments—all of whom worked with the man behind Susannah and many other beloved works—are uniting to celebrate composer SFCM's ongoing collaboration with UCSF's UCSF Edward and Pearl Fein Memory and Aging Center continues in October at the Conservatory with an event exploring the different ways in which variations in genes&nbsp SFCM singers weren't just Beyond the Aria at SFCM—they were past borders. Conducting student Grace Wahlen debuts with the San Francisco Conservatory of Music Orchestra on September 26 with Jennifer Higdon's blue cath Alissa Goretsky stepped from SFCM's graduation stage to the world's opera halls. The SFCM Global Creative Alliance Only at SFCM do students work alongside leading performers, artist managers, and recording professionals bringing ambitious creative projects to life. Support the future of music Your support empowers the next generation of artists and creative leaders. A Scholarship Benefit Dinner and Private Concert Join us on March 16, 2027 for an extraordinary evening celebrating artistry, education, and the future of music.",
   "searchable": "Website text indexed"
  },
@@ -5495,6 +5516,9 @@
   "status": "No closure reports",
   "status_note": "Sold April 2026 to new owners who plan to keep it as a mixed-use destination",
   "status_source": "https://therealdeal.com/san-francisco/2026/04/27/embrace-1823-partners-buy-ghirardelli-square-complex/",
+  "predicted_type": "Bar/Resturant",
+  "prediction_confidence": 0.372,
+  "prediction_note": "37% confident; runner-up Other (23%)",
   "text": "Ghirardelli Square Ghirardelli Square, considered the first successful adaptive reuse project in the country, has a history that spans more than a century and covers three continents. Always on the cutting edge of retailing in the United States, Ghirardelli Square continues to serve as a model for restoration complexes throughout the country.",
   "searchable": "Website text indexed"
  },
@@ -5514,6 +5538,9 @@
   "status": "Closed",
   "status_note": "Downtown San Jose restaurant/bar at 200 S 1st St closed about a year after opening (2013-14)",
   "status_source": "https://sanjoseinside.com/news/downtown-restaurant-bar-blackbird-tavern-shuts-down",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.278,
+  "prediction_note": "28% confident; runner-up Private event venue (18%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5531,6 +5558,9 @@
   "status": "Closing or at risk",
   "status_note": "Park's own website (crawled for this project) announces a 'Farewell Season' in 2027",
   "status_source": "https://www.sixflags.com/cagreatamerica",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.48,
+  "prediction_note": "48% confident; runner-up Club (19%)",
   "text": "Amusement Park | San Francisco Bay Area | California's Great America A great time is waiting for you at California's Great America amusement park. Bring the family and enjoy the best attraction in California's Bay Area! California's Great America in Santa Clara, CA will celebrate its final season in 2027. What would you like to do today? With exclusive discounts and benefits, a Season Pass is the best way to experience California's Great America! Boost your pass with extras that take every visit further. The Bay Area's Backyard... One Final Season For more than 50 years, California's Great America in Santa Clara, CA has been where the Bay Area comes together for thrills, family adventures and days spent together. From iconic roller coasters and family attractions to the kid-sized fun of Planet Snoopy and the splash-filled excitement of South Bay Shores Waterpark, guests can enjoy a full day of unforgettable experiences all with one admission. In 2027, the park celebrates its Farewell Season, offering one final opportunity to experience a Bay Area tradition before its final day of operation on Labor Day 2027. Daily Tickets Single day admission, admission bundles, and more! Go Single day admission, admission bundles, and more! Dining Deals Add food to your fun with all day or all season dining plans or quench your thirst with single day or all season drink refills. Go Add food to your fun with all day or all season dining plans or quench your thirst with single day or all season drink refills. Group Activities We offer a wide array of group activities that can be tailored for your needs - plus employee offers on group ticket sales. Go We offer a wide array of group activities that can be tailored for your needs - plus employee offers on group ticket sales. South Bay Shores Waterpark South Bay Shores Waterpark is guaranteed to provide hours of splash and fun in the sun! Go South Bay Shores Waterpark South Bay Shores Waterpark is guaranteed to provide hours of splash and fun in the sun! For more than 50 years, California's Great America in Santa Clara, CA has been where the Bay Area comes together to play. In 2027, guests have one final opportunity to experience favorite rides, attractions and traditions during the park's Farewell Season. Big fun for the little ones! Be the first to know about exclusive offers, upcoming events, and park updates.",
   "searchable": "Website text indexed"
  },
@@ -5548,6 +5578,9 @@
   "address": "100 Wisconsin Street, San Francisco, 94107",
   "location_precision": "Address (hand-checked match)",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5564,6 +5597,9 @@
   "address": "1275 Connecticut Street, San Francisco, 94107",
   "location_precision": "Address (hand-checked match)",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5580,6 +5616,9 @@
   "address": "1772 Market Street, San Francisco, 94102",
   "location_precision": "Address (hand-checked match)",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5595,6 +5634,9 @@
   "address": "222 Hyde Street, San Francisco, 94102",
   "location_precision": "Address (hand-checked match)",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5612,6 +5654,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.442,
+  "prediction_note": "44% confident; runner-up Private event venue (16%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5628,6 +5673,9 @@
   "address": "48;52;58;60;62 6th Street, San Francisco, 94103",
   "location_precision": "Address (hand-checked match)",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5645,6 +5693,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5662,6 +5713,9 @@
   "address": "Pier 27, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5675,6 +5729,9 @@
   "shows_listed": 11,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.278,
+  "prediction_note": "28% confident; runner-up Private event venue (18%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5690,6 +5747,9 @@
   "address": "1501 Haight Street, San Francisco, 94177",
   "location_precision": "Address (OSM name match)",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5702,6 +5762,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5722,6 +5785,9 @@
   "status": "Renamed / now another venue",
   "status_note": "Closed July 2016; reopened as Halcyon",
   "status_source": "https://sfist.com/2016/10/04/beatbox_to_be_reborn_as_halcyon_a_n",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5737,6 +5803,9 @@
   "status": "Closed",
   "status_note": "Bryant St location closed April 2019",
   "status_source": "https://sfist.com/2019/04/08/blowfish-sushi-shuts-down-in-the-mission-after-23-years-in-b",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.381,
+  "prediction_note": "38% confident; runner-up Club (18%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5754,6 +5823,9 @@
   "status": "No closure reports",
   "status_note": "Review from Dec 2025; no closure reports",
   "status_source": "https://www.sfstation.com/broadway-studios-b24886601",
+  "predicted_type": "Private event venue",
+  "prediction_confidence": 0.336,
+  "prediction_note": "34% confident; runner-up Other (24%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5767,6 +5839,9 @@
   "shows_listed": 2,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5780,6 +5855,9 @@
   "shows_listed": 6,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5797,6 +5875,9 @@
   "status": "Closed",
   "status_note": "Phoenix Hotel (home of Chambers) scheduled to close Jan 2026; closure not confirmed",
   "status_source": "https://www.axios.com/local/san-francisco/2025/10/16/phoenix-hotel-san-francisco-music-rock-n-roll-closure-2025",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.359,
+  "prediction_note": "36% confident; runner-up Other (31%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5817,6 +5898,9 @@
   "status": "Renamed / now another venue",
   "status_note": "City Nights name ran 1985-2020; 715 Harrison continues as Club X",
   "status_source": "https://en.wikipedia.org/wiki/715_Harrison",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.649,
+  "prediction_note": "65% confident; runner-up Club (11%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5834,6 +5918,9 @@
   "address": "101 Townsend St, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5847,6 +5934,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5860,6 +5950,9 @@
   "shows_listed": 2,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5873,6 +5966,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5886,6 +5982,9 @@
   "shows_listed": 2,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5904,6 +6003,9 @@
   "status": "No closure reports",
   "status_note": "Event-rental listings active",
   "status_source": "https://www.partyslate.com/venues/dogpatch-studios",
+  "predicted_type": "Private event venue",
+  "prediction_confidence": 0.336,
+  "prediction_note": "34% confident; runner-up Other (24%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5917,6 +6019,9 @@
   "shows_listed": 3,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.359,
+  "prediction_note": "36% confident; runner-up Other (31%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5931,6 +6036,9 @@
   "location_precision": "City only",
   "status": "Unclear",
   "status_note": "No source found for this venue",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5948,6 +6056,9 @@
   "address": "155 5th St, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.359,
+  "prediction_note": "36% confident; runner-up Other (31%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5966,6 +6077,9 @@
   "status": "No closure reports",
   "status_note": "Listings active in Oct 2026",
   "status_source": "https://www.tagvenue.com/us/venues/san-francisco/22216/f8-nightclub-bar",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5979,6 +6093,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -5997,6 +6114,9 @@
   "address_note": "Address recalled, not looked up; verify",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6011,6 +6131,9 @@
   "location_precision": "City only",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6027,6 +6150,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.718,
+  "prediction_note": "72% confident; runner-up Bar/Resturant (9%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6039,6 +6165,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6051,6 +6180,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6068,6 +6200,9 @@
   "address": "88 Colin P Kelly Jr St, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6082,6 +6217,9 @@
   "location_precision": "City only",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6100,6 +6238,9 @@
   "address_note": "Address recalled, not looked up; verify",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.679,
+  "prediction_note": "68% confident; runner-up Club (9%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6117,6 +6258,9 @@
   "address_note": "Address recalled, not looked up; verify",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.334,
+  "prediction_note": "33% confident; runner-up Theater (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6129,6 +6273,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6148,6 +6295,9 @@
   "status": "Unclear",
   "status_note": "Only undated coverage found",
   "status_source": "https://www.tablehopper.com/lush/the-lush-icon-ultra-lounge/",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6161,6 +6311,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6179,6 +6332,9 @@
   "status": "Unclear",
   "status_note": "2015 redevelopment fight; no current status found",
   "status_source": "https://48hills.org/2015/03/the-tragedy-of-innermission",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.359,
+  "prediction_note": "36% confident; runner-up Other (31%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6195,6 +6351,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.718,
+  "prediction_note": "72% confident; runner-up Bar/Resturant (9%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6208,6 +6367,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6221,6 +6383,9 @@
   "shows_listed": 3,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.359,
+  "prediction_note": "36% confident; runner-up Other (31%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6238,6 +6403,9 @@
   "status": "No closure reports",
   "status_note": "Reviews from Sept 2026",
   "status_source": "https://www.opentable.com/r/local-edition-san-francisco",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6250,6 +6418,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6270,6 +6441,9 @@
   "status": "Unclear",
   "status_note": "Only ~2010 coverage found",
   "status_source": "https://urbandaddy.com/articles/8363/san-francisco/manor-west-mind-your-manors-new-upscale-nightclub-in-soma",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6282,6 +6456,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Private event venue",
+  "prediction_confidence": 0.423,
+  "prediction_note": "42% confident; runner-up Other (41%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6295,6 +6472,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6313,6 +6493,9 @@
   "status": "Closed",
   "status_note": "Lost its lease; closed late 2019",
   "status_source": "https://sfist.com/2019/06/05/mezzanine-is-closing-in-october-canceling-holiday-and-new-years-events",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6325,6 +6508,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.5,
+  "prediction_note": "50% confident; runner-up Other (14%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6344,6 +6530,9 @@
   "status": "Unclear",
   "status_note": "No current status found",
   "status_source": "https://sf.funcheap.com/venue/nwblk/",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6356,6 +6545,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6368,6 +6560,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6382,6 +6577,9 @@
   "location_precision": "City only",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.659,
+  "prediction_note": "66% confident; runner-up Club (8%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6395,6 +6593,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6411,6 +6612,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6424,6 +6628,9 @@
   "shows_listed": 15,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6440,6 +6647,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.603,
+  "prediction_note": "60% confident; runner-up Club (11%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6453,6 +6663,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6465,6 +6678,9 @@
   "shows_listed": 2,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6478,6 +6694,9 @@
   "shows_listed": 2,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6491,6 +6710,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6511,6 +6733,9 @@
   "status": "Renamed / now another venue",
   "status_note": "Closed 2017; space reopened as August Hall",
   "status_source": "https://en.wikipedia.org/wiki/Ruby_Skye",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6524,6 +6749,9 @@
   "shows_listed": 3,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6538,6 +6766,9 @@
   "location_precision": "City only",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6555,6 +6786,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.525,
+  "prediction_note": "52% confident; runner-up Theater (15%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6572,6 +6806,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.525,
+  "prediction_note": "52% confident; runner-up Theater (15%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6585,6 +6822,9 @@
   "shows_listed": 3,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6598,6 +6838,9 @@
   "shows_listed": 11,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.545,
+  "prediction_note": "55% confident; runner-up Small Room (14%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6611,6 +6854,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.704,
+  "prediction_note": "70% confident; runner-up Club (8%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6631,6 +6877,9 @@
   "status": "Renamed / now another venue",
   "status_note": "Closed 2017 with Ruby Skye; space became Fifth Arrow",
   "status_source": "https://discotech.me/san-francisco/ruby-skye-slide-close-2017/",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.656,
+  "prediction_note": "66% confident; runner-up Other (12%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6649,6 +6898,9 @@
   "status": "Closed",
   "status_note": "Closed 2020; later the club Yolo, which also closed",
   "status_source": "https://www.musictimes.com/articles/81132/20200321/slims-to-shut-down.htm",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6662,6 +6914,9 @@
   "location_precision": "City only",
   "status": "Unclear",
   "status_note": "No source found for this venue",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6675,6 +6930,9 @@
   "shows_listed": 3,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6693,6 +6951,9 @@
   "address_note": "Address recalled, not looked up; verify",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6706,6 +6967,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6719,6 +6983,9 @@
   "shows_listed": 5,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6739,6 +7006,9 @@
   "status": "Closed",
   "status_note": "Closed January 2015",
   "status_source": "https://www.sfstation.com/2015/01/22/supperclub-to-close-in-soma-this-weekend/",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.438,
+  "prediction_note": "44% confident; runner-up Other (13%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6752,6 +7022,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6770,6 +7043,9 @@
   "status": "No closure reports",
   "status_note": "Event-rental listings active",
   "status_source": "https://www.partyslate.com/venues/terra-gallery-event-venue",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.41,
+  "prediction_note": "41% confident; runner-up Private event venue (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6783,6 +7059,9 @@
   "shows_listed": 4,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.278,
+  "prediction_note": "28% confident; runner-up Private event venue (18%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6799,6 +7078,9 @@
   "address": "1425 Folsom St, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.278,
+  "prediction_note": "28% confident; runner-up Private event venue (18%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6819,6 +7101,9 @@
   "status": "Closed",
   "status_note": "Permanently closed",
   "status_source": "https://whatnowsf.com/haight-ashbury-gaining-an-irish-pub",
+  "predicted_type": "Bar/Resturant",
+  "prediction_confidence": 0.301,
+  "prediction_note": "30% confident; runner-up Club (29%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6832,6 +7117,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.278,
+  "prediction_note": "28% confident; runner-up Private event venue (18%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6846,6 +7134,9 @@
   "location_precision": "City only",
   "status": "Unclear",
   "status_note": "No source found for this venue",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.278,
+  "prediction_note": "28% confident; runner-up Private event venue (18%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6858,6 +7149,9 @@
   "shows_listed": 2,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6871,6 +7165,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6887,6 +7184,9 @@
   "location_precision": "Address (OSM name match)",
   "status": "Open (assumed)",
   "status_note": "Hotel, landmark, campus or long-running annual festival",
+  "predicted_type": "Bar/Resturant",
+  "prediction_confidence": 0.372,
+  "prediction_note": "37% confident; runner-up Other (23%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6903,6 +7203,9 @@
   "address": "Ellis Street, San Francisco, 94108",
   "location_precision": "Address (OSM name match)",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6923,6 +7226,9 @@
   "status": "Renamed / now another venue",
   "status_note": "Closed May 2015; reopened as Love + Propaganda",
   "status_source": "https://discotech.me/san-francisco/vessel-sf-closing-may-30-2015/",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6936,6 +7242,9 @@
   "shows_listed": 2,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Club",
+  "prediction_confidence": 0.359,
+  "prediction_note": "36% confident; runner-up Other (31%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6949,6 +7258,9 @@
   "shows_listed": 3,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6962,6 +7274,9 @@
   "shows_listed": 1,
   "location_precision": "City only",
   "status": "Not yet checked",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.371,
+  "prediction_note": "37% confident; runner-up Club (19%)",
   "searchable": "No website to crawl"
  },
  {
@@ -6981,6 +7296,9 @@
   "status": "Closed",
   "status_note": "Sold 2014, renamed The Addition, closed Jan 2015",
   "status_source": "https://kqed.org/arts/10297603/the-addition-formerly-yoshis-in-san-francisco-to-abruptly-close",
+  "predicted_type": "Other",
+  "prediction_confidence": 0.477,
+  "prediction_note": "48% confident; runner-up Club (17%)",
   "searchable": "No website to crawl"
  }
 ]

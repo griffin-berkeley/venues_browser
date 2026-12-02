@@ -31,6 +31,7 @@ async function init() {
   });
   INDEX = new BM25(ITEMS, CFG.searchFields);
   renderStatic();
+  renderPredictions();
   readHash(); render();
   initMap();
   initCapSlider();
@@ -399,6 +400,46 @@ function renderDock(n) {
 }
 
 // ---------- detail ----------
+// ---------- 05: predictions for the unlabeled venues ----------
+async function renderPredictions() {
+  const P = CFG.predictions; if (!P || !$("#predictions")) return;
+  $("#pred-kicker").textContent = P.kicker || "";
+  $("#pred-heading").textContent = P.heading || "";
+  $("#pred-text").innerHTML = (P.draft ? `<p class="draft-tag">draft text</p>` : "") + (P.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join("");
+  let S = null;
+  try { S = await (await fetch(P.summary)).json(); } catch (e) { /* summary is optional */ }
+  const pct = x => Math.round(100 * x) + "%";
+  const idx = ITEMS.map((it, i) => it.predicted_type ? i : -1).filter(i => i >= 0)
+    .sort((a, b) => ITEMS[b].prediction_confidence - ITEMS[a].prediction_confidence);
+  if (S) $("#pred-stats").innerHTML = [
+    [fmt(S.predicted), "unlabeled venues predicted"],
+    [pct(S.cv_accuracy), `model accuracy on labeled venues (${S.cv_folds}-fold)`, true],
+    [pct(S.majority_baseline.accuracy), `baseline: always "${S.majority_baseline.label}"`],
+    [pct(S.mean_confidence), "average confidence"],
+  ].map(([b, s, hot]) => `<div class="stat${hot ? " hot" : ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  // predicted type counts
+  const cnt = new Map(); idx.forEach(i => cnt.set(ITEMS[i].predicted_type, (cnt.get(ITEMS[i].predicted_type) || 0) + 1));
+  const rows = [...cnt.entries()].sort((a, b) => b[1] - a[1]), max = rows.length ? rows[0][1] : 1;
+  $("#pred-fig").innerHTML = `<div class="fig">${rows.map(([t, n]) => `<button type="button" class="row prow" data-t="${esc(t)}"><span><em class="tdot" style="background:${typeColor(t)}"></em>${esc(t)}</span><i style="--w:${100 * n / max}%"></i><b>${n}</b></button>`).join("")}
+    <small>${esc(P.caption || "")}</small></div>`;
+  $("#pred-fig").querySelectorAll(".prow").forEach(b => b.onclick = () => {
+    state.sel = { predicted_type: [b.dataset.t] }; state.q = ""; state.cap = null; state.page = 0; $("#q").value = ""; go();
+    $("#browse").scrollIntoView({ behavior: "smooth" });
+  });
+  // every prediction, most confident first
+  const SHOW = 12;
+  const line = i => { const it = ITEMS[i];
+    return `<li><button type="button" data-i="${i}"><span class="pn">${esc(it.venue)}<small>${esc(it.city || "")}</small></span>
+      <span class="pt"><i class="tdot" style="background:${typeColor(it.predicted_type)}"></i>${esc(it.predicted_type)}</span>
+      <span class="pc"><i style="--w:${Math.round(100 * it.prediction_confidence)}%"></i>${pct(it.prediction_confidence)}</span></button></li>`; };
+  $("#pred-list").innerHTML = `<div class="plist-h"><span>venue</span><span>predicted type</span><span>confidence</span></div>
+    <ol>${idx.map((i, k) => line(i).replace("<li>", k >= SHOW ? '<li class="more" hidden>' : "<li>")).join("")}</ol>
+    ${idx.length > SHOW ? `<button type="button" class="qgo" id="pred-more">show all ${idx.length} →</button>` : ""}`;
+  $("#pred-list").querySelectorAll("ol button").forEach(b => b.onclick = () => showDetail(+b.dataset.i));
+  const more = $("#pred-more");
+  if (more) more.onclick = () => { $("#pred-list").querySelectorAll("li.more").forEach(li => li.hidden = false); more.remove(); };
+}
+
 function showDetail(i) {
   const it = ITEMS[i], D = CFG.detail;
   const row = (k, label) => {

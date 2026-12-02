@@ -207,6 +207,30 @@ h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 .fig.cm td.col.bot{border-bottom:3px solid var(--ink)}
 .fig.cm thead th.col-h span{font-weight:700;color:#e4202a}
 
+/* ---------- 05 predictions ---------- */
+.pred-stats{margin-top:0}
+.pred-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start;margin:8px 0 40px}
+@media (max-width:860px){.pred-grid{grid-template-columns:1fr}}
+.pred-text p{font:400 17px/1.65 var(--body);margin:0 0 14px;max-width:62ch}
+.pred-text .draft-tag{display:inline-block;font:400 10px/1 var(--pixel);text-transform:uppercase;border:1px dashed var(--ink-2);color:var(--ink-2);padding:5px 7px;margin-bottom:16px}
+.pred-fig{margin:0}
+.prow{all:unset;box-sizing:border-box;width:100%;cursor:pointer}
+.prow:hover span{text-decoration:underline}
+.prow .tdot{margin-right:6px}
+.plist{border-top:1px solid var(--line)}
+.plist-h,.plist li button{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+.plist-h{font:400 10px var(--pixel);text-transform:uppercase;color:var(--ink-2);padding:10px 0}
+.plist ol{list-style:none;margin:0 0 18px;padding:0}
+.plist li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--paper-2)}
+.plist li button:hover{background:var(--paper-2)}
+.plist .pn{font:700 15px var(--body);overflow-wrap:anywhere}
+.plist .pn small{display:block;font:12px var(--mono);color:var(--ink-2)}
+.plist .pt{font:12px var(--mono);text-transform:uppercase}
+.plist .pc{display:flex;align-items:center;gap:8px;font:12px var(--mono)}
+.plist .pc i{flex:1;height:6px;background:var(--paper-2);position:relative}
+.plist .pc i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--hot)}
+@media (max-width:600px){.plist-h,.plist li button{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.plist .pc,.plist-h span:last-child{display:none}}
+
 /* ---------- browse ---------- */
 #search-form{display:flex;margin:0 0 28px;max-width:760px}
 #q{flex:1;min-width:0;padding:15px 16px;border:1px solid var(--line);border-right:0;background:var(--paper);font-family:var(--mono)}

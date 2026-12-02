@@ -136,6 +136,11 @@
       "field": "shows_listed",
       "label": "most shows listed",
       "desc": true
+    },
+    {
+      "field": "prediction_confidence",
+      "label": "most confident prediction",
+      "desc": true
     }
   ],
   "detail": [
@@ -150,6 +155,14 @@
     [
       "venue_type",
       "Venue type"
+    ],
+    [
+      "predicted_type",
+      "Predicted type (HW3 model)"
+    ],
+    [
+      "prediction_note",
+      "Model confidence"
     ],
     [
       "capacity",
@@ -290,6 +303,11 @@
         "Original collection + SF show list",
         "SF show list"
       ]
+    },
+    {
+      "field": "predicted_type",
+      "label": "Predicted type (unlabeled only)",
+      "collapsed": true
     }
   ],
   "essay": {
@@ -490,5 +508,17 @@
       ],
       "highlight_col": "Club"
     }
+  },
+  "predictions": {
+    "kicker": "Predicting the unlabeled",
+    "heading": "what would the classifier call them?",
+    "summary": "data/predicted_types_summary.json",
+    "draft": true,
+    "paragraphs": [
+      "[Placeholder: replace with your analysis.] Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.",
+      "[Placeholder.] Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum, nullam quis risus eget urna mollis ornare vel eu leo.",
+      "[Placeholder.] Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod."
+    ],
+    "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the unlabeled ones."
   }
 }
