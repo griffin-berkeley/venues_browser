@@ -138,6 +138,10 @@ h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 .map-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:2px 12px}
 .map-key li{white-space:nowrap}
 .map-key-foot{margin:6px 0 0;padding-top:5px;border-top:1px solid #000}
+.heat-toggle{display:flex;align-items:center;gap:4px;margin:6px 0 0;padding-top:5px;border-top:1px solid #000;cursor:pointer;white-space:nowrap}
+.heat-toggle input{margin:0 2px 0 0;accent-color:#3557e6}
+.map-hint .k.heat{width:34px;height:9px;border-radius:5px;background:linear-gradient(90deg,#1c2b6b,#3557e6,#2a96a0,#2fbf8a,#fde725)}
+.leaflet-heatmap-layer{opacity:.8}
 .tdot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #000;margin-right:5px;vertical-align:-1px}
 @media (max-width:600px){.map-hint{display:none}}
 .leaflet-tooltip.vtip{background:#000;color:#fff;border:0;border-radius:0;font:700 12px var(--mono);text-transform:uppercase;box-shadow:none;padding:4px 8px}

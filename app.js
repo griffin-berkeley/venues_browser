@@ -229,7 +229,7 @@ function renderTypes(base) {
 //   2. CARTO raster tiles, which cover the vector layer whenever they load;
 //   3. venue dots, clustered when they overlap.
 const MAPC = { red: "#e4202a", ink: "#111", paper: "#fff" };
-let CLUSTER;
+let CLUSTER, HEAT;
 const typeColor = v => (CFG.map.typeColors || {})[v] || "#8c8c8c";
 const MAP_TYPE = () => CFG.map.typeField || CFG.typeCards.field;   // hand label, else the machine label
 const itemType = i => [...VALS[i][MAP_TYPE()]][0];
@@ -258,7 +258,9 @@ async function initMap() {
     const n = v => VALS.filter(o => o[T.field].has(v)).length;
     const vals = [...all].sort((x, y) => (T.residual.includes(x) - T.residual.includes(y)) || n(y) - n(x));
     d.innerHTML = `<ul class="map-key">${vals.map(v => `<li><span class="k dot" style="background:${typeColor(v)}"></span>${esc(v)}</li>`).join("")}</ul>
+      <label class="heat-toggle"><input type="checkbox" id="heat-on" checked> <span class="k heat"></span> venue density heatmap</label>
       <p class="map-key-foot"><span class="k ring mach"></span> blue ring = machine labeled<br><span class="k ring"></span> dashed = city only (no address)</p>`;
+    L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
     return d; };
   hint.addTo(MAP);
   CLUSTER = L.markerClusterGroup ? L.markerClusterGroup({
@@ -267,6 +269,15 @@ async function initMap() {
       return L.divIcon({ className: "vcluster", html: `<span>${n}</span>`, iconSize: [s, s] }); },
   }) : L.layerGroup();
   CLUSTER.addTo(MAP);
+  // density heatmap of the venues currently shown, under the dots; same dark blue -> green -> yellow ramp as the confusion matrix
+  if (L.heatLayer) {
+    MAP.createPane("heat").style.zIndex = 350;
+    HEAT = L.heatLayer([], { radius: 38, blur: 30, maxZoom: 12, max: 1.6, minOpacity: 0.18,
+      gradient: { 0.2: "#1c2b6b", 0.45: "#3557e6", 0.65: "#2a96a0", 0.82: "#2fbf8a", 1: "#fde725" } });
+    const showHeat = on => { if (on) { HEAT.addTo(MAP); MAP.getPane("heat").appendChild(HEAT._canvas); } else MAP.removeLayer(HEAT); };
+    showHeat(true);
+    const cb = document.getElementById("heat-on"); if (cb) cb.onchange = () => showHeat(cb.checked);
+  }
   ITEMS.forEach((it, i) => {
     let ll = it.lat != null ? [it.lat, it.lon] : (M.cityCoords[it.city] || null);
     if (!ll) return;
@@ -291,6 +302,7 @@ function renderMap(base) {
     CLUSTER.clearLayers();
     const show = MARKERS.filter((mk, i) => mk && hitSet.has(i)).map(mk => mk.m);
     CLUSTER.addLayers ? CLUSTER.addLayers(show) : show.forEach(m => CLUSTER.addLayer(m));
+    if (HEAT) HEAT.setLatLngs(show.map(m => m.getLatLng()));   // heat follows the active filters
   }
   // city list (region > city), counts ignore the location filter
   const f = facetOf("place"), c = counts(base, "place"), sel = state.sel.place || [];
