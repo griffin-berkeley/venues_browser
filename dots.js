@@ -96,14 +96,18 @@
     // starts sharp at the top of the page; scrolling drives most of it, time adds a slow shimmer
     const ph = s / 150, wave = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
     const fog = reduce ? 0 : Math.min(1, 0.88 * wave(ph + 0.9 * Math.sin(ph * 0.43)) ** 2 + 0.14 * wave(t * 0.0009) ** 2);
-    const blur = fog * 12, ghost = fog * 22, swell = 1 + fog * 0.4, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
-    const r = STEP * 0.36 * swell, path = new Path2D();
+    const blur = fog * 9, ghost = fog * 20, swell = 1 + fog * 0.4, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
+    const r = STEP * 0.44 * swell, path = new Path2D(), halo = new Path2D();
     for (const [x, y] of DOTS) {
       const X = TW / 2 + (x - TW / 2) * breathe, Y = TH / 2 + (y - TH / 2) * breathe;
       path.moveTo(X + r, Y); path.arc(X, Y, r, 0, 6.2832);
+      halo.rect(X - STEP * 0.75, Y - STEP * 0.75, STEP * 1.5, STEP * 1.5);
     }
     tx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
     tx.clearRect(0, 0, TW, TH);
+    // a paper-coloured block behind the letters hides the background field, so the title reads clearly
+    tx.fillStyle = css("--paper") || "#fff";
+    tx.filter = "blur(6px)"; tx.fill(halo); tx.filter = "none"; tx.fill(halo);
     tx.fillStyle = INK;
     if (ghost > 1) { // double vision: a fainter, blurrier copy drifting off to the side
       tx.save(); tx.globalAlpha = 0.4 * fog; tx.filter = `blur(${(blur * 1.5).toFixed(1)}px)`;
