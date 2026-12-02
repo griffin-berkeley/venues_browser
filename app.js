@@ -151,16 +151,10 @@ function renderStatic() {
   const S = CFG.site;
   document.title = S.title;
   $("#kicker").textContent = S.kicker || "";
-  // ransom-note title: words/letters as cut-out scraps; deterministic jitter so it looks the same every load
-  if (S.titleWords) {
-    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const jit = () => `--r:${(rnd() * 7 - 3.5).toFixed(1)}deg;--y:${(rnd() * 10 - 5).toFixed(0)}px`;
-    const LSTY = ["a", "c", "b", "e", "a", "c"];
-    $("#title").setAttribute("aria-label", S.title);
-    $("#title").innerHTML = S.titleWords.map(([w, s]) => w === "\n" ? "<br>" :
-      s === "letters" ? `<span class="rn-word" aria-hidden="true">${[...w].map((ch, k) => `<span class="rn rn-${LSTY[k % LSTY.length]} rn-l" style="${jit()}">${esc(ch)}</span>`).join("")}</span>`
-                      : `<span class="rn rn-${s}" aria-hidden="true" style="${jit()}">${esc(w)}</span>`).join(" ");
-  } else $("#title").innerHTML = S.titleHtml || esc(S.title);
+  // the visible title is drawn in dots by dots.js; the h1 keeps the real text for screen readers and search
+  $("#title").textContent = S.title;
+  $("#title").dataset.lines = JSON.stringify(S.titleLines || S.title.split(" "));
+  document.dispatchEvent(new Event("title-ready"));
   $("#intro").textContent = S.intro || "";
   $("#footer").innerHTML = S.footerHtml || "";
   $("#types-heading").textContent = CFG.typeCards.heading || "";
