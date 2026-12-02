@@ -116,9 +116,9 @@
       [0.17, 440, 300, -35, P_CLIMB],  // climbing the stage front
       [0.24, 380, 217, 0,   P_CHEER],  // up on stage
       [0.30, 392, 217, 8,   P_CHEER],
-      [0.35, 394, 238, 18,  P_CROUCH],
-      [0.42, 540, 205, 55,  P_AIR],    // dive
-      [0.50, 680, 262, 88,  P_LAND],   // caught
+      [0.36, 394, 238, 18,  P_CROUCH],
+      [0.48, 540, 205, 55,  P_AIR],    // dive (slower leap)
+      [0.60, 680, 262, 88,  P_LAND],   // caught
     ];
     const mix = (A, B, t) => A.map((v, k) => lerp(v, B[k], t));
     function fanState(i, p, beat) {
@@ -127,7 +127,7 @@
       if (t < FK[FK.length - 1][0]) {
         let k = 0; while (k < FK.length - 2 && t > FK[k + 1][0]) k++;
         const a = FK[k], b = FK[k + 1], u = ease(clamp((t - a[0]) / (b[0] - a[0])));
-        return { x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), rot: lerp(a[3], b[3], u), j: mix(a[4], b[4], u), surfing: t > 0.42 };
+        return { x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), rot: lerp(a[3], b[3], u), j: mix(a[4], b[4], u), surfing: t > 0.48 };
       }
       const since = (t - FK[FK.length - 1][0]) / N;   // page units since being caught
       const x = 680 + since * SURF;
@@ -156,11 +156,9 @@
       const thump = 1 + 0.12 * Math.abs(Math.sin(s / 25));
       cones.forEach(cn => cn.setAttribute("r", 24 * thump));
       hint.style.opacity = clamp(1 - p * 18);
-      // camera: keep the band and stage front in shot until the current fan is caught, then follow them
-      const cur = st[Math.min(N - 1, Math.floor(p * N))];
+      // fixed camera: the stage front sits about a third of the way across, the crowd fills the rest
       const vh = 360, vw = vh * (svg.clientWidth || 1200) / (svg.clientHeight || 120);
-      const focus = cur && cur.surfing ? cur.x : 330;
-      const vx = clamp(focus - vw * 0.42, -2400, 3600 - vw);
+      const vx = clamp(STAGE_X - vw * 0.36, -2400, 3600 - vw);
       svg.setAttribute("viewBox", `${vx.toFixed(1)} 80 ${vw.toFixed(1)} ${vh}`);
       hint.setAttribute("x", Math.max(560, vx + 20));
     }
