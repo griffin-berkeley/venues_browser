@@ -60,7 +60,7 @@
       const hx = x, hy = foot - q.lift - Math.max(L[3], Rl[3]);
       const r = q.lean * D, sx = hx + Math.sin(r) * TOR, sy = hy - Math.cos(r) * TOR, nr = r + (q.nod || 0) * D;
       const cx = sx + Math.sin(nr) * (NECK), cy = sy - Math.cos(nr) * NECK;
-      const arm = ([a, b]) => { const t1 = a * D + r, t2 = t1 + b * D, ex = sx + Math.sin(t1) * ARM, ey = sy + Math.cos(t1) * ARM;
+      const arm = ([a, b]) => { const t1 = a * D - r, t2 = t1 + b * D, ex = sx + Math.sin(t1) * ARM, ey = sy + Math.cos(t1) * ARM;
         return `M${f1(sx)} ${f1(sy)}L${f1(ex)} ${f1(ey)}L${f1(ex + Math.sin(t2) * ARM)} ${f1(ey + Math.cos(t2) * ARM)}`; };
       p.body.setAttribute("d", `M${f1(hx + L[2])} ${f1(hy + L[3])}L${f1(hx + L[0])} ${f1(hy + L[1])}L${f1(hx)} ${f1(hy)}L${f1(hx + Rl[0])} ${f1(hy + Rl[1])}L${f1(hx + Rl[2])} ${f1(hy + Rl[3])}` +
         `M${f1(hx)} ${f1(hy)}L${f1(sx)} ${f1(sy)}L${f1(cx - Math.sin(nr) * R)} ${f1(cy + Math.cos(nr) * R)}` + arm(q.aL) + arm(q.aR));
@@ -104,7 +104,7 @@
       if (opts.instrument) { P.body = el("path", { class: "ln red" }, g); P.neck = el("line", { class: "ln red" }, g); }
       if (opts.mic) { P.mic = el("line", { class: "ln red" }, g); P.micHead = el("circle", { class: "ln red", r: 6 }, g); }
       const limb = (ox, oy, r, a1, a2, l1, l2, A, B) => {
-        const t1 = r + a1 * D, ex = ox + Math.sin(t1) * l1, ey = oy + Math.cos(t1) * l1;
+        const t1 = a1 * D - r, ex = ox + Math.sin(t1) * l1, ey = oy + Math.cos(t1) * l1;
         const t2 = t1 + a2 * D, wx = ex + Math.sin(t2) * l2, wy = ey + Math.cos(t2) * l2;
         set(A, ox, oy, ex, ey); set(B, ex, ey, wx, wy); return [wx, wy, t2];
       };
@@ -159,8 +159,8 @@
     const P_CROWD = [-150, 20, 150, -20, 8, 0, -8, 0];            // in the pit, arms up
     const P_CLIMB = [-110, 30, -80, 40, -70, 110, 5, 0];           // hauling onto the stage, one knee up
     const P_CHEER = [-160, 10, 160, -10, 10, 0, -10, 0];           // on stage, arms up
-    const P_CROUCH = [70, 40, 20, -40, 60, -90, 30, -80], P_AIR = [150, 10, 170, -10, 10, -20, -10, -30];
-    const P_LAND = [150, 0, 175, 0, 0, -10, -12, -20], P_SURF = [120, 30, 175, 0, 4, -20, -6, -10];
+    const P_CROUCH = [-80, -20, -60, -30, -60, 90, -40, 80], P_AIR = [-120, -20, -150, 20, -50, 30, -70, 40]; // back to the crowd, then a back-flop
+    const P_LAND = [-110, -30, -140, 20, -35, 50, -55, 60], P_SURF = [-100, -40, -150, 30, -30, 45, -50, 55]; // flat on their back, limbs up
     // keyframes within a fan's turn: [t, x, hipY, rot, pose]
     const FK = [
       [0.00, 478, 346, 0,   P_CROWD],
@@ -168,9 +168,9 @@
       [0.17, 440, 300, -35, P_CLIMB],  // climbing the stage front
       [0.24, 380, 217, 0,   P_CHEER],  // up on stage
       [0.30, 392, 217, 8,   P_CHEER],
-      [0.36, 394, 238, 18,  P_CROUCH],
-      [0.48, 560, 172, 55,  P_AIR],    // dive (slower leap)
-      [0.60, 680, 214, 88,  P_LAND],   // caught
+      [0.36, 394, 238, -8,  P_CROUCH],
+      [0.48, 560, 172, 70,  P_AIR],    // dive (slower leap)
+      [0.60, 680, 214, 92,  P_LAND],   // caught
     ];
     const mix = (A, B, t) => A.map((v, k) => lerp(v, B[k], t));
     function fanState(i, p, beat) {
@@ -184,7 +184,7 @@
       const since = (t - FK[FK.length - 1][0]) / N;   // page units since being caught
       const x = 680 + since * SURF;
       if (x > 3500) return null;
-      return { x, y: 214 + Math.sin(beat * 0.4 + i) * 4, rot: 88 + Math.sin(beat * 0.3 + i) * 4, j: mix(P_LAND, P_SURF, clamp(since * 30)), surfing: true };
+      return { x, y: 214 + Math.sin(beat * 0.4 + i) * 4, rot: 92 + Math.sin(beat * 0.3 + i) * 4, j: mix(P_LAND, P_SURF, clamp(since * 30)), surfing: true };
     }
 
     const hint = el("text", { class: "hint", x: 560, y: 170 }); hint.textContent = "keep scrolling ↓";
