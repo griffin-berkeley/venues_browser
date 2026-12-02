@@ -230,6 +230,7 @@ function renderTypes(base) {
 //   3. venue dots, clustered when they overlap.
 const MAPC = { red: "#e4202a", ink: "#111", paper: "#fff" };
 let CLUSTER, HEAT;
+const OPEN_REGIONS = new Set();   // map sidebar: which place regions are expanded
 const typeColor = v => (CFG.map.typeColors || {})[v] || "#8c8c8c";
 const MAP_TYPE = () => CFG.map.typeField || CFG.typeCards.field;   // hand label, else the machine label
 const itemType = i => [...VALS[i][MAP_TYPE()]][0];
@@ -314,11 +315,19 @@ function renderMap(base) {
   const all = new Set(); VALS.forEach(o => o.place.forEach(v => all.add(v)));
   const tops = [...all].filter(v => parts(f, v).length === 1).sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0));
   const btn = (v, label) => `<li><button class="${sel.includes(v) ? "on" : ""} ${c.get(v) ? "" : "zero"}" data-v="${esc(v)}"><span>${esc(label)}</span><span>${c.get(v) || 0}</span></button></li>`;
+  // regions are collapsed until clicked open (or until one of their cities is selected)
   $("#city-list").innerHTML = tops.map(t => {
     const kids = [...all].filter(v => v.startsWith(t + "/"));
-    return kids.length ? `<li class="region">${esc(t)}</li>` + btn(t, "all " + t) + kids.sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0)).map(k => btn(k, parts(f, k).pop())).join("") : `<li class="region solo"><button class="${sel.includes(t) ? "on" : ""} ${c.get(t) ? "" : "zero"}" data-v="${esc(t)}"><span>${esc(t)}</span><span>${c.get(t) || 0}</span></button></li>`; // single-city region: its own heading
+    if (!kids.length) return `<li class="region solo"><button class="${sel.includes(t) ? "on" : ""} ${c.get(t) ? "" : "zero"}" data-v="${esc(t)}"><span>${esc(t)}</span><span>${c.get(t) || 0}</span></button></li>`; // single-city region: its own heading
+    const open = OPEN_REGIONS.has(t) || sel.some(v => v === t || v.startsWith(t + "/"));
+    const head = `<li class="region"><button type="button" class="reg-toggle${open ? " open" : ""}" data-r="${esc(t)}" aria-expanded="${open}">
+      <span><i aria-hidden="true">${open ? "▾" : "▸"}</i> ${esc(t)}</span><span>${c.get(t) || 0}</span></button></li>`;
+    return head + (open ? btn(t, "all " + t) + kids.sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0)).map(k => btn(k, parts(f, k).pop())).join("") : "");
   }).join("");
-  document.querySelectorAll("#city-list button").forEach(b => b.onclick = () => { toggle("place", b.dataset.v); go(); fitToHits(); });
+  document.querySelectorAll("#city-list button[data-v]").forEach(b => b.onclick = () => { toggle("place", b.dataset.v); go(); fitToHits(); });
+  document.querySelectorAll("#city-list .reg-toggle").forEach(b => b.onclick = () => {
+    const r = b.dataset.r; OPEN_REGIONS.has(r) ? OPEN_REGIONS.delete(r) : OPEN_REGIONS.add(r); renderMap(base);
+  });
 }
 function fitToHits() {
   if (!MAP) return;

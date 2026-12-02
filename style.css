@@ -183,7 +183,10 @@ h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 .city-list li button:hover{background:var(--paper-2)}
 .city-list li button.on{background:var(--hot);color:#fff}
 .city-list li button.zero{opacity:.3}
-.city-list li.region{font-size:15px;padding:16px 16px 8px;border-bottom:1px solid var(--line)}
+.city-list li.region{font-size:15px;border-bottom:1px solid var(--line)}
+.city-list li.region .reg-toggle{font:900 15px var(--display);font-stretch:125%;padding:14px 16px}
+.city-list li.region .reg-toggle i{font-style:normal;display:inline-block;width:1em;color:var(--blue)}
+.city-list li.region .reg-toggle.open{background:var(--paper-2)}
 .city-list li.region.solo{padding:0}
 .city-list li.region.solo button{font:900 15px var(--display);font-stretch:125%;padding:14px 16px}
 
