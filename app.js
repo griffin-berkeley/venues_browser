@@ -212,7 +212,8 @@ function renderTypes(base) {
 const MAPC = { red: "#e4202a", ink: "#111", paper: "#fff" };
 let CLUSTER;
 const typeColor = v => (CFG.map.typeColors || {})[v] || "#8c8c8c";
-const itemType = i => [...VALS[i][CFG.typeCards.field]][0];
+const MAP_TYPE = () => CFG.map.typeField || CFG.typeCards.field;   // hand label, else the machine label
+const itemType = i => [...VALS[i][MAP_TYPE()]][0];
 async function initMap() {
   if (typeof L === "undefined") { $("#map").innerHTML = `<p class="empty">Map library failed to load.</p>`; return; }
   const M = CFG.map;
@@ -234,11 +235,11 @@ async function initMap() {
   MAP.on("mouseout", () => MAP.scrollWheelZoom.disable());
   const hint = L.control({ position: "topright" });
   hint.onAdd = () => { const d = L.DomUtil.create("div", "map-hint");
-    const T = CFG.typeCards, all = new Set(); VALS.forEach(o => o[T.field].forEach(v => all.add(v)));
+    const T = { ...CFG.typeCards, field: MAP_TYPE() }, all = new Set(); VALS.forEach(o => o[T.field].forEach(v => all.add(v)));
     const n = v => VALS.filter(o => o[T.field].has(v)).length;
     const vals = [...all].sort((x, y) => (T.residual.includes(x) - T.residual.includes(y)) || n(y) - n(x));
     d.innerHTML = `<ul class="map-key">${vals.map(v => `<li><span class="k dot" style="background:${typeColor(v)}"></span>${esc(v)}</li>`).join("")}</ul>
-      <p class="map-key-foot"><span class="k ring"></span> dashed = city only (no address)</p>`;
+      <p class="map-key-foot"><span class="k ring mach"></span> blue ring = machine labeled<br><span class="k ring"></span> dashed = city only (no address)</p>`;
     return d; };
   hint.addTo(MAP);
   CLUSTER = L.markerClusterGroup ? L.markerClusterGroup({
@@ -255,10 +256,10 @@ async function initMap() {
       const a = i * 2.399963, r = 0.004 + 0.0012 * Math.sqrt(i % 40);
       ll = [ll[0] + r * Math.sin(a), ll[1] + r * 1.25 * Math.cos(a)];
     }
-    const type = itemType(i);
-    const m = L.circleMarker(ll, { radius: 7, weight: 2, color: MAPC.ink, fillOpacity: approx ? 0.55 : 1,
-      fillColor: typeColor(type), dashArray: approx ? "3 2" : null });
-    m.bindTooltip(`${esc(it.venue)} · ${esc(type)}${approx ? " · city only" : ""}`, { className: "vtip", direction: "top", offset: [0, -6] });
+    const type = itemType(i), mach = !!it.machine_labeled;
+    const m = L.circleMarker(ll, { radius: mach ? 8 : 7, weight: mach ? 3 : 2, color: mach ? (M.machineBorder || "#3557e6") : MAPC.ink,
+      fillOpacity: approx ? 0.55 : 1, fillColor: typeColor(type), dashArray: approx ? "3 2" : null });
+    m.bindTooltip(`${esc(it.venue)} · ${esc(type)}${mach ? " (machine labeled)" : ""}${approx ? " · city only" : ""}`, { className: "vtip", direction: "top", offset: [0, -6] });
     m.on("click", () => showDetail(i));
     MARKERS[i] = { m, approx };
   });
@@ -400,7 +401,7 @@ function renderDock(n) {
 }
 
 // ---------- detail ----------
-// ---------- 05: predictions for the unlabeled venues ----------
+// ---------- 05: machine-labeled venues (types predicted by the HW3 classifier) ----------
 async function renderPredictions() {
   const P = CFG.predictions; if (!P || !$("#predictions")) return;
   $("#pred-kicker").textContent = P.kicker || "";
@@ -412,7 +413,7 @@ async function renderPredictions() {
   const idx = ITEMS.map((it, i) => it.predicted_type ? i : -1).filter(i => i >= 0)
     .sort((a, b) => ITEMS[b].prediction_confidence - ITEMS[a].prediction_confidence);
   if (S) $("#pred-stats").innerHTML = [
-    [fmt(S.predicted), "unlabeled venues predicted"],
+    [fmt(S.predicted), "machine labeled venues"],
     [pct(S.cv_accuracy), `model accuracy on labeled venues (${S.cv_folds}-fold)`, true],
     [pct(S.majority_baseline.accuracy), `baseline: always "${S.majority_baseline.label}"`],
     [pct(S.mean_confidence), "average confidence"],
@@ -473,7 +474,7 @@ function showDetail(i) {
 
 // ---------- map sidebar: venue type chips ----------
 function renderMapTypes(base) {
-  const T = CFG.typeCards, c = counts(base, T.field), sel = state.sel[T.field] || [];
+  const T = { ...CFG.typeCards, field: MAP_TYPE() }, c = counts(base, T.field), sel = state.sel[T.field] || [];
   const all = new Set(); VALS.forEach(o => o[T.field].forEach(v => all.add(v)));
   const total = v => VALS.filter(o => o[T.field].has(v)).length; // fixed order: overall size, residual buckets last
   const vals = [...all].sort((x, y) => (T.residual.includes(x) - T.residual.includes(y)) || total(y) - total(x));

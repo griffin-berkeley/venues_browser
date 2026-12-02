@@ -125,6 +125,7 @@ h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 .map-hint .k{display:inline-block;vertical-align:middle;margin:0 4px 0 2px}
 .map-hint .dot{width:12px;height:12px;border-radius:50%;border:2px solid #000}
 .map-hint .ring{width:12px;height:12px;border-radius:50%;background:transparent;border:2px dashed #000}
+.map-hint .ring.mach{border:3px solid #3557e6;background:#ccc}
 .map-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:2px 12px}
 .map-key li{white-space:nowrap}
 .map-key-foot{margin:6px 0 0;padding-top:5px;border-top:1px solid #000}

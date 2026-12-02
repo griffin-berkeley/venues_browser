@@ -41,7 +41,7 @@
     "note": "",
     "residual": [
       "Other",
-      "Unlabeled"
+      "Machine labeled"
     ],
     "questions": {}
   },
@@ -111,8 +111,10 @@
       "Arena/Stadium": "#1d5fe0",
       "Concert hall": "#ec4aa0",
       "Other": "#8c8c8c",
-      "Unlabeled": "#ffffff"
-    }
+      "Machine labeled": "#ffffff"
+    },
+    "typeField": "type_combined",
+    "machineBorder": "#3557e6"
   },
   "searchFields": [
     "venue",
@@ -217,7 +219,7 @@
     {
       "field": "venue_type",
       "label": "Venue type",
-      "missingLabel": "Unlabeled",
+      "missingLabel": "Machine labeled",
       "description": "TODO: state this facet's classificatory principle."
     },
     {
@@ -306,8 +308,14 @@
     },
     {
       "field": "predicted_type",
-      "label": "Predicted type (unlabeled only)",
+      "label": "Predicted type (machine labeled only)",
       "collapsed": true
+    },
+    {
+      "field": "type_combined",
+      "label": "Venue type (hand + machine labeled)",
+      "sidebar": false,
+      "missingLabel": "Machine labeled"
     }
   ],
   "essay": {
@@ -510,7 +518,7 @@
     }
   },
   "predictions": {
-    "kicker": "Predicting the unlabeled",
+    "kicker": "Machine labeled venues",
     "heading": "what would the classifier call them?",
     "summary": "data/predicted_types_summary.json",
     "draft": true,
@@ -519,6 +527,6 @@
       "[Placeholder.] Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum, nullam quis risus eget urna mollis ornare vel eu leo.",
       "[Placeholder.] Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod."
     ],
-    "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the unlabeled ones."
+    "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label."
   }
 }

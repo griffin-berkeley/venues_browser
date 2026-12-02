@@ -136,7 +136,10 @@ for i, r in df.iterrows():
     if pr and it["venue_type"] is None:
         it["predicted_type"] = pr["predicted_type"]
         it["prediction_confidence"] = round(float(pr["confidence"]), 3)
+        it["type_combined"] = pr["predicted_type"]
+        it["machine_labeled"] = True
         it["prediction_note"] = f'{float(pr["confidence"]):.0%} confident; runner-up {pr["runner_up"]} ({float(pr["runner_up_p"]):.0%})'
+    it.setdefault("type_combined", it["venue_type"])
     if text.get(r["Venue"].lower()):
         it["text"] = text[r["Venue"].lower()]
     if crawl:
