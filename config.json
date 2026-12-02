@@ -36,14 +36,15 @@
     ]
   },
   "typeCards": {
-    "field": "venue_type",
+    "field": "type_combined",
     "heading": "What kind of room is it?",
     "note": "",
     "residual": [
       "Other",
       "Machine labeled"
     ],
-    "questions": {}
+    "questions": {},
+    "handField": "venue_type"
   },
   "map": {
     "heading": "Where the shows are",

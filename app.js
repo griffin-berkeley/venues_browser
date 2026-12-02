@@ -117,7 +117,8 @@ function renderEssay() {
   const E = CFG.essay; if (!E) return;
   $("#essay-kicker").textContent = E.kicker || ""; $("#essay-heading").innerHTML = `<span>${esc(E.heading || "")}</span>`;
   const T = CFG.typeCards, resid = T.residual[0];
-  const nOther = ITEMS.filter((_, i) => VALS[i][T.field].has(resid)).length;
+  const HF = T.handField || T.field;   // the essay compares hand labels only
+  const nOther = ITEMS.filter((_, i) => VALS[i][HF].has(resid)).length;
   const pct = (a, b) => Math.round(100 * a / b) + "%";
   const stat = {
     other: () => `<div class="fig two"><div><b>${pct(E.other_sample.n, E.other_sample.total)}</b><span>HW3 sample: ${E.other_sample.n} of ${E.other_sample.total}</span></div>
@@ -175,7 +176,7 @@ function renderStatic() {
     [cities, "cities"],
     [share("place", "San Francisco") + "%", "in San Francisco"],
     [fmt(caps[Math.floor(caps.length / 2)]), "median sell capacity"],
-    [share(CFG.typeCards.field, resid) + "%", `typed “${resid}”`, true],
+    [share(CFG.typeCards.handField || CFG.typeCards.field, resid) + "%", `hand-typed “${resid}”`, true],
     [Math.round(100 * ITEMS.filter(d => d.status === "Closed").length / n) + "%", "now closed"],
   ];
   $("#stats").innerHTML = stats.map(([b, s, hot]) => `<div class="stat${hot ? " hot" : ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
@@ -188,18 +189,21 @@ function renderTypes(base) {
   const all = new Set(); VALS.forEach(o => o[T.field].forEach(v => all.add(v)));
   const total = [...c.values()].reduce((a, b) => a + b, 0) || 1;
   const max = Math.max(1, ...[...all].filter(v => !T.residual.includes(v)).map(v => c.get(v) || 0));
+  // how many of each type's venues got their type from the classifier rather than by hand
+  const mc = new Map(); base.forEach(i => { if (ITEMS[i].machine_labeled && matches(i, T.field)) VALS[i][T.field].forEach(v => mc.set(v, (mc.get(v) || 0) + 1)); });
+  const machNote = v => mc.get(v) ? `<span class="mach">incl. ${mc.get(v)} machine labeled</span>` : "";
   const card = (v, resid) => {
-    const n = c.get(v) || 0, on = sel.includes(v), q = (T.questions || {})[v];
+    const n = c.get(v) || 0, m = mc.get(v) || 0, on = sel.includes(v), q = (T.questions || {})[v];
     const cls = (resid ? "resid" : "tcard") + (on ? " on" : "") + (!resid && sel.length && !on ? " dim" : "");
     return resid
-      ? `<button class="${cls}" data-v="${esc(v)}" aria-pressed="${on}"><span class="name">${esc(v)}</span><span class="n">${n} venues · ${Math.round(100 * n / total)}%</span>${q ? `<span class="q">${esc(q)}</span>` : ""}</button>`
+      ? `<button class="${cls}" data-v="${esc(v)}" aria-pressed="${on}"><span class="name">${esc(v)}</span><span class="n">${n} venues · ${Math.round(100 * n / total)}%</span>${machNote(v)}${q ? `<span class="q">${esc(q)}</span>` : ""}</button>`
       : `<button class="${cls}" data-v="${esc(v)}" aria-pressed="${on}">${q ? `<span class="q">${esc(q)}</span>` : ""}<span class="name">${esc(v)}</span>
-         <span class="n">${n}<small>venues</small></span><span class="bar"><i style="width:${100 * n / max}%"></i></span></button>`;
+         <span class="n">${n}<small>venues</small></span>${machNote(v)}<span class="bar"><i style="width:${100 * (n - m) / max}%"></i><i class="m" style="width:${100 * m / max}%"></i></span></button>`;
   };
   const main = [...all].filter(v => !T.residual.includes(v)).sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0) || a.localeCompare(b));
   $("#types").innerHTML = main.map(v => card(v, false)).join("");
   $("#residual").innerHTML = T.residual.filter(v => all.has(v)).map(v => card(v, true)).join("") +
-    `<p class="totals">${fmt(total)} venues · ${main.length} types · ${T.residual.filter(v => all.has(v)).length} residual buckets</p>`;
+    `<p class="totals">${fmt(total)} venues · ${main.length} types · ${(k => `${k} residual bucket${k === 1 ? "" : "s"}`)(T.residual.filter(v => all.has(v)).length)}</p>`;
   document.querySelectorAll("#types button, #residual button").forEach(b => b.onclick = () => { toggle(T.field, b.dataset.v); go(); });
 }
 
@@ -363,7 +367,7 @@ function renderResults(hits, scores) {
     const sn = snippetFor(it);
     const status = it.status === "Closed" ? " · closed" : it.status === "Closing or at risk" ? " · at risk" : "";
     return `<li><button class="vcard" data-i="${i}">
-      <span class="stamp${T.residual.includes(type) ? " resid" : ""}">${esc(type)}${esc(status)}</span>
+      <span class="stamp${T.residual.includes(type) ? " resid" : ""}${it.machine_labeled ? " mach" : ""}">${esc(type)}${it.machine_labeled ? " · machine" : ""}${esc(status)}</span>
       <h4>${highlight(it.venue)}</h4>
       ${sn ? `<p>${highlight(sn)}</p>` : ""}
       <span class="meta"><span>${esc(it.city || "")}</span><span>${it.capacity ? "cap " + fmt(it.capacity) : "cap ?"}</span></span>

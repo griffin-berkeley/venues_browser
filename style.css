@@ -93,6 +93,12 @@ h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 .tcard .bar{height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 7px);opacity:.25}
 .tcard .bar{position:relative;opacity:1;background:repeating-linear-gradient(90deg,var(--paper-2) 0 4px,transparent 4px 7px)}
 .tcard .bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)}
+.tcard .bar{display:flex}
+.tcard .bar i.m{background:repeating-linear-gradient(90deg,var(--blue) 0 4px,transparent 4px 7px)}
+.tcard .mach,.resid .mach{font:11px var(--mono);color:var(--blue)}
+.tcard.on .mach,.resid.on .mach{color:#fff}
+.vcard .stamp.mach{border-color:var(--blue);color:var(--blue)}
+.vcard:hover .stamp.mach{color:#fff;border-color:#fff}
 .tcard.on{background:var(--hot);color:#fff}
 .tcard.on .q{color:#fff}
 .tcard.on .bar i{background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 7px)}
