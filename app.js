@@ -528,17 +528,15 @@ async function renderPredictions() {
     watchGlow();
   }
   // every prediction, most confident first
-  const SHOW = 12;
+  // every machine guess, most confident first, folded into a click-to-open drop-down
   const line = i => { const it = ITEMS[i];
     return `<li><button type="button" data-i="${i}"><span class="pn">${esc(it.venue)}<small>${esc(it.city || "")}</small></span>
       <span class="pt"><i class="tdot" style="background:${typeColor(it.predicted_type)}"></i>${esc(it.predicted_type)}</span>
       <span class="pc"><i style="--w:${Math.round(100 * it.prediction_confidence)}%"></i>${pct(it.prediction_confidence)}</span></button></li>`; };
-  $("#pred-list").innerHTML = `<div class="plist-h"><span>venue</span><span>predicted type</span><span>confidence</span></div>
-    <ol>${idx.map((i, k) => line(i).replace("<li>", k >= SHOW ? '<li class="more" hidden>' : "<li>")).join("")}</ol>
-    ${idx.length > SHOW ? `<button type="button" class="qgo" id="pred-more">show all ${idx.length} →</button>` : ""}`;
+  $("#pred-list").innerHTML = `<details class="pdrop"><summary><span>See every machine guess</span><span class="pdrop-n">${idx.length} venues, most confident first</span></summary>
+    <div class="plist-h"><span>venue</span><span>predicted type</span><span>confidence</span></div>
+    <ol>${idx.map(line).join("")}</ol></details>`;
   $("#pred-list").querySelectorAll("ol button").forEach(b => b.onclick = () => showDetail(+b.dataset.i));
-  const more = $("#pred-more");
-  if (more) more.onclick = () => { $("#pred-list").querySelectorAll("li.more").forEach(li => li.hidden = false); more.remove(); };
 }
 
 function showDetail(i) {
