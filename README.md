@@ -51,9 +51,8 @@ Every venue that is a business (clubs, bars, small rooms, theaters, event spaces
 | Closing or at risk | announced closure, demolition/sale threat, or reopening after a closure |
 | Closed | news or the venue reports it closed (some rest only on listing sites; see the evidence) |
 | Renamed / now another venue | the same room operates under another name |
-| Open (assumed) | universities, campus venues, fraternity houses and civic theaters: marked open by the project author, not searched |
+| Open (assumed) | universities, campus venues, fraternity houses, civic theaters and public landmarks (parks, plazas, museums, stadiums, convention centers): reviewed and marked open by the project author, not searched |
 | Unclear | conflicting or no coverage |
-| Not checked | parks, plazas, museums, convention centers, stadiums/arenas and similar landmarks: not searched |
 
 ## Files
 

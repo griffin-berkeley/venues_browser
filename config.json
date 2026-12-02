@@ -188,8 +188,7 @@
         "Closing or at risk",
         "Closed",
         "Renamed / now another venue",
-        "Unclear",
-        "Not checked"
+        "Unclear"
       ],
       "description": "Checked Dec 2026 against news coverage, venue websites and listings. 'No closure reports' is not a guarantee it is open."
     },
