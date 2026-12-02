@@ -30,7 +30,7 @@ MATCH = {
 SAME = {
     "1192 Folsom": "F8 / 1192 Folsom", "Hardly Strictly Bluegrass Festival": "Hardly Strictly Bluegrass",
     "Annex 1 - San Francisco State University": "San Francisco State University - Annex",
-    "The Village 969": "The Village", "The New Blk": "NWBLK", "60 6ix": "60 6th Street", "60 6th STREET": "60 6th Street",
+    "The Village 969": "The Village", "The Sub": "SUB-Mission", "The New Blk": "NWBLK", "60 6ix": "60 6th Street", "60 6th STREET": "60 6th Street",
     "Sea Of Dreams NYE": "Sea Of Dreams Festival", "Levi's Private In-Store Party": "Levi's Store SF",
     **{k: "Outside Lands Music & Arts Festival" for k in [
         "GastroMagic Stage @ Outside Lands", "Google Chromecast tent @ Outside Lands", "Chromecast Castland Tent (OSL)",

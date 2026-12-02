@@ -1,7 +1,7 @@
 {
  "model": "HW3 setup: venue name only, binary unigrams (min_df=2), logistic regression C=1.0",
  "trained_on": 270,
- "predicted": 69,
+ "predicted": 57,
  "cv_accuracy": 0.511,
  "cv_folds": 5,
  "majority_baseline": {
@@ -9,11 +9,11 @@
   "accuracy": 0.33
  },
  "predicted_counts": {
-  "Other": 52,
-  "Club": 10,
+  "Other": 42,
+  "Club": 8,
   "Private event venue": 3,
   "Bar/Resturant": 3,
   "Arena/Stadium": 1
  },
- "mean_confidence": 0.422
+ "mean_confidence": 0.424
 }
