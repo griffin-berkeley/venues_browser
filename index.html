@@ -40,7 +40,25 @@
     <p class="note" id="map-note"></p>
     <div class="map-wrap">
       <div id="map" role="application" aria-label="Map of venues by city"></div>
-      <ol class="city-list" id="city-list"></ol>
+      <aside class="map-side" aria-label="Map filters">
+        <section class="side-block">
+          <h3 class="side-h">Venue type</h3>
+          <div class="type-chips" id="map-types"></div>
+        </section>
+        <section class="side-block">
+          <h3 class="side-h">Sell capacity <span id="cap-label"></span></h3>
+          <div class="cap-slider" id="cap-slider">
+            <div class="cap-hist" id="cap-hist" aria-hidden="true"></div>
+            <div class="cap-track"><i id="cap-fill"></i></div>
+            <input type="range" id="cap-lo" min="0" max="1000" step="1" value="0" aria-label="Minimum sell capacity">
+            <input type="range" id="cap-hi" min="0" max="1000" step="1" value="1000" aria-label="Maximum sell capacity">
+          </div>
+          <div class="cap-ends"><span id="cap-min"></span><button type="button" id="cap-reset" hidden>reset</button><span id="cap-max"></span></div>
+          <p class="cap-note" id="cap-note"></p>
+        </section>
+        <h3 class="side-h side-h-places">Places</h3>
+        <ol class="city-list" id="city-list"></ol>
+      </aside>
     </div>
   </div>
 </section>

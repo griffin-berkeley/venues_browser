@@ -3,7 +3,7 @@
 // Semantics: values within one facet are OR'd, facets are AND'd. Counts are
 // "disjunctive" (each facet's counts ignore its own selection).
 const $ = s => document.querySelector(s);
-const state = { sel: {}, q: "", sort: "", page: 0, open: {} };
+const state = { sel: {}, q: "", sort: "", page: 0, open: {}, cap: null }; // cap: [min, max] sell capacity, or null
 let CFG, ITEMS, INDEX, VALS, MAP, MARKERS = [];
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -33,6 +33,7 @@ async function init() {
   renderStatic();
   readHash(); render();
   initMap();
+  initCapSlider();
   window.addEventListener("hashchange", () => { readHash(); render(); });
   $("#search-form").onsubmit = e => { e.preventDefault(); state.q = $("#q").value.trim(); state.page = 0; go(); };
   $("#sort").onchange = e => { state.sort = e.target.value; go(); };
@@ -53,6 +54,7 @@ function go() {
   if (state.q) h.set("q", state.q);
   if (state.sort) h.set("sort", state.sort);
   if (state.page) h.set("p", state.page);
+  if (state.cap) h.set("c", state.cap.join("-"));
   history.replaceState(null, "", h.toString() ? "#" + h : location.pathname);
   render();
 }
@@ -62,11 +64,17 @@ function readHash() {
   const h = new URLSearchParams(raw);
   try { state.sel = JSON.parse(h.get("s") || "{}"); } catch { state.sel = {}; }
   state.q = h.get("q") || ""; state.sort = h.get("sort") || ""; state.page = +h.get("p") || 0;
+  const c = (h.get("c") || "").split("-").map(Number);
+  state.cap = c.length === 2 && c.every(x => x > 0) ? c : null;
   $("#q").value = state.q; $("#sort").value = state.sort;
 }
 
 // ---------- filtering ----------
 function matches(i, except) {
+  if (state.cap && except !== "cap") {
+    const c = ITEMS[i].capacity; // unknown capacity is excluded while the slider is narrowed
+    if (c == null || c < state.cap[0] || c > state.cap[1]) return false;
+  }
   for (const [field, vals] of Object.entries(state.sel)) {
     if (field === except || !vals.length) continue;
     if (!vals.some(v => VALS[i][field].has(v))) return false;
@@ -91,6 +99,7 @@ function render() {
   const scores = state.q ? INDEX.search(state.q) : null;
   const base = ITEMS.map((_, i) => i).filter(i => !scores || scores.has(i));
   const hits = base.filter(i => matches(i));
+  renderMapTypes(base); syncCapSlider(base);
   if (state.sort) {
     const sf = CFG.sortFields.find(s => s.field + (s.desc ? ":desc" : "") === state.sort) || {};
     const f = sf.field, dir = sf.desc ? -1 : 1;
@@ -329,13 +338,15 @@ function renderDock(n) {
   if (state.q) chips.push(`<button class="chip" data-q>“${esc(state.q)}” ×</button>`);
   for (const f of CFG.facets) for (const v of state.sel[f.field] || [])
     chips.push(`<button class="chip" data-f="${esc(f.field)}" data-v="${esc(v)}">${esc(parts(f, v).pop())} ×</button>`);
+  if (state.cap) chips.push(`<button class="chip" data-cap>cap ${fmt(state.cap[0])}–${fmt(state.cap[1])} ×</button>`);
   if (chips.length > 1) chips.push(`<button class="chip" data-all>clear</button>`);
   $("#dock").hidden = !chips.length;
   $("#crumbs").innerHTML = chips.join("");
   $("#dock-go").textContent = `${n} venues ↓`;
   $("#crumbs").querySelectorAll("button").forEach(b => b.onclick = () => {
     if ("q" in b.dataset) { state.q = ""; $("#q").value = ""; }
-    else if ("all" in b.dataset) { state.sel = {}; state.q = ""; $("#q").value = ""; }
+    else if ("cap" in b.dataset) state.cap = null;
+    else if ("all" in b.dataset) { state.sel = {}; state.q = ""; state.cap = null; $("#q").value = ""; }
     else toggle(b.dataset.f, b.dataset.v);
     state.page = 0; go();
   });
@@ -371,6 +382,57 @@ function showDetail(i) {
   });
   $("#detail-body").querySelectorAll(".similar button").forEach(b => b.onclick = () => showDetail(+b.dataset.j));
   if (!$("#detail").open) $("#detail").showModal();
+}
+
+// ---------- map sidebar: venue type chips ----------
+function renderMapTypes(base) {
+  const T = CFG.typeCards, c = counts(base, T.field), sel = state.sel[T.field] || [];
+  const all = new Set(); VALS.forEach(o => o[T.field].forEach(v => all.add(v)));
+  const total = v => VALS.filter(o => o[T.field].has(v)).length; // fixed order: overall size, residual buckets last
+  const vals = [...all].sort((x, y) => (T.residual.includes(x) - T.residual.includes(y)) || total(y) - total(x));
+  $("#map-types").innerHTML = vals.map(v => `<button type="button" class="tchip${sel.includes(v) ? " on" : ""}${c.get(v) ? "" : " zero"}${T.residual.includes(v) ? " resid" : ""}"
+    data-v="${esc(v)}" aria-pressed="${sel.includes(v)}">${esc(v)} <b>${c.get(v) || 0}</b></button>`).join("");
+  $("#map-types").querySelectorAll("button").forEach(b => b.onclick = () => { toggle(T.field, b.dataset.v); go(); });
+}
+
+// ---------- map sidebar: sell-capacity range slider (log scale) ----------
+let CAP; // {lo, hi} log10 bounds
+const nice = x => { const p = 10 ** Math.max(0, Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };
+const toCap = v => v <= 0 ? 10 ** CAP.lo : v >= 1000 ? 10 ** CAP.hi : nice(10 ** (CAP.lo + (CAP.hi - CAP.lo) * v / 1000));
+const toPos = c => Math.round(1000 * (Math.log10(c) - CAP.lo) / (CAP.hi - CAP.lo));
+function initCapSlider() {
+  const caps = ITEMS.map(d => d.capacity).filter(x => x > 0);
+  CAP = { lo: Math.log10(Math.min(...caps)), hi: Math.log10(Math.max(...caps)) };
+  $("#cap-min").textContent = fmt(Math.min(...caps)); $("#cap-max").textContent = fmt(Math.max(...caps));
+  const lo = $("#cap-lo"), hi = $("#cap-hi");
+  let frame;
+  const update = (commit) => {
+    let a = +lo.value, b = +hi.value;
+    if (a > b - 20) { if (document.activeElement === lo) lo.value = a = b - 20; else hi.value = b = a + 20; }
+    state.cap = a <= 0 && b >= 1000 ? null : [toCap(a), toCap(b)];
+    state.page = 0;
+    cancelAnimationFrame(frame); frame = requestAnimationFrame(() => go()); // live, at most once per frame
+  };
+  lo.oninput = hi.oninput = () => update();
+  $("#cap-reset").onclick = () => { state.cap = null; go(); };
+}
+function syncCapSlider(base) {
+  if (!CAP) return;
+  const [a, b] = state.cap ? [toPos(state.cap[0]), toPos(state.cap[1])] : [0, 1000];
+  if (document.activeElement !== $("#cap-lo")) $("#cap-lo").value = a;
+  if (document.activeElement !== $("#cap-hi")) $("#cap-hi").value = b;
+  const fa = +$("#cap-lo").value / 10, fb = +$("#cap-hi").value / 10;
+  $("#cap-fill").style.cssText = `left:${fa}%;width:${fb - fa}%`;
+  $("#cap-label").textContent = state.cap ? `${fmt(state.cap[0])} – ${fmt(state.cap[1])}` : "any";
+  $("#cap-reset").hidden = !state.cap;
+  // histogram of venues matching every other filter, 24 log-spaced bins; bars inside the range are inked
+  const pool = base.filter(i => matches(i, "cap")), N = 24, bins = Array(N).fill(0); let unknown = 0;
+  for (const i of pool) { const c = ITEMS[i].capacity; if (!(c > 0)) { unknown++; continue; }
+    bins[Math.min(N - 1, Math.floor(N * (Math.log10(c) - CAP.lo) / (CAP.hi - CAP.lo)))]++; }
+  const m = Math.max(1, ...bins);
+  $("#cap-hist").innerHTML = bins.map((n, k) => { const mid = (k + .5) / N * 100;
+    return `<i class="${mid >= fa && mid <= fb ? "in" : ""}" style="height:${n ? Math.max(8, 100 * n / m) : 0}%" title="${n} venues"></i>`; }).join("");
+  $("#cap-note").textContent = state.cap && unknown ? `${unknown} venue${unknown > 1 ? "s" : ""} with unknown capacity hidden while this is set.` : "";
 }
 
 init().catch(e => { document.body.innerHTML = `<pre style="padding:1rem">Failed to load: ${esc(e.message)}\n\nServe this folder over HTTP (python3 -m http.server) rather than opening the file directly.</pre>`; });
