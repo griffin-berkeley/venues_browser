@@ -134,6 +134,9 @@ h2{font:400 clamp(36px,6vw,72px)/.95 var(--display);text-transform:uppercase;mar
 .city-list li button:hover{background:var(--paper-2)}
 .city-list li button.on{background:var(--red);color:var(--red-ink)}
 .city-list li button.zero{opacity:.35}
+.city-list li.region.solo{padding:0;background:none}
+.city-list li.region.solo button{font:400 20px var(--display);padding:14px 16px;background:var(--paper-2)}
+.city-list li.region.solo button.on{background:var(--red);color:var(--red-ink)}
 .city-list li.region{font:400 20px var(--display);text-transform:uppercase;padding:14px 16px 6px;background:var(--paper-2);border-bottom:2px solid var(--line)}
 
 /* ---------- browse ---------- */

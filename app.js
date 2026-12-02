@@ -232,7 +232,7 @@ function renderMap(base) {
   const btn = (v, label) => `<li><button class="${sel.includes(v) ? "on" : ""} ${c.get(v) ? "" : "zero"}" data-v="${esc(v)}"><span>${esc(label)}</span><span>${c.get(v) || 0}</span></button></li>`;
   $("#city-list").innerHTML = tops.map(t => {
     const kids = [...all].filter(v => v.startsWith(t + "/"));
-    return kids.length ? `<li class="region">${esc(t)}</li>` + btn(t, "all " + t) + kids.sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0)).map(k => btn(k, parts(f, k).pop())).join("") : btn(t, t);
+    return kids.length ? `<li class="region">${esc(t)}</li>` + btn(t, "all " + t) + kids.sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0)).map(k => btn(k, parts(f, k).pop())).join("") : `<li class="region solo"><button class="${sel.includes(t) ? "on" : ""} ${c.get(t) ? "" : "zero"}" data-v="${esc(t)}"><span>${esc(t)}</span><span>${c.get(t) || 0}</span></button></li>`; // single-city region: its own heading
   }).join("");
   document.querySelectorAll("#city-list button").forEach(b => b.onclick = () => { toggle("place", b.dataset.v); go(); fitToHits(); });
 }
