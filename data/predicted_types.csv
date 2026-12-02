@@ -1,87 +1,70 @@
 Venue,Venue City,predicted_type,confidence,runner_up,runner_up_p
-InterContinental Mark Hopkins Hotel,San Francisco,Other,0.716,Bar/Resturant,0.094
-Four Seasons Hotel,San Francisco,Other,0.716,Bar/Resturant,0.094
-Justin Herman Plaza,San Francisco,Other,0.7,Club,0.084
-Seals Plaza,San Francisco,Other,0.7,Club,0.084
-Asian Art Museum,San Francisco,Other,0.684,Small Room,0.075
-Herbst Pavilion - Fort Mason,San Francisco,Other,0.675,Club,0.093
-Civic Center Plaza,San Francisco,Other,0.662,Arena/Stadium,0.094
-Slide Nightclub,San Francisco,Club,0.656,Other,0.123
+InterContinental Mark Hopkins Hotel,San Francisco,Other,0.715,Bar/Resturant,0.094
+Four Seasons Hotel,San Francisco,Other,0.715,Bar/Resturant,0.094
+Seals Plaza,San Francisco,Other,0.699,Club,0.084
+Justin Herman Plaza,San Francisco,Other,0.699,Club,0.084
+Asian Art Museum,San Francisco,Other,0.683,Small Room,0.075
+Herbst Pavilion - Fort Mason,San Francisco,Other,0.672,Club,0.093
+Civic Center Plaza,San Francisco,Other,0.658,Arena/Stadium,0.102
+Slide Nightclub,San Francisco,Club,0.657,Other,0.123
 City Nights,San Francisco,Other,0.643,Club,0.107
-San Francisco Conservatory of Music,San Francisco,Other,0.617,Small Room,0.132
-Pier 35,San Francisco,Other,0.599,Club,0.111
-San Francisco State University,San Francisco,Other,0.534,Theater,0.146
-San Francisco State University - Annex,San Francisco,Other,0.534,Theater,0.146
+San Francisco Conservatory of Music,San Francisco,Other,0.617,Small Room,0.133
+Pier 35,San Francisco,Other,0.598,Club,0.112
+San Francisco State University - Annex,San Francisco,Other,0.524,Theater,0.148
+San Francisco State University,San Francisco,Other,0.524,Theater,0.148
 Mobile Lounge,San Francisco,Club,0.501,Other,0.137
-California Great America,Santa Clara,Other,0.476,Club,0.194
-EPR San Francisco,San Francisco,Other,0.473,Club,0.175
-Yoshi's San Francisco,San Francisco,Other,0.473,Club,0.175
 San Francisco Warehouse,San Francisco,Other,0.473,Club,0.175
-Private Residence (San Francisco),San Francisco,Other,0.473,Club,0.175
+EPR San Francisco,San Francisco,Other,0.473,Club,0.175
 Parc 55 San Francisco,San Francisco,Other,0.473,Club,0.175
-Lyft - San Francisco Office,San Francisco,Other,0.473,Club,0.175
-Urban Outfitters - San Francisco,San Francisco,Other,0.473,Club,0.175
+Private Residence (San Francisco),San Francisco,Other,0.473,Club,0.175
+Yoshi's San Francisco,San Francisco,Other,0.473,Club,0.175
 Supper Club,San Francisco,Club,0.438,Other,0.126
-555 California Building,San Francisco,Other,0.435,Private event venue,0.16
+555 California Building,San Francisco,Other,0.428,Private event venue,0.164
 Mason Social House,San Francisco,Private event venue,0.425,Other,0.408
-Terra Gallery,San Francisco,Other,0.406,Private event venue,0.194
-Union Square,San Francisco,Bar/Resturant,0.373,Other,0.225
-Blowfish Sushi To Die For,San Francisco,Other,0.373,Club,0.178
-Ghirardelli Square,San Francisco,Bar/Resturant,0.373,Other,0.225
-Alcatraz Island,San Francisco,Other,0.365,Club,0.19
-100 Wisconsin Street,San Francisco,Other,0.365,Club,0.19
-1772 Market Street,San Francisco,Other,0.365,Club,0.19
-1275 Connecticut,San Francisco,Other,0.365,Club,0.19
-America's Cup Pavilion,San Francisco,Other,0.365,Club,0.19
-222 Hyde,San Francisco,Other,0.365,Club,0.19
-Mighty,San Francisco,Other,0.365,Club,0.19
-Aviator Nation,San Francisco,Other,0.365,Club,0.19
-Barrelhouse,San Francisco,Other,0.365,Club,0.19
-Sloane,San Francisco,Other,0.365,Club,0.19
-Slim's,San Francisco,Other,0.365,Club,0.19
-Ruby Skye,San Francisco,Other,0.365,Club,0.19
-Beat Box,San Francisco,Other,0.365,Club,0.19
-60 6th Street,San Francisco,Other,0.365,Club,0.19
-Manor West,San Francisco,Other,0.365,Club,0.19
-Mezzanine,San Francisco,Other,0.365,Club,0.19
-Mercer,San Francisco,Other,0.365,Club,0.19
-Gingerbread Warehouse,San Francisco,Other,0.365,Club,0.19
-GAP Flood Building,San Francisco,Other,0.365,Club,0.19
-GitHub HQ,San Francisco,Other,0.365,Club,0.19
-CloudFlare Office,San Francisco,Other,0.365,Club,0.19
-Converse Rubber Tracks,San Francisco,Other,0.365,Club,0.19
-Ferry Building Terminal,San Francisco,Other,0.365,Club,0.19
-F8 / 1192 Folsom,San Francisco,Other,0.365,Club,0.19
-Burton Snowboards,San Francisco,Other,0.365,Club,0.19
-Vessel,San Francisco,Other,0.365,Club,0.19
-Ticketfly Office,San Francisco,Other,0.365,Club,0.19
-Xero,San Francisco,Other,0.365,Club,0.19
-North Light Court,San Francisco,Other,0.365,Club,0.19
-PUMA YARD,San Francisco,Other,0.365,Club,0.19
-Swig Gym,San Francisco,Other,0.365,Club,0.19
-Stinky's al Fresco,San Francisco,Other,0.365,Club,0.19
-NWBLK,San Francisco,Other,0.365,Club,0.19
-Icon,San Francisco,Other,0.365,Club,0.19
-Imagine Bowl,San Francisco,Other,0.365,Club,0.19
-Ken Fulk Design,San Francisco,Other,0.365,Club,0.19
-Feight,San Francisco,Other,0.365,Club,0.19
-Local Edition,San Francisco,Other,0.365,Club,0.19
-Private Loft,San Francisco,Other,0.365,Club,0.19
-Outdoor Parking Lot,San Francisco,Other,0.365,Club,0.19
-Private Home,San Francisco,Other,0.365,Club,0.19
-Sperry Yacht,San Francisco,Other,0.365,Club,0.19
-TheGlint,San Francisco,Other,0.365,Club,0.19
+Terra Gallery,San Francisco,Other,0.405,Private event venue,0.194
+Union Square,San Francisco,Bar/Resturant,0.374,Other,0.223
+Ghirardelli Square,San Francisco,Bar/Resturant,0.374,Other,0.223
+Blowfish Sushi To Die For,San Francisco,Other,0.369,Club,0.179
+Private Loft,San Francisco,Other,0.364,Club,0.19
+Mighty,San Francisco,Other,0.364,Club,0.19
+Private Home,San Francisco,Other,0.364,Club,0.19
+Local Edition,San Francisco,Other,0.364,Club,0.19
+Gingerbread Warehouse,San Francisco,Other,0.364,Club,0.19
+Icon,San Francisco,Other,0.364,Club,0.19
+222 Hyde,San Francisco,Other,0.364,Club,0.19
+Barrelhouse,San Francisco,Other,0.364,Club,0.19
+1275 Connecticut,San Francisco,Other,0.364,Club,0.19
+1772 Market Street,San Francisco,Other,0.364,Club,0.19
+100 Wisconsin Street,San Francisco,Other,0.364,Club,0.19
+Xero,San Francisco,Other,0.364,Club,0.19
+Swig Gym,San Francisco,Other,0.364,Club,0.19
+Ruby Skye,San Francisco,Other,0.364,Club,0.19
+Mercer,San Francisco,Other,0.364,Club,0.19
+NWBLK,San Francisco,Other,0.364,Club,0.19
+Sloane,San Francisco,Other,0.364,Club,0.19
+Imagine Bowl,San Francisco,Other,0.364,Club,0.19
+Manor West,San Francisco,Other,0.364,Club,0.19
+Feight,San Francisco,Other,0.364,Club,0.19
+Ferry Building Terminal,San Francisco,Other,0.364,Club,0.19
+America's Cup Pavilion,San Francisco,Other,0.364,Club,0.19
+Alcatraz Island,San Francisco,Other,0.364,Club,0.19
+Beat Box,San Francisco,Other,0.364,Club,0.19
+North Light Court,San Francisco,Other,0.364,Club,0.19
+Mezzanine,San Francisco,Other,0.364,Club,0.19
+Outdoor Parking Lot,San Francisco,Other,0.364,Club,0.19
+Stinky's al Fresco,San Francisco,Other,0.364,Club,0.19
+Slim's,San Francisco,Other,0.364,Club,0.19
+TheGlint,San Francisco,Other,0.364,Club,0.19
+Vessel,San Francisco,Other,0.364,Club,0.19
 Inner Mission SF,San Francisco,Club,0.361,Other,0.31
 Chambers SF,San Francisco,Club,0.361,Other,0.31
-Levi's Store SF,San Francisco,Club,0.361,Other,0.31
-Eventbrite SF Headquarters,San Francisco,Club,0.361,Other,0.31
 Make-Out Room,San Francisco,Club,0.343,Bar/Resturant,0.249
-Dogpatch Studios,San Francisco,Private event venue,0.338,Other,0.239
-Broadway Studios,San Francisco,Private event venue,0.338,Other,0.239
-Holiday Inn Civic Center,San Francisco,Other,0.335,Theater,0.173
+Broadway Studios,San Francisco,Private event venue,0.338,Other,0.238
+Dogpatch Studios,San Francisco,Private event venue,0.338,Other,0.238
+Holiday Inn Civic Center,San Francisco,Other,0.333,Arena/Stadium,0.183
 The Milk Bar,San Francisco,Bar/Resturant,0.3,Club,0.287
 The Blackbird Tavern,San Jose,Club,0.278,Private event venue,0.175
-The Sub,San Francisco,Club,0.278,Private event venue,0.175
-The Foundry,San Francisco,Club,0.278,Private event venue,0.175
 The Village,San Francisco,Club,0.278,Private event venue,0.175
-Arena Green East,San Jose,Arena/Stadium,0.269,Other,0.229
+The Foundry,San Francisco,Club,0.278,Private event venue,0.175
+The Sub,San Francisco,Club,0.278,Private event venue,0.175
+Arena Green East,San Jose,Arena/Stadium,0.272,Other,0.228

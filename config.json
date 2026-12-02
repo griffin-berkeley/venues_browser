@@ -262,6 +262,7 @@
         "Open (assumed)",
         "Closing or at risk",
         "Closed",
+        "Closed (assumed)",
         "Renamed / now another venue",
         "Unclear",
         "Not yet checked"

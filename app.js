@@ -202,7 +202,7 @@ function renderStatic() {
     [cities, "cities"],
     [share("place", "San Francisco") + "%", "in San Francisco"],
     [fmt(caps[Math.floor(caps.length / 2)]), "median sell capacity"],
-    [Math.round(100 * ITEMS.filter(d => d.status === "Closed").length / n) + "%", "now closed"],
+    [Math.round(100 * ITEMS.filter(d => /^Closed/.test(d.status || "")).length / n) + "%", "now closed"],
   ];
   $("#stats").dataset.n = stats.length;   /* column count comes from CSS by data-n */
   $("#stats").innerHTML = stats.map(([b, s, hot]) => `<div class="stat${hot ? " hot" : ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
@@ -424,7 +424,7 @@ function renderResults(hits, scores) {
     const it = ITEMS[i], type = [...VALS[i][T.field]][0] || "";
     const capW = it.capacity ? Math.max(3, 100 * Math.log10(it.capacity) / lmax) : 0;
     const sn = snippetFor(it);
-    const status = it.status === "Closed" ? " · closed" : it.status === "Closing or at risk" ? " · at risk" : "";
+    const status = /^Closed/.test(it.status || "") ? " · closed" : it.status === "Closing or at risk" ? " · at risk" : "";
     return `<li><button class="vcard" data-i="${i}">
       <span class="stamp${T.residual.includes(type) ? " resid" : ""}${it.machine_labeled ? " mach" : ""}">${esc(type)}${it.machine_labeled ? " · machine" : ""}${esc(status)}</span>
       <h4>${highlight(it.venue)}</h4>
