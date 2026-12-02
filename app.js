@@ -131,10 +131,10 @@ function renderEssay() {
         const [a0, c0] = RAMP[k], [a1, c1] = RAMP[k + 1], u = Math.min(1, Math.max(0, (v - a0) / (a1 - a0)));
         return `rgb(${c0.map((x, j) => Math.round(x + (c1[j] - x) * u)).join(",")})`; };
       const cell = (v, r, c) => `<td class="${c === hc ? "col" + (r === 0 ? " top" : "") + (r === last ? " bot" : "") : ""}" style="background:${cmColor(v)};color:${v >= 0.6 ? "#1c2b6b" : "#f3e468"}" title="${esc(L[r])} → ${esc(L[c])}: ${v.toFixed(2)}">${v ? v.toFixed(2) : "·"}</td>`;
-      return `<div class="fig cm"><div class="cm-scroll"><table>
+      return `<div class="fig cm"><div class="cm-scroll"><div class="cm-box"><table>
         <thead><tr><th class="ax">true ↓ / predicted →</th>${L.map((l, c) => `<th scope="col"${c === hc ? ' class="col-h"' : ""}><span>${esc(l)}</span></th>`).join("")}</tr></thead>
         <tbody>${M.rows.map((row, r) => `<tr><th scope="row">${esc(L[r])}</th>${row.map((v, c) => cell(v, r, c)).join("")}</tr>`).join("")}</tbody>
-      </table></div><small>${esc(M.caption)}</small></div>`; },
+      </table><i class="cm-glow" aria-hidden="true"></i></div></div><small>${esc(M.caption)}</small></div>`; },
     p10: () => { const P = E.p10, ks = Object.keys(P), mean = ks.reduce((s, k) => s + P[k], 0) / ks.length;
       return `<div class="fig p10">${ks.map(k => `<div class="row${P[k] === 0 ? " zero" : ""}"><span>${esc(k)}</span><i style="--w:${100 * P[k]}%"></i><b>${P[k].toFixed(1)}</b></div>`).join("")}
       <small>precision@10 per query · mean ${mean.toFixed(2)} (HW4)</small></div>`; },
@@ -145,6 +145,15 @@ function renderEssay() {
       ${c.stat && stat[c.stat] ? stat[c.stat]() : ""}
       ${c.action ? `<button type="button" class="qgo" data-k="${k}">${esc(c.action.label)} →</button>` : ""}
     </article>`).join("");
+  // yellow glow around the highlighted matrix column (table cells can't carry a box-shadow, so it's an overlay)
+  const glowCol = () => document.querySelectorAll(".cm-box").forEach(box => {
+    const cells = box.querySelectorAll("td.col"), g = box.querySelector(".cm-glow");
+    if (!cells.length || !g) return;
+    const a = cells[0], z = cells[cells.length - 1];
+    Object.assign(g.style, { left: a.offsetLeft + "px", top: a.offsetTop + "px", width: a.offsetWidth + "px", height: z.offsetTop + z.offsetHeight - a.offsetTop + "px" });
+  });
+  glowCol(); document.fonts && document.fonts.ready.then(glowCol);
+  if (window.ResizeObserver) document.querySelectorAll(".cm-box table").forEach(t => new ResizeObserver(glowCol).observe(t));
   $("#essay-cards").querySelectorAll(".qgo").forEach(b => b.onclick = () => {
     const A = E.cards[+b.dataset.k].action;
     if (A.venue) { const i = ITEMS.findIndex(d => d.venue === A.venue); if (i >= 0) showDetail(i); return; }

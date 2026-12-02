@@ -209,10 +209,11 @@ h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 .fig.cm thead th.ax{font-weight:400;color:var(--ink-2);text-align:right;padding-right:8px;font-size:11px}
 .fig.cm td{width:52px;height:38px;text-align:center;border:1px solid rgba(255,255,255,.08)}
 .fig.cm td.hi{color:#fff;font-weight:700}
-.fig.cm td.col{border-left:3px solid var(--ink);border-right:3px solid var(--ink);box-shadow:inset 2px 0 #fff,inset -2px 0 #fff}
-.fig.cm td.col.top{border-top:3px solid var(--ink)}
-.fig.cm td.col.bot{border-bottom:3px solid var(--ink)}
-.fig.cm thead th.col-h span{font-weight:700;color:var(--blue)}
+/* highlighted column: a soft yellow glow instead of a box (overlay positioned by app.js) */
+.cm-scroll{text-align:center}
+.cm-box{position:relative;display:inline-block;text-align:left}
+.cm-glow{position:absolute;pointer-events:none;border:2px solid #fde725;box-shadow:0 0 18px 5px rgba(253,231,37,.6),inset 0 0 10px rgba(253,231,37,.35)}
+.fig.cm thead th.col-h span{font-weight:700;color:var(--ink);text-shadow:0 0 8px rgba(253,231,37,.95),0 0 2px rgba(253,231,37,.9)}
 
 /* ---------- 05 predictions ---------- */
 .pred-stats{margin-top:0}
