@@ -145,7 +145,7 @@ function watchGlow() {
 }
 
 function renderEssay() {
-  const E = CFG.essay; if (!E) return;
+  const E = CFG.essay; if (!E || !$("#essay")) return;   // notes section removed from the page; config kept for the matrix
   $("#essay-kicker").textContent = E.kicker || ""; $("#essay-heading").innerHTML = `<span>${esc(E.heading || "")}</span>`;
   const T = CFG.typeCards, resid = T.residual[0];
   const HF = T.handField || T.field;   // the essay compares hand labels only
