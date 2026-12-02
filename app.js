@@ -127,6 +127,7 @@ function renderStatic() {
     [share("place", "San Francisco") + "%", "in San Francisco"],
     [fmt(caps[Math.floor(caps.length / 2)]), "median sell capacity"],
     [share(CFG.typeCards.field, resid) + "%", `typed “${resid}”`, true],
+    [Math.round(100 * ITEMS.filter(d => d.status === "Closed").length / n) + "%", "now closed"],
   ];
   $("#stats").innerHTML = stats.map(([b, s, hot]) => `<div class="stat${hot ? " hot" : ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 }
