@@ -207,12 +207,12 @@ h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 .fig.cm thead th{vertical-align:bottom;padding:0 0 6px;text-align:left}
 .fig.cm thead th span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;margin:0 auto;font-weight:400}
 .fig.cm thead th.ax{font-weight:400;color:var(--ink-2);text-align:right;padding-right:8px;font-size:11px}
-.fig.cm td{width:52px;height:38px;text-align:center;border:1px solid var(--paper-2);background:color-mix(in srgb,#e4202a var(--v),var(--paper));color:var(--ink)}  /* matrix keeps its original red */
+.fig.cm td{width:52px;height:38px;text-align:center;border:1px solid var(--paper-2);background:color-mix(in srgb,var(--blue) var(--v),var(--paper));color:var(--ink)}
 .fig.cm td.hi{color:#fff;font-weight:700}
 .fig.cm td.col{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
 .fig.cm td.col.top{border-top:3px solid var(--ink)}
 .fig.cm td.col.bot{border-bottom:3px solid var(--ink)}
-.fig.cm thead th.col-h span{font-weight:700;color:#e4202a}
+.fig.cm thead th.col-h span{font-weight:700;color:var(--blue)}
 
 /* ---------- 05 predictions ---------- */
 .pred-stats{margin-top:0}
