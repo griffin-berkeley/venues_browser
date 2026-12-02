@@ -74,6 +74,10 @@ if Path(a.status).exists():
     st = pd.read_csv(a.status, dtype=str).fillna("")
     status = {r.Venue.strip().lower(): r for _, r in st.iterrows()}
 
+researched = {}
+if Path("data/address_geocode.csv").exists():   # output of geocode_addresses.py
+    researched = {r["Venue"].strip().lower(): r for r in pd.read_csv("data/address_geocode.csv", dtype=str).fillna("").to_dict("records")}
+
 def osm_closed(tags, url):
     """OSM 'disused:' tags mark a business that stopped operating at that spot. ('was:' tags only record
     a former use, e.g. a theatre that used to be a cinema, so they are ignored.) Skip it when the disused
@@ -105,6 +109,11 @@ for i, r in df.iterrows():
                   address=gr.address if isinstance(gr.address, str) else None)
     it["location_precision"] = {"name": "Address (OSM name match)", "reviewed": "Address (hand-checked match)", "fuzzy": "Address (unchecked match)"}.get(
         getattr(gr, "geo_match", None), "City only")
+    ar = researched.get(r["Venue"].lower())
+    if ar and "lat" not in it:   # address found by searching the web, then geocoded
+        it.update(lat=float(ar["lat"]), lon=float(ar["lon"]), address=ar["address"], location_precision="Address (researched online)")
+        if ar.get("source_url"): it["address_source"] = ar["source_url"]
+        if ar.get("note"): it["address_note"] = ar["note"]
     sr = status.get(r["Venue"].lower())
     if sr is not None and sr.status:
         it["status"] = sr.status
@@ -124,7 +133,7 @@ json.dump(items, open(a.out, "w"), ensure_ascii=False, indent=1)
 
 # Enriched copy of the original spreadsheet with the new columns appended
 enr = df.copy()
-for col, key in [("Address", "address"), ("Latitude", "lat"), ("Longitude", "lon"),
+for col, key in [("Address", "address"), ("Address source", "address_source"), ("Latitude", "lat"), ("Longitude", "lon"),
                  ("Location precision", "location_precision"), ("Still open?", "status"), ("Status evidence", "status_note"), ("Status source", "status_source")]:
     enr[col] = [it.get(key) for it in items]
 enr.to_excel(a.xlsx_out, index=False)

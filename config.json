@@ -151,6 +151,14 @@
       "Map position"
     ],
     [
+      "address_source",
+      "Address source"
+    ],
+    [
+      "address_note",
+      "Address note"
+    ],
+    [
       "url",
       "Website"
     ],
@@ -234,7 +242,14 @@
     {
       "field": "location_precision",
       "label": "Map position",
-      "collapsed": true
+      "collapsed": true,
+      "order": [
+        "Address (OSM name match)",
+        "Address (hand-checked match)",
+        "Address (researched online)",
+        "Address (unchecked match)",
+        "City only"
+      ]
     }
   ],
   "essay": {
