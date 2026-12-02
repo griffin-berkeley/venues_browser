@@ -231,6 +231,7 @@ function renderTypes(base) {
 const MAPC = { red: "#e4202a", ink: "#111", paper: "#fff" };
 let CLUSTER, HEAT;
 const OPEN_REGIONS = new Set();   // map sidebar: which place regions are expanded
+let CITY_OPEN = false;            // map sidebar: whole City list folded away by default
 const typeColor = v => (CFG.map.typeColors || {})[v] || "#8c8c8c";
 const MAP_TYPE = () => CFG.map.typeField || CFG.typeCards.field;   // hand label, else the machine label
 const itemType = i => [...VALS[i][MAP_TYPE()]][0];
@@ -315,6 +316,12 @@ function renderMap(base) {
   const all = new Set(); VALS.forEach(o => o.place.forEach(v => all.add(v)));
   const tops = [...all].filter(v => parts(f, v).length === 1).sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0));
   const btn = (v, label) => `<li><button class="${sel.includes(v) ? "on" : ""} ${c.get(v) ? "" : "zero"}" data-v="${esc(v)}"><span>${esc(label)}</span><span>${c.get(v) || 0}</span></button></li>`;
+  // the whole list sits under one "City" heading, folded until opened (or while a place is selected)
+  const listOpen = CITY_OPEN || sel.length > 0, ct = $("#city-toggle");
+  $("#city-list").hidden = !listOpen;
+  if (ct) { ct.setAttribute("aria-expanded", listOpen); ct.classList.toggle("open", listOpen); ct.querySelector("i").textContent = listOpen ? "▾" : "▸";
+    $("#city-sel").textContent = sel.length ? `${sel.length} selected` : "";
+    ct.onclick = () => { CITY_OPEN = !listOpen; renderMap(base); }; }
   // regions are collapsed until clicked open (or until one of their cities is selected)
   $("#city-list").innerHTML = tops.map(t => {
     const kids = [...all].filter(v => v.startsWith(t + "/"));
