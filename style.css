@@ -257,6 +257,8 @@ body{padding-bottom:130px}
 #dive-svg{display:block;width:100%;height:100%}
 #dive-svg .ln{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #dive-svg .ln.thin{stroke-width:2.5}
+#dive-svg .ln.head{fill:var(--paper)}
+#dive-svg .back .ln{stroke:var(--ink-2);stroke-width:3}
 #dive-svg .ln.red{stroke:var(--red);stroke-width:4.5}
 #dive-svg .hint{font:400 30px var(--marker);fill:var(--red)}
 @media (max-width:600px){#dive-svg .ln{stroke-width:5}}
