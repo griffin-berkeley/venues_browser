@@ -30,6 +30,9 @@ def make_model():
 
 df = pd.read_excel("data/raw/venues_all.xlsx", dtype={"Venue": str}).drop_duplicates()
 df["Venue"] = df["Venue"].astype(str).str.strip()
+# festivals and one-off events are not venues (same exclusion list as build_data.py)
+ex = set(pd.read_csv("data/raw/excluded_events.csv", dtype=str).Venue.str.strip().str.lower())
+df = df[~df.Venue.str.lower().isin(ex)]
 lab = df[df["Venue Type"].notna()].reset_index(drop=True)
 unl = df[df["Venue Type"].isna()].reset_index(drop=True)
 

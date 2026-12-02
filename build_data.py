@@ -26,6 +26,12 @@ for c in ["Venue", "Venue City", "Venue Type", "Webpage URL"]:
     df[c] = df[c].astype("string").str.strip()
 n0 = len(df)
 df = df.drop_duplicates().reset_index(drop=True)
+# festivals, fairs, party series and one-off events are not venues: drop them (index kept, so venue ids stay stable)
+if Path("data/raw/excluded_events.csv").exists():
+    _ex = set(pd.read_csv("data/raw/excluded_events.csv", dtype=str).Venue.str.strip().str.lower())
+    _drop = df.Venue.str.lower().isin(_ex)
+    print(f"excluded {int(_drop.sum())} festivals / events")
+    df = df[~_drop]
 print(f"{n0} rows -> {len(df)} after dropping exact duplicates")
 dups = df[df.Venue.str.lower().duplicated(keep=False)]
 if len(dups):

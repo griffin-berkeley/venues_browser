@@ -65,6 +65,7 @@ Every venue that is a business (clubs, bars, small rooms, theaters, event spaces
 | `wave.js` | hero soundwave: bars react to cursor position and speed, click/tap sends a pulse; pauses off-screen, static under reduced motion |
 | `stagedive.js` | fixed bottom banner: a line-drawn band plays while fans climb up from the pit and stage-dive, one per third of the page; plus squiggles under section labels |
 | `bm25.js` | BM25 search, identical to the course notebook (tokenizer `[a-z0-9]+(?:'[a-z]+)?`, `idf = log(N/df)`, k1=1.2, b=0.75; document = venue name + crawled text) |
+| `data/raw/excluded_events.csv` | festivals, fairs, party series and one-off events dropped from the collection (used by `classify_unlabeled.py` and `build_data.py`) |
 | `classify_unlabeled.py` | HW3 classifier (venue name, binary unigrams, logistic regression) trained on labeled venues; predicts a type for each unlabeled one. Needs `pip install scikit-learn` |
 | `build_data.py` | spreadsheet + geocodes + status (+ crawled text) → `data/items.json` |
 | `geocode.py` | Nominatim lookup, 1 request/s, cached in `data/geocode_cache.json` |
