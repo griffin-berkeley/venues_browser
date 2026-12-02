@@ -274,7 +274,12 @@ async function initMap() {
     MAP.createPane("heat").style.zIndex = 350;
     HEAT = L.heatLayer([], { radius: 76, blur: 60, maxZoom: 12, max: 3.2, minOpacity: 0.18,
       gradient: { 0.2: "#1c2b6b", 0.45: "#3557e6", 0.65: "#2a96a0", 0.82: "#2fbf8a", 1: "#fde725" } });
-    const showHeat = on => { if (on) { HEAT.addTo(MAP); MAP.getPane("heat").appendChild(HEAT._canvas); } else MAP.removeLayer(HEAT); };
+    // the plugin always attaches its canvas to the overlay pane; we move it to our own pane (under the dots),
+    // so it has to go back there before the plugin can detach it
+    const showHeat = on => {
+      if (on && !MAP.hasLayer(HEAT)) { HEAT.addTo(MAP); MAP.getPane("heat").appendChild(HEAT._canvas); }
+      else if (!on && MAP.hasLayer(HEAT)) { MAP.getPanes().overlayPane.appendChild(HEAT._canvas); MAP.removeLayer(HEAT); }
+    };
     showHeat(true);
     const cb = document.getElementById("heat-on"); if (cb) cb.onchange = () => showHeat(cb.checked);
   }
