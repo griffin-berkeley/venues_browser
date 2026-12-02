@@ -25,7 +25,6 @@
       for (const cy of [195, 255]) { cones.push(el("circle", { class: "ln", cx: ax + 55, cy, r: 24 })); el("circle", { class: "ln thin", cx: ax + 55, cy, r: 8 }); }
     }
     el("path", { class: "ln thin", d: `M345 ${STAGE_Y} L355 210 M345 ${STAGE_Y} L330 ${STAGE_Y - 2} M345 ${STAGE_Y} L360 ${STAGE_Y - 2}` });
-    el("path", { class: "ln", d: `M${STAGE_X + 20} ${FLOOR - 48} H3600`, "stroke-dasharray": "2 9" });
 
     // ---- drum kit (drummer sits behind it)
     const KX = 40;
@@ -60,10 +59,11 @@
       const hx = x, hy = foot - q.lift - Math.max(L[3], Rl[3]);
       const r = q.lean * D, sx = hx + Math.sin(r) * TOR, sy = hy - Math.cos(r) * TOR, nr = r + (q.nod || 0) * D;
       const cx = sx + Math.sin(nr) * (NECK), cy = sy - Math.cos(nr) * NECK;
-      const arm = ([a, b]) => { const t1 = a * D - r, t2 = t1 + b * D, ex = sx + Math.sin(t1) * ARM, ey = sy + Math.cos(t1) * ARM;
-        return `M${f1(sx)} ${f1(sy)}L${f1(ex)} ${f1(ey)}L${f1(ex + Math.sin(t2) * ARM)} ${f1(ey + Math.cos(t2) * ARM)}`; };
+      const SH = 9 * k, cr = Math.cos(r), sr = Math.sin(r);
+      const arm = ([a, b], side) => { const ox = sx + side * SH * cr, oy = sy + side * SH * sr, t1 = a * D - r, t2 = t1 + b * D, ex = ox + Math.sin(t1) * ARM, ey = oy + Math.cos(t1) * ARM;
+        return `M${f1(ox)} ${f1(oy)}L${f1(ex)} ${f1(ey)}L${f1(ex + Math.sin(t2) * ARM)} ${f1(ey + Math.cos(t2) * ARM)}`; };
       p.body.setAttribute("d", `M${f1(hx + L[2])} ${f1(hy + L[3])}L${f1(hx + L[0])} ${f1(hy + L[1])}L${f1(hx)} ${f1(hy)}L${f1(hx + Rl[0])} ${f1(hy + Rl[1])}L${f1(hx + Rl[2])} ${f1(hy + Rl[3])}` +
-        `M${f1(hx)} ${f1(hy)}L${f1(sx)} ${f1(sy)}L${f1(cx - Math.sin(nr) * R)} ${f1(cy + Math.cos(nr) * R)}` + arm(q.aL) + arm(q.aR));
+        `M${f1(hx)} ${f1(hy)}L${f1(sx)} ${f1(sy)}L${f1(cx - Math.sin(nr) * R)} ${f1(cy + Math.cos(nr) * R)}` + `M${f1(sx - SH * cr)} ${f1(sy - SH * sr)}L${f1(sx + SH * cr)} ${f1(sy + SH * sr)}` + arm(q.aL, -1) + arm(q.aR, 1));
       p.head.setAttribute("cx", f1(cx)); p.head.setAttribute("cy", f1(cy - R * 0.2)); p.head.setAttribute("r", f1(R));
     }
     const UP = { aL: [-172, 4], aR: [172, -4] };
@@ -72,13 +72,13 @@
       const ph = b + c.seed, s1 = Math.sin(ph), up = Math.max(0, s1), A = 0.35 + 0.65 * E;
       let q;
       switch (c.kind) {
-        case "pogo": { const air = Math.max(0, Math.sin(ph * 2)); q = { lift: air * 26 * A, lean: s1 * 3, lL: [-6, 18 * air], lR: [6, 18 * air], aL: [-35 - 30 * air, -50], aR: [150 + 20 * air, 10] }; break; }
-        case "bang": q = { lift: 0, lean: -4 - up * 20 * A, nod: -up * 28 * A, lL: [-10, 4], lR: [10, -4], aL: [-15, -40], aR: [20, 40] }; break;
-        case "fist": { const pump = Math.max(0, Math.sin(ph * 2)); q = { lift: pump * 5 * A, lean: -3, lL: [-8, 4], lR: [8, -4], aL: [-12, -30], aR: [150 + 25 * pump * A, 30 - 30 * pump] }; break; }
+        case "pogo": { const air = Math.max(0, Math.sin(ph * 2)); q = { lift: air * 26 * A, lean: s1 * 3, lL: [-6, 18 * air], lR: [6, 18 * air], aL: [-30 - 40 * air, 15], aR: [30 + 40 * air, -15] }; break; }
+        case "bang": q = { lift: 0, lean: -4 - up * 20 * A, nod: -up * 28 * A, lL: [-10, 4], lR: [10, -4], aL: [-10, 12], aR: [10, -12] }; break;
+        case "fist": { const pump = Math.max(0, Math.sin(ph * 2)); q = { lift: pump * 5 * A, lean: -3, lL: [-8, 4], lR: [8, -4], aL: [-10, 12], aR: [150 + 20 * pump * A, 20 - 20 * pump] }; break; }
         case "horns": q = { lift: 0, lean: Math.sin(ph * 0.5) * 8 * A, lL: [-10, 4], lR: [10, -4], aL: [-155 + Math.sin(ph) * 10, 14], aR: [158 - Math.sin(ph) * 10, -14] }; break;
         case "wall": { // bracing at the edge of the pit, getting shoved by whoever runs past
           const hitBy = moshX.reduce((m, mx) => Math.max(m, Math.exp(-(((c.x - mx) / 34) ** 2))), 0);
-          q = { lift: 0, lean: -c.side * 12 + c.side * hitBy * 32, lL: [-18, 8], lR: [18, -8], aL: [-c.side * 85 - 10, -c.side * 35], aR: [-c.side * 80 + 10, -c.side * 40] }; break; }
+          q = { lift: 0, lean: -c.side * 12 + c.side * hitBy * 32, lL: [-18, 8], lR: [18, -8], aL: [-c.side * 55, -c.side * 70], aR: [-c.side * 50, -c.side * 75] }; break; }
       }
       const near = surfers.reduce((m, sx) => Math.max(m, Math.exp(-(((c.x - sx) / 130) ** 2))), 0); // hands up for anyone surfing over
       if (near > 0.02) { q.aL = mixA(q.aL, UP.aL, near); q.aR = mixA(q.aR, UP.aR, near); q.lift *= 1 - near; q.lean *= 1 - near; q.nod = (q.nod || 0) * (1 - near); }
@@ -90,7 +90,7 @@
         const a = m.a0 + mT * m.sp, d = (Math.sin(a) + 1) / 2, x = PIT.x + Math.cos(a) * PIT.r * 0.8, dir = -Math.sin(a), st = Math.sin(T * 11 * m.sp + m.seed);
         if (d > 0.5) moshX.push(x);
         drawPerson(m, x, FLOOR - 16 * (1 - d), 0.86 + 0.14 * d, { lift: Math.abs(st) * 8, lean: dir * 22 + st * 4, nod: dir * 10,
-          lL: [32 * st, 8 + 35 * Math.max(0, -st)], lR: [-32 * st, 8 + 35 * Math.max(0, st)], aL: [-70 - 35 * st, -80], aR: [70 - 35 * st, 80] });
+          lL: [32 * st, 8 + 35 * Math.max(0, -st)], lR: [-32 * st, 8 + 35 * Math.max(0, st)], aL: [-55 - 25 * st, -45], aR: [55 - 25 * st, 45] });
       }
       for (const c of crowd) drawPerson(c, c.x, c.foot, c.k, crowdPose(c, b, E, T, surfers, moshX));
     }
