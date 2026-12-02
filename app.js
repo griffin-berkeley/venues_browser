@@ -111,7 +111,40 @@ function render() {
 }
 
 // ---------- hero ----------
+// ---------- 03: essay cards (the author's own words from earlier homework) ----------
+function renderEssay() {
+  const E = CFG.essay; if (!E) return;
+  $("#essay-kicker").textContent = E.kicker || ""; $("#essay-heading").textContent = E.heading || "";
+  const T = CFG.typeCards, resid = T.residual[0];
+  const nOther = ITEMS.filter((_, i) => VALS[i][T.field].has(resid)).length;
+  const pct = (a, b) => Math.round(100 * a / b) + "%";
+  const stat = {
+    other: () => `<div class="fig two"><div><b>${pct(E.other_sample.n, E.other_sample.total)}</b><span>HW3 sample: ${E.other_sample.n} of ${E.other_sample.total}</span></div>
+      <div class="hot"><b>${pct(nOther, ITEMS.length)}</b><span>full collection now: ${nOther} of ${ITEMS.length}</span></div></div>`,
+    confusion: () => { const C = E.confusion; return `<div class="fig conf">
+      <div class="row"><span>${esc(C.from)} → ${esc(C.to)}</span><i style="--w:${100 * C.ab / C.a_total}%"></i><b>${C.ab} of ${C.a_total}</b></div>
+      <div class="row"><span>${esc(C.to)} → ${esc(C.from)}</span><i style="--w:${100 * C.ba / C.b_total}%"></i><b>${C.ba} of ${C.b_total}</b></div>
+      <small>HW3 cross-validated predictions</small></div>`; },
+    p10: () => { const P = E.p10, ks = Object.keys(P), mean = ks.reduce((s, k) => s + P[k], 0) / ks.length;
+      return `<div class="fig p10">${ks.map(k => `<div class="row${P[k] === 0 ? " zero" : ""}"><span>${esc(k)}</span><i style="--w:${100 * P[k]}%"></i><b>${P[k].toFixed(1)}</b></div>`).join("")}
+      <small>precision@10 per query · mean ${mean.toFixed(2)} (HW4)</small></div>`; },
+  };
+  $("#essay-cards").innerHTML = E.cards.map((c, k) => `<article class="qcard${c.stat || c.wide ? " wide" : ""}">
+      <p class="src">${esc(c.source)}</p>
+      <blockquote>${esc(c.quote)}</blockquote>
+      ${c.stat && stat[c.stat] ? stat[c.stat]() : ""}
+      ${c.action ? `<button type="button" class="qgo" data-k="${k}">${esc(c.action.label)} →</button>` : ""}
+    </article>`).join("");
+  $("#essay-cards").querySelectorAll(".qgo").forEach(b => b.onclick = () => {
+    const A = E.cards[+b.dataset.k].action;
+    if (A.venue) { const i = ITEMS.findIndex(d => d.venue === A.venue); if (i >= 0) showDetail(i); return; }
+    state.sel = A.sel ? JSON.parse(JSON.stringify(A.sel)) : {}; state.q = A.q || ""; state.cap = null; state.page = 0;
+    $("#q").value = state.q; go(); $("#browse").scrollIntoView({ behavior: "smooth" });
+  });
+}
+
 function renderStatic() {
+  renderEssay();
   const S = CFG.site;
   document.title = S.title;
   $("#kicker").textContent = S.kicker || "";

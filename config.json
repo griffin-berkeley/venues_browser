@@ -214,5 +214,109 @@
       "label": "Map position",
       "collapsed": true
     }
-  ]
+  ],
+  "essay": {
+    "heading": "Maybe music venues are impossible to classify",
+    "kicker": "Notes from my earlier assignments",
+    "cards": [
+      {
+        "source": "HW3 · Classification · Writeup 1",
+        "stat": "other",
+        "quote": "The first thing I notice is how large the “other” category is. 40 of the venues are classified as “other” which is 20% of the total. The examples of the “other” category demonstrate how diverse this class is, there is the Upper Sproul Plaza which routinely hosts concerts, there are multiple hotels which occasionally book live artists and more infrequent venues like the Exploratorium. I think this speaks to the vast diversity of music venues and that the 7 categories I could easily enumerate are probably inadequate for my final project.",
+        "action": {
+          "label": "See every “Other” venue",
+          "sel": {
+            "venue_type": [
+              "Other"
+            ]
+          }
+        }
+      },
+      {
+        "source": "HW3 · Classification · Writeup 3",
+        "stat": "confusion",
+        "quote": "The most frequent confusion is bar/restaurants that were mistaken to be clubs. This is extremely asymmetric, 18 bars/restaurants were predicted to be clubs but zero clubs were predicted to be bars/restaurants. To me this speaks to an arbitrary way in which I categorized bar venues. The venues labeled “bars” could just as easily be grouped with “nightclubs” as they could \"restaurants\", with some “bars” probably feeling more like a club if they have a DJ and dim lighting or a dancefloor and some like a restaurant if they have a food menu or tables to eat at.",
+        "action": {
+          "label": "Compare bars and clubs",
+          "sel": {
+            "venue_type": [
+              "Bar/Resturant",
+              "Club"
+            ]
+          }
+        }
+      },
+      {
+        "source": "HW3 · Classification · Writeup 5",
+        "quote": "The most uncertain item is “Boom Boom Room” which could be a club or bar/restaurant. This underscores that confusion between bars/restaurants and clubs from part 3 and gives me more reason to re-evaluate this distinction and perhaps group the bar venues with clubs instead of restaurants.",
+        "action": {
+          "label": "Open Boom Boom Room",
+          "venue": "Boom Boom Room"
+        }
+      },
+      {
+        "source": "HW3 · Classification · Writeups 4 & 5",
+        "quote": "I am surprised that the most prototypical private event venues are all fraternity venues. This indicates to me that perhaps these deserve to be separated out as their own category. … The most confident mistake is “jack adams hall at san francisco state university”, which the model predicted would be a private event venue … here it seems the model has taken “university” as an indicator of private event venue when this is clearly an auditorium style theater.",
+        "action": {
+          "label": "Open Jack Adams Hall",
+          "venue": "Jack Adams Hall at San Francisco State University"
+        }
+      },
+      {
+        "source": "HW4 · BM25 · Write-up",
+        "quote": "There were numerous times I was unsure of whether a document was relevant to the query, for example judging if the Swedish American Dance Hall could count as relevant to “Club to dance at”. On one hand it is a private event venue so is probably not relevant if someone is searching to go dance, but one the other hand routinely books events that sell tickets and advertises the infrastructure (lights, sound, green room) that one would expect from a “club to dance at”. … This reveals that “relevance” is a highly idiosyncratic judgement.",
+        "action": {
+          "label": "Open Swedish American Hall",
+          "venue": "Swedish American Hall"
+        }
+      },
+      {
+        "source": "HW4 · BM25 · Write-up",
+        "stat": "p10",
+        "quote": "I think that all of these failures reflect either a vocabulary mismatch or contextually understandable desires that can not be expressed in keywords. For example, Q07 represents a vocabulary mismatch where “gay bars” often do not explicitly use the word “gay” to advertise instead relying on language either more specific or euphemistic. Q08 seems to have failed for the same reason frat houses just don’t use the word “frat” they use the more specific chapter name.",
+        "action": {
+          "label": "Try the “gay bars or clubs” search",
+          "q": "gay bars or clubs"
+        }
+      },
+      {
+        "source": "HW3 · Classification · Writeup 6",
+        "quote": "I will re-evaluate “concert hall” and “arena/stadium” due to the low frequency and 0.00 precision for both in part 2. More interestingly I think “Bar” deserves to be split off from restaurants into its own category, or perhaps grouped as bars/clubs.",
+        "action": {
+          "label": "See concert halls and arenas",
+          "sel": {
+            "venue_type": [
+              "Concert hall",
+              "Arena/Stadium"
+            ]
+          }
+        },
+        "wide": true
+      }
+    ],
+    "confusion": {
+      "from": "Bar/restaurant",
+      "to": "Club",
+      "ab": 18,
+      "a_total": 26,
+      "ba": 0,
+      "b_total": 47
+    },
+    "p10": {
+      "Club to dance at": 0.8,
+      "Punk venue": 0.2,
+      "Private venue rental": 0.6,
+      "Theater for rent": 0.2,
+      "Hotel with event space": 0.2,
+      "Parks or amphitheaters that host festivals": 0.1,
+      "Gay bars or clubs": 0.0,
+      "Frat houses throwing shows": 0.0,
+      "University venue": 0.1,
+      "Restaurant with live music": 0.1
+    },
+    "other_sample": {
+      "n": 40,
+      "total": 200
+    }
+  }
 }
