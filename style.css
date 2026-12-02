@@ -127,7 +127,11 @@ h2{font:400 clamp(34px,5.6vw,68px)/1 var(--display);text-transform:uppercase;mar
 .map-hint .k{display:inline-block;vertical-align:middle;margin:0 4px 0 2px}
 .map-hint .dot{width:12px;height:12px;border-radius:50%;background:#e4202a;border:2px solid #111}
 .map-hint .ring{width:12px;height:12px;border-radius:50%;background:#fff;border:2px dashed #111}
-.map-hint .sq{background:#111;color:#fff;font:700 10px/1 var(--mono);padding:4px 5px;border:2px solid #fff;outline:1px solid #111}
+.map-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:2px 12px}
+.map-key li{white-space:nowrap}
+.map-key-foot{margin:6px 0 0;padding-top:5px;border-top:1px solid #111}
+.map-hint .ring{background:transparent}
+.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #111;margin-right:5px;vertical-align:-1px}
 @media (max-width:600px){.map-hint{display:none}}
 .leaflet-tooltip.vtip{background:#111;color:#fff;border:0;border-radius:0;font:700 12px var(--mono);text-transform:uppercase;box-shadow:none;padding:4px 8px}
 .leaflet-tooltip.vtip::before{display:none}

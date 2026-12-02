@@ -96,7 +96,18 @@
         37.92,
         -121.82
       ]
-    ]
+    ],
+    "typeColors": {
+      "Club": "#e4202a",
+      "Bar/Resturant": "#ff8a00",
+      "Theater": "#7a3cc8",
+      "Small Room": "#f2c200",
+      "Private event venue": "#109e8c",
+      "Arena/Stadium": "#1d5fe0",
+      "Concert hall": "#ec4aa0",
+      "Other": "#8c8c8c",
+      "Unlabeled": "#ffffff"
+    }
   },
   "searchFields": [
     "venue",
