@@ -54,9 +54,16 @@
       p.px = X; p.py = Y;
     }
     fx.clearRect(0, 0, FW, FH);
-    fx.fillStyle = INK;
+    fx.fillStyle = rainbow(fx, FW, FH, s * 0.04 + t * 0.002);
     paths.forEach((path, k) => { fx.filter = LEVELS[k] ? `blur(${LEVELS[k]}px)` : "none"; fx.fill(path); });
     fx.filter = "none";
+  }
+
+  // hue-cycling gradient used for the field
+  function rainbow(ctx, w, h, shift) {
+    const g = ctx.createLinearGradient(0, h, w, 0);
+    for (let k = 0; k <= 6; k++) g.addColorStop(k / 6, `hsl(${(shift + 300 + k * 45) % 360} 92% 55%)`);
+    return g;
   }
 
   // ---------- 2. dot-matrix title ----------
@@ -109,10 +116,13 @@
     tx.fillStyle = css("--paper") || "#fff";
     tx.filter = "blur(6px)"; tx.fill(halo); tx.filter = "none"; tx.fill(halo);
     tx.fillStyle = INK;
-    if (ghost > 1) { // double vision: a fainter, blurrier copy drifting off to the side
-      tx.save(); tx.globalAlpha = 0.4 * fog; tx.filter = `blur(${(blur * 1.5).toFixed(1)}px)`;
-      tx.translate(ghost, -ghost * 0.25); tx.fill(path); tx.restore();
+    // misprinted colour plates: magenta and green copies, slightly off-register, pulling apart as it blurs
+    const off = 2.5 + ghost;
+    for (const [col, dx, dy] of [["#ff2d95", -off, off * 0.2], ["#19c37d", off, -off * 0.25]]) {
+      tx.save(); tx.globalAlpha = 0.55 + 0.25 * fog; tx.fillStyle = col;
+      tx.filter = `blur(${(blur * 1.3).toFixed(1)}px)`; tx.translate(dx, dy); tx.fill(path); tx.restore();
     }
+    tx.fillStyle = INK;
     tx.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : "none";
     tx.fill(path);
     tx.filter = "none";
@@ -125,6 +135,17 @@
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), { rootMargin: "-12% 0px -12% 0px" });
     heads.forEach(h => { h.classList.add("focus-in"); io.observe(h); });
   }
+
+  // ---------- 4. side rail: highlight the section in view ----------
+  const railLinks = [...document.querySelectorAll("#rail ol a")];
+  const secs = railLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const markRail = () => {
+    const y = innerHeight * 0.35; let cur = -1;
+    secs.forEach((el, k) => { if (el.getBoundingClientRect().top <= y) cur = k; });
+    railLinks.forEach((a, k) => a.classList.toggle("on", k === cur));
+    railLinks.forEach((a, k) => k === cur ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));
+  };
+  addEventListener("scroll", markRail, { passive: true }); markRail();
 
   // ---------- run ----------
   const redrawStill = () => { drawField(0, 0); drawTitle(0, 0); };

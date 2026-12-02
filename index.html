@@ -6,7 +6,7 @@
 <title>Bay Area Music Venues</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Silkscreen&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Righteous&family=Silkscreen&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
 <link rel="stylesheet" href="style.css">
@@ -15,7 +15,18 @@
 
 <canvas id="field" aria-hidden="true"></canvas>
 
-<header class="hero">
+<nav class="rail" id="rail" aria-label="Sections">
+  <a class="rail-home" href="#top" aria-label="Back to the top">bamv</a>
+  <ol>
+    <li><a href="#types-section"><b>01</b> type</a></li>
+    <li><a href="#map-section"><b>02</b> map</a></li>
+    <li><a href="#browse"><b>03</b> browse</a></li>
+    <li><a href="#essay"><b>04</b> notes</a></li>
+  </ol>
+  <span class="rail-mark" aria-hidden="true">bay area music venues</span>
+</nav>
+
+<header class="hero" id="top">
   <div class="stage">
     <canvas id="title-dots" aria-hidden="true"></canvas>
     <p class="kicker" id="kicker"></p>
