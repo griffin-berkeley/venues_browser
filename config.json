@@ -6,7 +6,29 @@
     "kicker": "INFO 202 · Final project",
     "titleHtml": "Bay Area<br>Music <em>Venues</em>",
     "intro": "Places around the Bay that host live music — clubs and theaters, but also frat houses, hotel ballrooms and tech campuses. Browse them by type, place and size, or search what their websites say.",
-    "footerHtml": "Data: hand-collected venue list (name, city, sell capacity, type). Locations geocoded with OpenStreetMap Nominatim. Map tiles © OpenStreetMap contributors, © CARTO. Search: BM25 over venue names and crawled venue websites."
+    "footerHtml": "Data: hand-collected venue list (name, city, sell capacity, type). Locations geocoded with OpenStreetMap Nominatim. Map tiles © OpenStreetMap contributors, © CARTO. Search: BM25 over venue names and crawled venue websites.",
+    "titleWords": [
+      [
+        "Bay",
+        "a"
+      ],
+      [
+        "Area",
+        "d"
+      ],
+      [
+        "\n",
+        ""
+      ],
+      [
+        "Music",
+        "e"
+      ],
+      [
+        "Venues",
+        "letters"
+      ]
+    ]
   },
   "typeCards": {
     "field": "venue_type",

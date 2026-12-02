@@ -114,7 +114,7 @@ function render() {
 // ---------- 03: essay cards (the author's own words from earlier homework) ----------
 function renderEssay() {
   const E = CFG.essay; if (!E) return;
-  $("#essay-kicker").textContent = E.kicker || ""; $("#essay-heading").textContent = E.heading || "";
+  $("#essay-kicker").textContent = E.kicker || ""; $("#essay-heading").innerHTML = `<span>${esc(E.heading || "")}</span>`;
   const T = CFG.typeCards, resid = T.residual[0];
   const nOther = ITEMS.filter((_, i) => VALS[i][T.field].has(resid)).length;
   const pct = (a, b) => Math.round(100 * a / b) + "%";
@@ -148,7 +148,16 @@ function renderStatic() {
   const S = CFG.site;
   document.title = S.title;
   $("#kicker").textContent = S.kicker || "";
-  $("#title").innerHTML = S.titleHtml || esc(S.title);
+  // ransom-note title: words/letters as cut-out scraps; deterministic jitter so it looks the same every load
+  if (S.titleWords) {
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const jit = () => `--r:${(rnd() * 7 - 3.5).toFixed(1)}deg;--y:${(rnd() * 10 - 5).toFixed(0)}px`;
+    const LSTY = ["a", "c", "b", "e", "a", "c"];
+    $("#title").setAttribute("aria-label", S.title);
+    $("#title").innerHTML = S.titleWords.map(([w, s]) => w === "\n" ? "<br>" :
+      s === "letters" ? `<span class="rn-word" aria-hidden="true">${[...w].map((ch, k) => `<span class="rn rn-${LSTY[k % LSTY.length]} rn-l" style="${jit()}">${esc(ch)}</span>`).join("")}</span>`
+                      : `<span class="rn rn-${s}" aria-hidden="true" style="${jit()}">${esc(w)}</span>`).join(" ");
+  } else $("#title").innerHTML = S.titleHtml || esc(S.title);
   $("#intro").textContent = S.intro || "";
   $("#footer").innerHTML = S.footerHtml || "";
   $("#types-heading").textContent = CFG.typeCards.heading || "";
