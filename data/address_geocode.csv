@@ -79,18 +79,15 @@ Commodore Cruises,37.798219,-122.394725,"Pier 3, San Francisco",man_made,https:/
 Kappa Alpha Order - University of California - Berkeley,37.866828,-122.2514,"2425 Piedmont Ave, Berkeley",building,https://lead.berkeley.edu/cal-greeks/find-a-chapter/,Cal Greeks Find A Chapter (updated Fall 2026); confirmed by collector
 Kappa Kappa Gamma - University of California (Berkeley),37.868442,-122.252566,"2328 Piedmont Ave, Berkeley",building,https://lead.berkeley.edu/cal-greeks/find-a-chapter/,Cal Greeks Find A Chapter (updated Fall 2026)
 Chi Psi - UC Berkeley,37.86875,-122.251817,"2311 Piedmont Ave, Berkeley",building,https://lead.berkeley.edu/cal-greeks/find-a-chapter/,Cal Greeks Find A Chapter (updated Fall 2026); listed as not recognized (HQ closed the chapter); Delta Sigma Phi now listed at same address
-Ruby Skye,37.787588,-122.409787,"420 Mason St, San Francisco",amenity,,"Address recalled, not looked up; verify"
-Slide Nightclub,37.787682,-122.409875,"430 Mason St, San Francisco",place,,"Address recalled, not looked up; verify"
-Vessel,37.788933,-122.406661,"85 Campton Pl, San Francisco",amenity,,"Address recalled, not looked up; verify"
-The Village,37.78253,-122.409241,"969 Market St, San Francisco",building,,"Address recalled, not looked up; verify"
-Sloane,37.773838,-122.417511,"1525 Mission St, San Francisco",place,,"Address recalled, not looked up; verify"
+Ruby Skye,37.787588,-122.409787,"420 Mason St, San Francisco",amenity,https://en.wikipedia.org/wiki/Ruby_Skye,Confirmed by search
+Slide Nightclub,37.787682,-122.409875,"430 Mason St, San Francisco",place,https://en.wikipedia.org/wiki/Ruby_Skye,Confirmed by search
+Vessel,37.788933,-122.406661,"85 Campton Pl, San Francisco",amenity,https://discotech.me/san-francisco/vessel-sf-closing-may-30-2015/,Confirmed by search
 Yoshi's San Francisco,37.781932,-122.431995,"1330 Fillmore St, San Francisco",building,,"Address recalled, not looked up; verify"
-EPR San Francisco,37.782054,-122.397649,"715 Harrison St, San Francisco",building,,"Address recalled, not looked up; verify"
-Supper Club,37.783079,-122.396333,"657 Harrison St, San Francisco",building,,"Address recalled, not looked up; verify"
+Supper Club,37.783079,-122.396333,"657 Harrison St, San Francisco",building,https://www.sfstation.com/2015/01/22/supperclub-to-close-in-soma-this-weekend/,Confirmed by search
 Herbst Pavilion - Fort Mason,37.806886,-122.432207,"2 Marina Blvd, San Francisco",amenity,,"Address recalled, not looked up; verify"
-Terra Gallery,37.785542,-122.392993,"511 Harrison St, San Francisco",building,,"Address recalled, not looked up; verify"
-The Milk Bar,37.769511,-122.452616,"1840 Haight St, San Francisco",amenity,,"Address recalled, not looked up; verify"
-Beat Box,37.771445,-122.413928,"314 11th St, San Francisco",amenity,,"Address recalled, not looked up; verify"
+Terra Gallery,37.785542,-122.392993,"511 Harrison St, San Francisco",building,,Confirmed by search
+The Milk Bar,37.769511,-122.452616,"1840 Haight St, San Francisco",amenity,https://whatnowsf.com/haight-ashbury-gaining-an-irish-pub,Confirmed by search
+Beat Box,37.771445,-122.413928,"314 11th St, San Francisco",amenity,https://sfist.com/2016/06/01/somas_gay-owned_beatbox_nightclub_t,Confirmed by search
 NWBLK,37.761964,-122.409761,"1999 Bryant St, San Francisco",building,,"Address recalled, not looked up; verify"
 Stern Grove Festival,37.735915,-122.475026,"2750 19th Ave, San Francisco",place,,"Address recalled, not looked up; verify"
 America's Cup Pavilion,37.806011,-122.400923,"Pier 27, San Francisco",man_made,,"Address recalled, not looked up; verify"
@@ -98,8 +95,10 @@ Ferry Building Terminal,37.795549,-122.393475,"1 Ferry Building, San Francisco",
 Holiday Inn Civic Center,37.777608,-122.414235,"50 8th St, San Francisco",tourism,,"Address recalled, not looked up; verify"
 Icon,37.775281,-122.409955,"1192 Folsom St, San Francisco",amenity,,"Address recalled, not looked up; verify"
 The Foundry,37.772398,-122.413069,"1425 Folsom St, San Francisco",amenity,,"Address recalled, not looked up; verify"
-Dogpatch Studios,37.759838,-122.389124,"991 Tennessee St, San Francisco",building,,"Address recalled, not looked up; verify"
-Inner Mission SF,37.76114,-122.410593,"2050 Bryant St, San Francisco",shop,,"Address recalled, not looked up; verify"
+Dogpatch Studios,37.759838,-122.389124,"991 Tennessee St, San Francisco",building,,Confirmed by search
+Inner Mission SF,37.76114,-122.410593,"2050 Bryant St, San Francisco",shop,,Confirmed by search
 GitHub HQ,37.782177,-122.391245,"88 Colin P Kelly Jr St, San Francisco",office,,"Address recalled, not looked up; verify"
 Eventbrite SF Headquarters,37.782404,-122.405237,"155 5th St, San Francisco",amenity,,"Address recalled, not looked up; verify"
 CloudFlare Office,37.780255,-122.390513,"101 Townsend St, San Francisco",building,,"Address recalled, not looked up; verify"
+Manor West,37.781784,-122.398725,"750 Harrison St, San Francisco",place,https://urbandaddy.com/articles/8363/san-francisco/manor-west-mind-your-manors-new-upscale-nightclub-in-soma,Listings from ~2010
+City Nights,37.782054,-122.397649,"715 Harrison St, San Francisco",building,https://www.legacybusiness.org/business/city-nights,City Nights ran at 715 Harrison 1985-2020

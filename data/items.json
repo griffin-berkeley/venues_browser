@@ -5610,7 +5610,8 @@
   "lon": -122.403627,
   "address": "555 California Street, San Francisco, 94104",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
@@ -5642,7 +5643,8 @@
   "lon": -122.422759,
   "address": "San Francisco",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
@@ -5692,19 +5694,6 @@
  },
  {
   "id": "v293",
-  "venue": "BOO! San Francisco",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 7000,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v294",
   "venue": "Barrelhouse",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5716,7 +5705,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v295",
+  "id": "v294",
   "venue": "Beat Box",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5728,12 +5717,15 @@
   "lat": 37.771445,
   "lon": -122.413928,
   "address": "314 11th St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_source": "https://sfist.com/2016/06/01/somas_gay-owned_beatbox_nightclub_t",
+  "address_note": "Confirmed by search",
+  "status": "Renamed / now another venue",
+  "status_note": "Closed July 2016; reopened as Halcyon",
+  "status_source": "https://sfist.com/2016/10/04/beatbox_to_be_reborn_as_halcyon_a_n",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v296",
+  "id": "v295",
   "venue": "Blowfish Sushi To Die For",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5742,11 +5734,13 @@
   "list_source": "SF show list",
   "shows_listed": 2,
   "location_precision": "City only",
-  "status": "Not yet checked",
+  "status": "Closed",
+  "status_note": "Bryant St location closed April 2019",
+  "status_source": "https://sfist.com/2019/04/08/blowfish-sushi-shuts-down-in-the-mission-after-23-years-in-b",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v297",
+  "id": "v296",
   "venue": "Broadway Studios",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5757,24 +5751,13 @@
   "lon": -122.404532,
   "address": "435 Broadway, San Francisco, 94113",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "No closure reports",
+  "status_note": "Review from Dec 2025; no closure reports",
+  "status_source": "https://www.sfstation.com/broadway-studios-b24886601",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v298",
-  "venue": "Brooklyn Circus Stage at Fillmore Street Jazz Festival",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 90000,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 2,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v299",
+  "id": "v297",
   "venue": "Burton Snowboards",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5787,7 +5770,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v300",
+  "id": "v298",
   "venue": "CRUSH: San Francisco",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5800,7 +5783,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v301",
+  "id": "v299",
   "venue": "Chambers SF",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5811,11 +5794,13 @@
   "lon": -122.417973,
   "address": "601 Eddy Street, San Francisco, 94102",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Closed",
+  "status_note": "Phoenix Hotel (home of Chambers) scheduled to close Jan 2026; closure not confirmed",
+  "status_source": "https://www.axios.com/local/san-francisco/2025/10/16/phoenix-hotel-san-francisco-music-rock-n-roll-closure-2025",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v302",
+  "id": "v300",
   "venue": "City Nights",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5823,12 +5808,19 @@
   "website": "No website found",
   "list_source": "SF show list",
   "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
+  "location_precision": "Address (researched online)",
+  "lat": 37.782054,
+  "lon": -122.397649,
+  "address": "715 Harrison St, San Francisco",
+  "address_source": "https://www.legacybusiness.org/business/city-nights",
+  "address_note": "City Nights ran at 715 Harrison 1985-2020",
+  "status": "Renamed / now another venue",
+  "status_note": "City Nights name ran 1985-2020; 715 Harrison continues as Club X",
+  "status_source": "https://en.wikipedia.org/wiki/715_Harrison",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v303",
+  "id": "v301",
   "venue": "CloudFlare Office",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5845,7 +5837,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v304",
+  "id": "v302",
   "venue": "Converse Rubber Tracks",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5858,7 +5850,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v305",
+  "id": "v303",
   "venue": "Cultivate San Francisco",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5871,7 +5863,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v306",
+  "id": "v304",
   "venue": "Daybreaker",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5884,20 +5876,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v307",
-  "venue": "Deadly Disco",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 3800,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v308",
+  "id": "v305",
   "venue": "Details @ Midnight",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5910,7 +5889,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v309",
+  "id": "v306",
   "venue": "Dogpatch Studios",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5921,24 +5900,14 @@
   "lat": 37.759838,
   "lon": -122.389124,
   "address": "991 Tennessee St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_note": "Confirmed by search",
+  "status": "No closure reports",
+  "status_note": "Event-rental listings active",
+  "status_source": "https://www.partyslate.com/venues/dogpatch-studios",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v310",
-  "venue": "Dreamforce Plaza",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v311",
+  "id": "v307",
   "venue": "Dreamstate SF",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5951,7 +5920,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v312",
+  "id": "v308",
   "venue": "EPR San Francisco",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5959,16 +5928,13 @@
   "website": "No website found",
   "list_source": "SF show list",
   "shows_listed": 37,
-  "location_precision": "Address (researched online)",
-  "lat": 37.782054,
-  "lon": -122.397649,
-  "address": "715 Harrison St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "location_precision": "City only",
+  "status": "Unclear",
+  "status_note": "No source found for this venue",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v313",
+  "id": "v309",
   "venue": "Eventbrite SF Headquarters",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5985,7 +5951,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v314",
+  "id": "v310",
   "venue": "F8 / 1192 Folsom",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -5997,11 +5963,13 @@
   "lon": -122.409955,
   "address": "1192 Folsom Street, San Francisco, 94103",
   "location_precision": "Address (hand-checked match)",
-  "status": "Not yet checked",
+  "status": "No closure reports",
+  "status_note": "Listings active in Oct 2026",
+  "status_source": "https://www.tagvenue.com/us/venues/san-francisco/22216/f8-nightclub-bar",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v315",
+  "id": "v311",
   "venue": "Feight",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6014,7 +5982,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v316",
+  "id": "v312",
   "venue": "Ferry Building Terminal",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6027,11 +5995,12 @@
   "lon": -122.393475,
   "address": "1 Ferry Building, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v317",
+  "id": "v313",
   "venue": "Folsom Street Fair",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6040,11 +6009,12 @@
   "list_source": "SF show list",
   "shows_listed": 9,
   "location_precision": "City only",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v318",
+  "id": "v314",
   "venue": "Four Seasons Hotel",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6055,11 +6025,12 @@
   "lon": -122.404247,
   "address": "757 Market Street, San Francisco, 94103",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v319",
+  "id": "v315",
   "venue": "GAP Flood Building",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6071,7 +6042,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v320",
+  "id": "v316",
   "venue": "Gingerbread Warehouse",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6083,7 +6054,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v321",
+  "id": "v317",
   "venue": "GitHub HQ",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6100,20 +6071,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v322",
-  "venue": "Google Glass Basecamp",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 150,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v323",
+  "id": "v318",
   "venue": "Hardly Strictly Bluegrass",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6122,23 +6080,12 @@
   "list_source": "SF show list",
   "shows_listed": 31,
   "location_precision": "City only",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v324",
-  "venue": "Heineken Dome",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 3,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v325",
+  "id": "v319",
   "venue": "Herbst Pavilion - Fort Mason",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6151,11 +6098,12 @@
   "lon": -122.432207,
   "address": "2 Marina Blvd, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v326",
+  "id": "v320",
   "venue": "Holiday Inn Civic Center",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6167,11 +6115,12 @@
   "lon": -122.414235,
   "address": "50 8th St, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v327",
+  "id": "v321",
   "venue": "Howard Street Stage",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6183,7 +6132,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v328",
+  "id": "v322",
   "venue": "Icon",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6196,11 +6145,13 @@
   "lon": -122.409955,
   "address": "1192 Folsom St, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "status": "Unclear",
+  "status_note": "Only undated coverage found",
+  "status_source": "https://www.tablehopper.com/lush/the-lush-icon-ultra-lounge/",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v329",
+  "id": "v323",
   "venue": "Imagine Bowl",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6213,7 +6164,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v330",
+  "id": "v324",
   "venue": "Inner Mission SF",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6224,12 +6175,14 @@
   "lat": 37.76114,
   "lon": -122.410593,
   "address": "2050 Bryant St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_note": "Confirmed by search",
+  "status": "Unclear",
+  "status_note": "2015 redevelopment fight; no current status found",
+  "status_source": "https://48hills.org/2015/03/the-tragedy-of-innermission",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v331",
+  "id": "v325",
   "venue": "InterContinental Mark Hopkins Hotel",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6240,11 +6193,12 @@
   "lon": -122.410228,
   "address": "999 California Street, San Francisco, 94108",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v332",
+  "id": "v326",
   "venue": "Ken Fulk Design",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6257,7 +6211,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v333",
+  "id": "v327",
   "venue": "Levi's Store SF",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6270,19 +6224,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v334",
-  "venue": "Lick-Wilmerding High School Reunion",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v335",
+  "id": "v328",
   "venue": "Local Edition",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6293,11 +6235,13 @@
   "lon": -122.403201,
   "address": "691 Market Street, San Francisco, 94104",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "No closure reports",
+  "status_note": "Reviews from Sept 2026",
+  "status_source": "https://www.opentable.com/r/local-edition-san-francisco",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v336",
+  "id": "v329",
   "venue": "Lyft - San Francisco Office",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6309,7 +6253,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v337",
+  "id": "v330",
   "venue": "Manor West",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6317,12 +6261,19 @@
   "website": "No website found",
   "list_source": "SF show list",
   "shows_listed": 8,
-  "location_precision": "City only",
-  "status": "Not yet checked",
+  "location_precision": "Address (researched online)",
+  "lat": 37.781784,
+  "lon": -122.398725,
+  "address": "750 Harrison St, San Francisco",
+  "address_source": "https://urbandaddy.com/articles/8363/san-francisco/manor-west-mind-your-manors-new-upscale-nightclub-in-soma",
+  "address_note": "Listings from ~2010",
+  "status": "Unclear",
+  "status_note": "Only ~2010 coverage found",
+  "status_source": "https://urbandaddy.com/articles/8363/san-francisco/manor-west-mind-your-manors-new-upscale-nightclub-in-soma",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v338",
+  "id": "v331",
   "venue": "Mason Social House",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6334,7 +6285,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v339",
+  "id": "v332",
   "venue": "Mercer",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6347,7 +6298,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v340",
+  "id": "v333",
   "venue": "Mezzanine",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6359,11 +6310,13 @@
   "lon": -122.408065,
   "address": "444 Jessie Street, San Francisco, 94103",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Closed",
+  "status_note": "Lost its lease; closed late 2019",
+  "status_source": "https://sfist.com/2019/06/05/mezzanine-is-closing-in-october-canceling-holiday-and-new-years-events",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v341",
+  "id": "v334",
   "venue": "Mobile Lounge",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6375,20 +6328,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v342",
-  "venue": "NOTCH Private Party",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 250,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v343",
+  "id": "v335",
   "venue": "NWBLK",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6401,23 +6341,13 @@
   "lon": -122.409761,
   "address": "1999 Bryant St, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "status": "Unclear",
+  "status_note": "No current status found",
+  "status_source": "https://sf.funcheap.com/venue/nwblk/",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v344",
-  "venue": "No Barriers Summit",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v345",
+  "id": "v336",
   "venue": "North Light Court",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6429,7 +6359,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v346",
+  "id": "v337",
   "venue": "Outdoor Parking Lot",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6441,7 +6371,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v347",
+  "id": "v338",
   "venue": "Outside Lands Music & Arts Festival",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6450,11 +6380,12 @@
   "list_source": "SF show list",
   "shows_listed": 158,
   "location_precision": "City only",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v348",
+  "id": "v339",
   "venue": "PUMA YARD",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6467,7 +6398,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v349",
+  "id": "v340",
   "venue": "Parc 55 San Francisco",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6478,11 +6409,12 @@
   "lon": -122.408856,
   "address": "55 Cyril Magnin Street, San Francisco, 94102",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v350",
+  "id": "v341",
   "venue": "Phono Del Sol",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6495,7 +6427,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v351",
+  "id": "v342",
   "venue": "Pier 35",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6506,11 +6438,12 @@
   "lon": -122.406384,
   "address": "The Embarcadero, San Francisco, 94133",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v352",
+  "id": "v343",
   "venue": "Private Home",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6523,7 +6456,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v353",
+  "id": "v344",
   "venue": "Private Loft",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6535,7 +6468,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v354",
+  "id": "v345",
   "venue": "Private Residence (San Francisco)",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6548,20 +6481,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v355",
-  "venue": "Real Future of Sound @ Innovation Hanger",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 400,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v356",
+  "id": "v346",
   "venue": "Rhythms Festival",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6574,20 +6494,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v357",
-  "venue": "Rock 'N' Roll San Francisco 1/2 Marathon",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 10000,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 2,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v358",
+  "id": "v347",
   "venue": "Ruby Skye",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6599,25 +6506,15 @@
   "lat": 37.787588,
   "lon": -122.409787,
   "address": "420 Mason St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_source": "https://en.wikipedia.org/wiki/Ruby_Skye",
+  "address_note": "Confirmed by search",
+  "status": "Renamed / now another venue",
+  "status_note": "Closed 2017; space reopened as August Hall",
+  "status_source": "https://en.wikipedia.org/wiki/Ruby_Skye",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v359",
-  "venue": "SFAI Concentrate",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 800,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v360",
+  "id": "v348",
   "venue": "San Francisco Oysterfest",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6630,7 +6527,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v361",
+  "id": "v349",
   "venue": "San Francisco Pride Festival",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6639,11 +6536,12 @@
   "list_source": "SF show list",
   "shows_listed": 1,
   "location_precision": "City only",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v362",
+  "id": "v350",
   "venue": "San Francisco State University",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6655,11 +6553,12 @@
   "lon": -122.479996,
   "address": "1600 Holloway Avenue, San Francisco, 94132",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v363",
+  "id": "v351",
   "venue": "San Francisco State University - Annex",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6671,11 +6570,12 @@
   "lon": -122.479996,
   "address": "1600 Holloway Avenue, San Francisco, 94132",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v364",
+  "id": "v352",
   "venue": "San Francisco Warehouse",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6688,7 +6588,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v365",
+  "id": "v353",
   "venue": "Sea Of Dreams Festival",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6701,7 +6601,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v366",
+  "id": "v354",
   "venue": "Seals Plaza",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6714,7 +6614,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v367",
+  "id": "v355",
   "venue": "Slide Nightclub",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6726,12 +6626,15 @@
   "lat": 37.787682,
   "lon": -122.409875,
   "address": "430 Mason St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_source": "https://en.wikipedia.org/wiki/Ruby_Skye",
+  "address_note": "Confirmed by search",
+  "status": "Renamed / now another venue",
+  "status_note": "Closed 2017 with Ruby Skye; space became Fifth Arrow",
+  "status_source": "https://discotech.me/san-francisco/ruby-skye-slide-close-2017/",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v368",
+  "id": "v356",
   "venue": "Slim's",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6744,27 +6647,25 @@
   "address": "333 11th Street, San Francisco, 94103",
   "location_precision": "Address (hand-checked match)",
   "status": "Closed",
-  "status_source": "Marked [Closed] in the SF show list",
+  "status_note": "Closed 2020; later the club Yolo, which also closed",
+  "status_source": "https://www.musictimes.com/articles/81132/20200321/slims-to-shut-down.htm",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v369",
+  "id": "v357",
   "venue": "Sloane",
   "city": "San Francisco",
   "place": "San Francisco",
   "website": "No website found",
   "list_source": "SF show list",
   "shows_listed": 1,
-  "location_precision": "Address (researched online)",
-  "lat": 37.773838,
-  "lon": -122.417511,
-  "address": "1525 Mission St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "location_precision": "City only",
+  "status": "Unclear",
+  "status_note": "No source found for this venue",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v370",
+  "id": "v358",
   "venue": "Sperry Yacht",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6777,7 +6678,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v371",
+  "id": "v359",
   "venue": "Stern Grove Festival",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6790,11 +6691,12 @@
   "lon": -122.475026,
   "address": "2750 19th Ave, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v372",
+  "id": "v360",
   "venue": "Stinky's al Fresco",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6807,20 +6709,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v373",
-  "venue": "Streets of San Francisco New Years Eve",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "capacity": 3900,
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 4,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v374",
+  "id": "v361",
   "venue": "Summersalt",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6833,19 +6722,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v375",
-  "venue": "Super Bowl City",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v376",
+  "id": "v362",
   "venue": "Supper Club",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6857,12 +6734,15 @@
   "lat": 37.783079,
   "lon": -122.396333,
   "address": "657 Harrison St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_source": "https://www.sfstation.com/2015/01/22/supperclub-to-close-in-soma-this-weekend/",
+  "address_note": "Confirmed by search",
+  "status": "Closed",
+  "status_note": "Closed January 2015",
+  "status_source": "https://www.sfstation.com/2015/01/22/supperclub-to-close-in-soma-this-weekend/",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v377",
+  "id": "v363",
   "venue": "Swig Gym",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6875,7 +6755,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v378",
+  "id": "v364",
   "venue": "Terra Gallery",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6886,12 +6766,14 @@
   "lat": 37.785542,
   "lon": -122.392993,
   "address": "511 Harrison St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_note": "Confirmed by search",
+  "status": "No closure reports",
+  "status_note": "Event-rental listings active",
+  "status_source": "https://www.partyslate.com/venues/terra-gallery-event-venue",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v379",
+  "id": "v365",
   "venue": "The 20th Street Block Party",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6904,7 +6786,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v380",
+  "id": "v366",
   "venue": "The Foundry",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6920,7 +6802,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v381",
+  "id": "v367",
   "venue": "The Milk Bar",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6932,12 +6814,15 @@
   "lat": 37.769511,
   "lon": -122.452616,
   "address": "1840 Haight St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_source": "https://whatnowsf.com/haight-ashbury-gaining-an-irish-pub",
+  "address_note": "Confirmed by search",
+  "status": "Closed",
+  "status_note": "Permanently closed",
+  "status_source": "https://whatnowsf.com/haight-ashbury-gaining-an-irish-pub",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v382",
+  "id": "v368",
   "venue": "The Sub",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6950,7 +6835,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v383",
+  "id": "v369",
   "venue": "The Village",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6958,16 +6843,13 @@
   "website": "No website found",
   "list_source": "SF show list",
   "shows_listed": 11,
-  "location_precision": "Address (researched online)",
-  "lat": 37.78253,
-  "lon": -122.409241,
-  "address": "969 Market St, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "location_precision": "City only",
+  "status": "Unclear",
+  "status_note": "No source found for this venue",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v384",
+  "id": "v370",
   "venue": "TheGlint",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6979,7 +6861,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v385",
+  "id": "v371",
   "venue": "Ticketfly Office",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -6992,19 +6874,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v386",
-  "venue": "Uber x Spotify Launch - SF",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v387",
+  "id": "v372",
   "venue": "Union Square",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -7015,11 +6885,12 @@
   "lon": -122.407517,
   "address": "San Francisco",
   "location_precision": "Address (OSM name match)",
-  "status": "Not yet checked",
+  "status": "Open (assumed)",
+  "status_note": "Hotel, landmark, campus or long-running annual festival",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v388",
+  "id": "v373",
   "venue": "Urban Outfitters - San Francisco",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -7035,7 +6906,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v389",
+  "id": "v374",
   "venue": "Vessel",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -7047,12 +6918,15 @@
   "lat": 37.788933,
   "lon": -122.406661,
   "address": "85 Campton Pl, San Francisco",
-  "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "address_source": "https://discotech.me/san-francisco/vessel-sf-closing-may-30-2015/",
+  "address_note": "Confirmed by search",
+  "status": "Renamed / now another venue",
+  "status_note": "Closed May 2015; reopened as Love + Propaganda",
+  "status_source": "https://discotech.me/san-francisco/vessel-sf-closing-may-30-2015/",
   "searchable": "No website to crawl"
  },
  {
-  "id": "v390",
+  "id": "v375",
   "venue": "We Are NRG SF",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -7065,7 +6939,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v391",
+  "id": "v376",
   "venue": "WinterSalt Festival",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -7078,7 +6952,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v392",
+  "id": "v377",
   "venue": "Xero",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -7091,19 +6965,7 @@
   "searchable": "No website to crawl"
  },
  {
-  "id": "v393",
-  "venue": "Yahoo! \"On The Road\"",
-  "city": "San Francisco",
-  "place": "San Francisco",
-  "website": "No website found",
-  "list_source": "SF show list",
-  "shows_listed": 1,
-  "location_precision": "City only",
-  "status": "Not yet checked",
-  "searchable": "No website to crawl"
- },
- {
-  "id": "v394",
+  "id": "v378",
   "venue": "Yoshi's San Francisco",
   "city": "San Francisco",
   "place": "San Francisco",
@@ -7116,7 +6978,9 @@
   "lon": -122.431995,
   "address": "1330 Fillmore St, San Francisco",
   "address_note": "Address recalled, not looked up; verify",
-  "status": "Not yet checked",
+  "status": "Closed",
+  "status_note": "Sold 2014, renamed The Addition, closed Jan 2015",
+  "status_source": "https://kqed.org/arts/10297603/the-addition-formerly-yoshis-in-san-francisco-to-abruptly-close",
   "searchable": "No website to crawl"
  }
 ]

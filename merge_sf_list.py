@@ -37,6 +37,11 @@ SAME = {
         "SPIN Media Tent @ Outside Lands", "SPIN Stage at the Toyota Tent at Outside Lands", "Soundwave Tent at Outside Lands",
         "StubHub #NoMoFOMO Lounge at Outside Lands Festival", "StubHub's #NoMoFoMo Tent at Outside Lands", "Panhandle Stage"]},
 }
+# one-off events (a single launch, party, pop-up, reunion or race), not venues: left out of the collection
+ONE_OFF = {"BOO! San Francisco", "Brooklyn Circus Stage at Fillmore Street Jazz Festival", "Deadly Disco", "Dreamforce Plaza",
+    "Google Glass Basecamp", "Heineken Dome", "Lick-Wilmerding High School Reunion", "NOTCH Private Party", "No Barriers Summit",
+    "Real Future of Sound @ Innovation Hanger", "Rock 'N' Roll San Francisco 1/2 Marathon", "SFAI Concentrate",
+    "Streets of San Francisco New Years Eve", "Super Bowl City", "Uber x Spotify Launch - SF", 'Yahoo! "On The Road"'}
 def clean(v): return re.sub(r"\s+", " ", re.sub(r"\[.*?\]", "", re.sub(r"^[&#]+", "", v))).strip()
 def norm(s):
     s = clean(s).lower()
@@ -62,6 +67,9 @@ for key, g in sf.groupby(sf.target.fillna("") + "|" + sf.vname.map(norm)):
     name = target or g.vname.value_counts().index[0]
     matches.append({"SF list name(s)": " ; ".join(sorted(set(g.raw))), "Shows": len(g),
                     "Matched to": target or "", "Action": "merged into existing" if target else "added"})
+    if not target and name in ONE_OFF:
+        matches[-1]["Action"] = "removed (one-off event)"
+        continue
     if not target:
         rows.append({"Venue": name, "Venue City": "San Francisco", "Sell Cap": float(caps.median().round()) if len(caps) else None,
                      "Venue Type": None, "Webpage URL": None, "List source": "SF show list",
@@ -77,5 +85,5 @@ out.to_excel("data/raw/venues_all.xlsx", index=False)
 pd.DataFrame(matches).sort_values(["Action", "Matched to", "SF list name(s)"]).to_csv("data/raw/sf_list_matches.csv", index=False)
 m = pd.DataFrame(matches)
 print(f"SF list: {len(sf)} show rows, {sf.vname.nunique()} names -> {len(m)} venues; "
-      f"{(m.Action != 'added').sum()} merged into existing ({m['Matched to'].replace('', None).nunique()} existing venues), {len(new)} new")
+      f"{(m.Action == "merged into existing").sum()} merged into existing, {(m.Action.str.startswith("removed")).sum()} one-off events removed ({m['Matched to'].replace('', None).nunique()} existing venues), {len(new)} new")
 print(f"wrote data/raw/venues_all.xlsx ({len(out)} rows)")
