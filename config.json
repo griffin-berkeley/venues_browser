@@ -320,7 +320,6 @@
       },
       {
         "source": "HW4 · BM25 · Write-up",
-        "stat": "p10",
         "quote": "I think that all of these failures reflect either a vocabulary mismatch or contextually understandable desires that can not be expressed in keywords. For example, Q07 represents a vocabulary mismatch where “gay bars” often do not explicitly use the word “gay” to advertise instead relying on language either more specific or euphemistic. Q08 seems to have failed for the same reason frat houses just don’t use the word “frat” they use the more specific chapter name.",
         "action": {
           "label": "Try the “gay bars or clubs” search",
@@ -365,6 +364,101 @@
     "other_sample": {
       "n": 40,
       "total": 200
+    },
+    "confusion_matrix": {
+      "caption": "HW3 classifier · confusion matrix, row-normalized (true label → predicted label)",
+      "labels": [
+        "Arena/Stadium",
+        "Bar/Restaurant",
+        "Club",
+        "Concert hall",
+        "Other",
+        "Private event venue",
+        "Small room",
+        "Theater"
+      ],
+      "rows": [
+        [
+          0,
+          0,
+          0.17,
+          0,
+          0.67,
+          0.17,
+          0,
+          0
+        ],
+        [
+          0,
+          0.23,
+          0.69,
+          0,
+          0.08,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.98,
+          0,
+          0.02,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.5,
+          0,
+          0,
+          0.17,
+          0.17,
+          0.17
+        ],
+        [
+          0,
+          0,
+          0.4,
+          0,
+          0.5,
+          0.1,
+          0,
+          0
+        ],
+        [
+          0,
+          0.06,
+          0.47,
+          0,
+          0.08,
+          0.31,
+          0.08,
+          0
+        ],
+        [
+          0,
+          0,
+          0.7,
+          0.04,
+          0.04,
+          0.09,
+          0.13,
+          0
+        ],
+        [
+          0,
+          0,
+          0.44,
+          0,
+          0,
+          0.12,
+          0.06,
+          0.38
+        ]
+      ]
     }
   }
 }

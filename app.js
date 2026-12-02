@@ -121,10 +121,12 @@ function renderEssay() {
   const stat = {
     other: () => `<div class="fig two"><div><b>${pct(E.other_sample.n, E.other_sample.total)}</b><span>HW3 sample: ${E.other_sample.n} of ${E.other_sample.total}</span></div>
       <div class="hot"><b>${pct(nOther, ITEMS.length)}</b><span>full collection now: ${nOther} of ${ITEMS.length}</span></div></div>`,
-    confusion: () => { const C = E.confusion; return `<div class="fig conf">
-      <div class="row"><span>${esc(C.from)} → ${esc(C.to)}</span><i style="--w:${100 * C.ab / C.a_total}%"></i><b>${C.ab} of ${C.a_total}</b></div>
-      <div class="row"><span>${esc(C.to)} → ${esc(C.from)}</span><i style="--w:${100 * C.ba / C.b_total}%"></i><b>${C.ba} of ${C.b_total}</b></div>
-      <small>HW3 cross-validated predictions</small></div>`; },
+    confusion: () => { const M = E.confusion_matrix, L = M.labels;
+      const cell = (v, r, c) => `<td class="${r === c ? "diag" : ""}${v >= 0.5 ? " hi" : ""}" style="--v:${Math.round(v * 100)}%" title="${esc(L[r])} → ${esc(L[c])}: ${v.toFixed(2)}">${v ? v.toFixed(2) : "·"}</td>`;
+      return `<div class="fig cm"><div class="cm-scroll"><table>
+        <thead><tr><th class="ax">true ↓ / predicted →</th>${L.map(l => `<th scope="col"><span>${esc(l)}</span></th>`).join("")}</tr></thead>
+        <tbody>${M.rows.map((row, r) => `<tr><th scope="row">${esc(L[r])}</th>${row.map((v, c) => cell(v, r, c)).join("")}</tr>`).join("")}</tbody>
+      </table></div><small>${esc(M.caption)}</small></div>`; },
     p10: () => { const P = E.p10, ks = Object.keys(P), mean = ks.reduce((s, k) => s + P[k], 0) / ks.length;
       return `<div class="fig p10">${ks.map(k => `<div class="row${P[k] === 0 ? " zero" : ""}"><span>${esc(k)}</span><i style="--w:${100 * P[k]}%"></i><b>${P[k].toFixed(1)}</b></div>`).join("")}
       <small>precision@10 per query · mean ${mean.toFixed(2)} (HW4)</small></div>`; },

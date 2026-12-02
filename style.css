@@ -296,6 +296,15 @@ body{padding-bottom:130px}
 .fig .row b{font:700 12px var(--mono);white-space:nowrap}
 .fig .row.zero span,.fig .row.zero b{color:var(--red)}
 .fig.conf .row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto}
+.cm-scroll{overflow-x:auto}
+.fig.cm table{border-collapse:collapse;font:12px var(--mono);margin:0 auto}
+.fig.cm th{font-weight:700;text-align:right;padding:2px 8px 2px 0;white-space:nowrap}
+.fig.cm thead th{vertical-align:bottom;padding:0 0 6px;text-align:left}
+.fig.cm thead th span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;margin:0 auto;font-weight:400}
+.fig.cm thead th.ax{font-weight:400;color:var(--ink-2);text-align:right;padding-right:8px;font-size:11px}
+.fig.cm td{width:52px;height:38px;text-align:center;border:1px solid var(--line);background:color-mix(in srgb,var(--red) var(--v),var(--paper));color:var(--ink)}
+.fig.cm td.hi{color:#fff;font-weight:700}
+.fig.cm td.diag{outline:3px solid var(--ink);outline-offset:-4px}
 
 footer{padding:40px 24px 120px;font:13px/1.6 var(--mono);color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
