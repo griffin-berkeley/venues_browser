@@ -54,16 +54,9 @@
       p.px = X; p.py = Y;
     }
     fx.clearRect(0, 0, FW, FH);
-    fx.fillStyle = rainbow(fx, FW, FH, s * 0.04 + t * 0.002);
-    paths.forEach((path, k) => { fx.filter = LEVELS[k] ? `blur(${LEVELS[k]}px)` : "none"; fx.fill(path); });
+    const tint = [INK, "#8a94a6", "#3557e6", "#2fbf8a"];
+    paths.forEach((path, k) => { fx.fillStyle = tint[k]; fx.filter = LEVELS[k] ? `blur(${LEVELS[k]}px)` : "none"; fx.fill(path); });
     fx.filter = "none";
-  }
-
-  // hue-cycling gradient used for the field
-  function rainbow(ctx, w, h, shift) {
-    const g = ctx.createLinearGradient(0, h, w, 0);
-    for (let k = 0; k <= 6; k++) g.addColorStop(k / 6, `hsl(${(shift + 300 + k * 45) % 360} 92% 55%)`);
-    return g;
   }
 
   // ---------- 2. dot-matrix title ----------
@@ -116,9 +109,9 @@
     tx.fillStyle = css("--paper") || "#fff";
     tx.filter = "blur(6px)"; tx.fill(halo); tx.filter = "none"; tx.fill(halo);
     tx.fillStyle = INK;
-    // misprinted colour plates: magenta and green copies, slightly off-register, pulling apart as it blurs
+    // misprinted colour plates: blue and green copies, slightly off-register, pulling apart as it blurs
     const off = 2.5 + ghost;
-    for (const [col, dx, dy] of [["#ff2d95", -off, off * 0.2], ["#19c37d", off, -off * 0.25]]) {
+    for (const [col, dx, dy] of [["#3557e6", -off, off * 0.2], ["#2fbf8a", off, -off * 0.25]]) {
       tx.save(); tx.globalAlpha = 0.55 + 0.25 * fog; tx.fillStyle = col;
       tx.filter = `blur(${(blur * 1.3).toFixed(1)}px)`; tx.translate(dx, dy); tx.fill(path); tx.restore();
     }
@@ -147,8 +140,46 @@
   };
   addEventListener("scroll", markRail, { passive: true }); markRail();
 
+  // ---------- 5. liquid rail edge ----------
+  // The rail's free edge is a sum of slow waves, plus a bulge that follows the current section's link.
+  // Scrolling fast ("trip") makes the edge wobble harder.
+  const rail = document.getElementById("rail");
+  let bulgeAt = 0, trip = 0;
+  function shapeRail(t, s) {
+    if (!rail) return;
+    const w = rail.offsetWidth, h = rail.offsetHeight, horiz = w > h * 2;
+    const on = rail.querySelector("ol a.on");
+    const target = on ? (horiz ? on.offsetLeft + on.offsetWidth / 2 : on.offsetTop + on.offsetHeight / 2) : -999;
+    bulgeAt += (target - bulgeAt) * 0.08;
+    const L = horiz ? w : h, N = Math.max(24, Math.round(L / 18)), A = (horiz ? 4 : 7) + trip * 9;
+    const edge = q => {
+      const bump = Math.exp(-(((q - bulgeAt) / (horiz ? 50 : 70)) ** 2)) * (horiz ? 6 : 14);
+      return A * Math.sin(q * 0.013 + t * 0.0011 + s * 0.003) + A * 0.6 * Math.sin(q * 0.031 - t * 0.0017) + 3 * Math.sin(q * 0.006 + t * 0.0005) + bump;
+    };
+    let d;
+    if (horiz) {
+      const base = h - 14;
+      d = `M0 0H${w}`;
+      for (let i = N; i >= 0; i--) { const x = i / N * w; d += `L${x.toFixed(1)} ${(base + edge(x)).toFixed(1)}`; }
+    } else {
+      const base = w - 22;
+      d = "M0 0";
+      for (let i = 0; i <= N; i++) { const y = i / N * h; d += `L${(base + edge(y)).toFixed(1)} ${y.toFixed(1)}`; }
+      d += `L0 ${h}`;
+    }
+    rail.style.clipPath = `path("${d}Z")`;
+  }
+  let lastS = scrollY, lastT = 0, tripShown = -1;
+  function updateTrip(s, t) {
+    const v = Math.abs(s - lastS) / Math.max(8, t - lastT);   // px per ms
+    lastS = s; lastT = t;
+    trip += (Math.min(1, v / 2.5) - trip) * (v / 2.5 > trip ? 0.25 : 0.04);
+    const q = Math.round(trip * 50) / 50;
+    if (q !== tripShown) { tripShown = q; document.documentElement.style.setProperty("--trip", q); }
+  }
+
   // ---------- run ----------
-  const redrawStill = () => { drawField(0, 0); drawTitle(0, 0); };
+  const redrawStill = () => { drawField(0, 0); drawTitle(0, 0); shapeRail(0, 0); };
   sizeField();
   document.addEventListener("title-ready", buildTitle);
   if (document.getElementById("title")?.dataset.lines) buildTitle();
@@ -163,6 +194,8 @@
     const s = scrollY, t = now - t0;
     drawField(s, t);
     if (titleOn) drawTitle(s, t);
+    updateTrip(s, t);
+    shapeRail(t, s);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

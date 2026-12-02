@@ -14,7 +14,7 @@
 
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   let INK = "#111", RED = "#e4202a";
-  const readColors = () => { INK = css("--ink") || INK; RED = css("--acc1") || css("--red") || RED; };
+  const readColors = () => { INK = css("--ink") || INK; RED = css("--blue") || css("--red") || RED; };
 
   function size() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
