@@ -1,0 +1,375 @@
+// Bay Area Music Venues — scrolling faceted browser.
+// One filter state drives every view: type cards, map, sidebar facets, results.
+// Semantics: values within one facet are OR'd, facets are AND'd. Counts are
+// "disjunctive" (each facet's counts ignore its own selection).
+const $ = s => document.querySelector(s);
+const state = { sel: {}, q: "", sort: "", page: 0, open: {} };
+let CFG, ITEMS, INDEX, VALS, MAP, MARKERS = [];
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const facetOf = field => CFG.facets.find(f => f.field === field) || {};
+const parts = (f, v) => (!f.hierarchy || v === f.missingLabel) ? [v] : v.split(f.hierarchy);
+const fmt = n => Number(n).toLocaleString();
+const idx = (arr, v) => { const k = arr.indexOf(v); return k < 0 ? 1e9 : k; };
+
+async function init() {
+  CFG = await (await fetch("config.json")).json();
+  ITEMS = await (await fetch(CFG.data)).json();
+  VALS = ITEMS.map(it => {
+    const o = {};
+    for (const f of CFG.facets) {
+      const v = it[f.field];
+      let arr = Array.isArray(v) ? v : (v == null || v === "" ? [] : [v]);
+      arr = arr.map(String).filter(Boolean);
+      if (f.bins) arr = arr.map(x => binOf(f, +x)).filter(Boolean);
+      if (!arr.length && f.missingLabel) arr = [f.missingLabel];
+      const s = new Set();
+      for (const a of arr) { const p = parts(f, a); p.forEach((_, k) => s.add(p.slice(0, k + 1).join(f.hierarchy))); }
+      o[f.field] = s;
+    }
+    return o;
+  });
+  INDEX = new BM25(ITEMS, CFG.searchFields);
+  renderStatic();
+  readHash(); render();
+  initMap();
+  window.addEventListener("hashchange", () => { readHash(); render(); });
+  $("#search-form").onsubmit = e => { e.preventDefault(); state.q = $("#q").value.trim(); state.page = 0; go(); };
+  $("#sort").onchange = e => { state.sort = e.target.value; go(); };
+  $("#close").onclick = () => $("#detail").close();
+  $("#detail").addEventListener("click", e => { if (e.target === $("#detail")) $("#detail").close(); });
+}
+
+function binOf(f, x) {
+  if (Number.isNaN(x)) return null;
+  const b = f.bins.find(b => (b.min === undefined || x >= b.min) && (b.max === undefined || x < b.max));
+  return b ? b.label : null;
+}
+
+// ---------- URL state: every view is a shareable link ----------
+function go() {
+  const h = new URLSearchParams();
+  if (Object.keys(state.sel).length) h.set("s", JSON.stringify(state.sel));
+  if (state.q) h.set("q", state.q);
+  if (state.sort) h.set("sort", state.sort);
+  if (state.page) h.set("p", state.page);
+  history.replaceState(null, "", h.toString() ? "#" + h : location.pathname);
+  render();
+}
+function readHash() {
+  const raw = location.hash.slice(1);
+  if (raw && !raw.includes("=")) return; // plain anchor like #browse
+  const h = new URLSearchParams(raw);
+  try { state.sel = JSON.parse(h.get("s") || "{}"); } catch { state.sel = {}; }
+  state.q = h.get("q") || ""; state.sort = h.get("sort") || ""; state.page = +h.get("p") || 0;
+  $("#q").value = state.q; $("#sort").value = state.sort;
+}
+
+// ---------- filtering ----------
+function matches(i, except) {
+  for (const [field, vals] of Object.entries(state.sel)) {
+    if (field === except || !vals.length) continue;
+    if (!vals.some(v => VALS[i][field].has(v))) return false;
+  }
+  return true;
+}
+function toggle(field, v) {
+  let cur = state.sel[field] || [];
+  const h = facetOf(field).hierarchy;
+  if (!cur.includes(v) && h) cur = cur.filter(x => !v.startsWith(x + h) && !x.startsWith(v + h)); // drill-down
+  state.sel[field] = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v];
+  if (!state.sel[field].length) delete state.sel[field];
+  state.page = 0;
+}
+const counts = (pool, field) => {
+  const m = new Map();
+  for (const i of pool) if (matches(i, field)) for (const v of VALS[i][field]) m.set(v, (m.get(v) || 0) + 1);
+  return m;
+};
+
+function render() {
+  const scores = state.q ? INDEX.search(state.q) : null;
+  const base = ITEMS.map((_, i) => i).filter(i => !scores || scores.has(i));
+  const hits = base.filter(i => matches(i));
+  if (state.sort) {
+    const sf = CFG.sortFields.find(s => s.field + (s.desc ? ":desc" : "") === state.sort) || {};
+    const f = sf.field, dir = sf.desc ? -1 : 1;
+    hits.sort((a, b) => { const x = ITEMS[a][f], y = ITEMS[b][f];
+      if (x == null) return y == null ? 0 : 1; if (y == null) return -1;
+      return dir * (typeof x === "number" ? x - y : String(x).localeCompare(String(y))); });
+  } else if (scores) hits.sort((a, b) => scores.get(b) - scores.get(a));
+  renderTypes(base); renderMap(base); renderFacets(base); renderResults(hits, scores); renderDock(hits.length);
+}
+
+// ---------- hero ----------
+function renderStatic() {
+  const S = CFG.site;
+  document.title = S.title;
+  $("#kicker").textContent = S.kicker || "";
+  $("#title").innerHTML = S.titleHtml || esc(S.title);
+  $("#intro").textContent = S.intro || "";
+  $("#footer").innerHTML = S.footerHtml || "";
+  $("#types-heading").textContent = CFG.typeCards.heading || "";
+  $("#types-note").textContent = CFG.typeCards.note || "";
+  $("#map-heading").textContent = CFG.map.heading || "";
+  $("#map-note").textContent = CFG.map.note || "";
+  $("#sort").innerHTML = `<option value="">${state.q ? "relevance" : "default"}</option>` +
+    CFG.sortFields.map(s => `<option value="${esc(s.field + (s.desc ? ":desc" : ""))}">${esc(s.label)}</option>`).join("");
+
+  // stats: all computed from the data
+  const n = ITEMS.length, caps = ITEMS.map(d => d.capacity).filter(x => x > 0).sort((a, b) => a - b);
+  const share = (field, v) => Math.round(100 * ITEMS.filter((_, i) => VALS[i][field].has(v)).length / n);
+  const cities = new Set(ITEMS.map(d => d.city).filter(Boolean)).size;
+  const resid = CFG.typeCards.residual[0];
+  const stats = [
+    [fmt(n), "venues catalogued"],
+    [cities, "cities"],
+    [share("place", "San Francisco") + "%", "in San Francisco"],
+    [fmt(caps[Math.floor(caps.length / 2)]), "median sell capacity"],
+    [share(CFG.typeCards.field, resid) + "%", `typed “${resid}”`, true],
+  ];
+  $("#stats").innerHTML = stats.map(([b, s, hot]) => `<div class="stat${hot ? " hot" : ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+}
+
+// ---------- 01: type cards ----------
+function renderTypes(base) {
+  const T = CFG.typeCards, f = facetOf(T.field), c = counts(base, T.field);
+  const sel = state.sel[T.field] || [];
+  const all = new Set(); VALS.forEach(o => o[T.field].forEach(v => all.add(v)));
+  const total = [...c.values()].reduce((a, b) => a + b, 0) || 1;
+  const max = Math.max(1, ...[...all].filter(v => !T.residual.includes(v)).map(v => c.get(v) || 0));
+  const card = (v, resid) => {
+    const n = c.get(v) || 0, on = sel.includes(v), q = (T.questions || {})[v];
+    const cls = (resid ? "resid" : "tcard") + (on ? " on" : "") + (!resid && sel.length && !on ? " dim" : "");
+    return resid
+      ? `<button class="${cls}" data-v="${esc(v)}" aria-pressed="${on}"><span class="name">${esc(v)}</span><span class="n">${n} venues · ${Math.round(100 * n / total)}%</span>${q ? `<span class="q">${esc(q)}</span>` : ""}</button>`
+      : `<button class="${cls}" data-v="${esc(v)}" aria-pressed="${on}">${q ? `<span class="q">${esc(q)}</span>` : ""}<span class="name">${esc(v)}</span>
+         <span class="n">${n}<small>venues</small></span><span class="bar"><i style="width:${100 * n / max}%"></i></span></button>`;
+  };
+  const main = [...all].filter(v => !T.residual.includes(v)).sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0) || a.localeCompare(b));
+  $("#types").innerHTML = main.map(v => card(v, false)).join("");
+  $("#residual").innerHTML = T.residual.filter(v => all.has(v)).map(v => card(v, true)).join("") +
+    `<p class="totals">${fmt(total)} venues · ${main.length} types · ${T.residual.filter(v => all.has(v)).length} residual buckets</p>`;
+  document.querySelectorAll("#types button, #residual button").forEach(b => b.onclick = () => { toggle(T.field, b.dataset.v); go(); });
+}
+
+// ---------- 02: map ----------
+// Light map in both themes. Three layers, bottom to top:
+//   1. a bundled vector basemap (county outlines + city labels) so the map reads even when
+//      tile servers are unreachable (offline demo, sandboxed previews);
+//   2. CARTO raster tiles, which cover the vector layer whenever they load;
+//   3. venue dots, clustered when they overlap.
+const MAPC = { red: "#e4202a", ink: "#111", paper: "#fff" };
+let CLUSTER;
+async function initMap() {
+  if (typeof L === "undefined") { $("#map").innerHTML = `<p class="empty">Map library failed to load.</p>`; return; }
+  const M = CFG.map;
+  MAP = L.map("map", { scrollWheelZoom: false, zoomControl: true }).setView(M.center, M.zoom);
+  MAP.createPane("base").style.zIndex = 150;
+  try {
+    const geo = await (await fetch(M.basemap)).json();
+    L.geoJSON(geo, { pane: "base", interactive: false,
+      style: { color: "#9a9890", weight: 1, fillColor: "#f4f2ec", fillOpacity: 1 } }).addTo(MAP);
+    for (const [city, ll] of Object.entries(M.cityCoords))
+      L.marker(ll, { pane: "base", interactive: false,
+        icon: L.divIcon({ className: "city-label", html: esc(city), iconSize: null }) }).addTo(MAP);
+  } catch (e) { /* tiles alone are fine */ }
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19, subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · county outlines: US Census',
+  }).addTo(MAP);
+  MAP.on("click", () => MAP.scrollWheelZoom.enable()); // opt in, so scrolling the page never gets trapped
+  MAP.on("mouseout", () => MAP.scrollWheelZoom.disable());
+  const hint = L.control({ position: "topright" });
+  hint.onAdd = () => { const d = L.DomUtil.create("div", "map-hint");
+    d.innerHTML = `<span class="k dot"></span> venue at its address <span class="k ring"></span> city only (no address found)<br><span class="k sq">12</span> group of nearby venues — click to zoom · click the map to zoom with your scroll wheel`;
+    return d; };
+  hint.addTo(MAP);
+  CLUSTER = L.markerClusterGroup ? L.markerClusterGroup({
+    maxClusterRadius: 30, showCoverageOnHover: false, spiderfyOnMaxZoom: true,
+    iconCreateFunction: c => { const n = c.getChildCount(), s = n < 10 ? 30 : n < 50 ? 38 : 46;
+      return L.divIcon({ className: "vcluster", html: `<span>${n}</span>`, iconSize: [s, s] }); },
+  }) : L.layerGroup();
+  CLUSTER.addTo(MAP);
+  ITEMS.forEach((it, i) => {
+    let ll = it.lat != null ? [it.lat, it.lon] : (M.cityCoords[it.city] || null);
+    if (!ll) return;
+    const approx = it.lat == null;
+    if (approx) { // spread city-only venues around the centre so they don't stack exactly
+      const a = i * 2.399963, r = 0.004 + 0.0012 * Math.sqrt(i % 40);
+      ll = [ll[0] + r * Math.sin(a), ll[1] + r * 1.25 * Math.cos(a)];
+    }
+    const m = L.circleMarker(ll, { radius: 7, weight: 2, color: MAPC.ink, fillOpacity: 1,
+      fillColor: approx ? MAPC.paper : MAPC.red, dashArray: approx ? "3 2" : null });
+    m.bindTooltip(`${it.venue}${approx ? " · city only" : ""}`, { className: "vtip", direction: "top", offset: [0, -6] });
+    m.on("click", () => showDetail(i));
+    MARKERS[i] = { m, approx };
+  });
+  MAP.fitBounds(M.bounds); // opening view; a lone outlier (Petaluma) shouldn't zoom everything out
+  render();
+}
+function renderMap(base) {
+  if (CLUSTER) {
+    const hitSet = new Set(base.filter(i => matches(i)));
+    CLUSTER.clearLayers();
+    const show = MARKERS.filter((mk, i) => mk && hitSet.has(i)).map(mk => mk.m);
+    CLUSTER.addLayers ? CLUSTER.addLayers(show) : show.forEach(m => CLUSTER.addLayer(m));
+  }
+  // city list (region > city), counts ignore the location filter
+  const f = facetOf("place"), c = counts(base, "place"), sel = state.sel.place || [];
+  const all = new Set(); VALS.forEach(o => o.place.forEach(v => all.add(v)));
+  const tops = [...all].filter(v => parts(f, v).length === 1).sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0));
+  const btn = (v, label) => `<li><button class="${sel.includes(v) ? "on" : ""} ${c.get(v) ? "" : "zero"}" data-v="${esc(v)}"><span>${esc(label)}</span><span>${c.get(v) || 0}</span></button></li>`;
+  $("#city-list").innerHTML = tops.map(t => {
+    const kids = [...all].filter(v => v.startsWith(t + "/"));
+    return kids.length ? `<li class="region">${esc(t)}</li>` + btn(t, "all " + t) + kids.sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0)).map(k => btn(k, parts(f, k).pop())).join("") : btn(t, t);
+  }).join("");
+  document.querySelectorAll("#city-list button").forEach(b => b.onclick = () => { toggle("place", b.dataset.v); go(); fitToHits(); });
+}
+function fitToHits() {
+  if (!MAP) return;
+  const pts = MARKERS.map((mk, i) => mk && matches(i) ? mk.m.getLatLng() : null).filter(Boolean);
+  if (!pts.length) return;
+  if (pts.length) MAP.flyToBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 14, duration: 0.6 });
+}
+
+// ---------- 03: sidebar facets ----------
+function renderFacets(base) {
+  $("#facets").innerHTML = "";
+  for (const f of CFG.facets) {
+    if (f.sidebar === false) continue;
+    const c = counts(base, f.field), selected = state.sel[f.field] || [];
+    const all = new Set(); VALS.forEach(o => o[f.field].forEach(v => all.add(v)));
+    const collapsed = state.open[f.field] === undefined ? !!f.collapsed : !state.open[f.field];
+    const div = document.createElement("div");
+    div.className = "facet" + (collapsed ? " collapsed" : "");
+    div.innerHTML = `<h3 role="button" tabindex="0" aria-expanded="${!collapsed}">${esc(f.label)} <small>${selected.length ? selected.length + " on" : ""} ${collapsed ? "+" : "–"}</small></h3>` +
+      (f.description ? `<p class="desc">${esc(f.description)}</p>` : "");
+    const h3 = div.querySelector("h3");
+    h3.onclick = () => { state.open[f.field] = collapsed; render(); };
+    h3.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h3.onclick(); } };
+    const order = vals => {
+      if (Array.isArray(f.order)) return vals.sort((a, b) => idx(f.order, a) - idx(f.order, b));
+      if (f.bins) { const L = f.bins.map(x => x.label); return vals.sort((a, b) => idx(L, a) - idx(L, b)); }
+      return vals.sort((a, b) => (c.get(b) || 0) - (c.get(a) || 0) || a.localeCompare(b));
+    };
+    const sink = vals => f.missingLabel && vals.includes(f.missingLabel) ? [...vals.filter(v => v !== f.missingLabel), f.missingLabel] : vals;
+    const build = (parent, depth) => {
+      const ul = document.createElement("ul");
+      const kids = [...all].filter(v => { const p = parts(f, v); return p.length === depth + 1 && (depth === 0 || p.slice(0, depth).join(f.hierarchy) === parent); });
+      const list = sink(order(kids)), limit = f.limit || 12, showAll = state.open[f.field + ":all"];
+      list.forEach((v, k) => {
+        const n = c.get(v) || 0, li = document.createElement("li");
+        if (!n) li.className = "zero";
+        if (!showAll && depth === 0 && k >= limit && !selected.includes(v)) li.hidden = true;
+        li.innerHTML = `<label><input type="checkbox" ${selected.includes(v) ? "checked" : ""}> ${esc(parts(f, v).pop())} <span class="n">${n}</span></label>`;
+        li.querySelector("input").onchange = () => { toggle(f.field, v); go(); };
+        if (f.hierarchy && selected.some(s => s === v || s.startsWith(v + f.hierarchy))) li.appendChild(build(v, depth + 1));
+        ul.appendChild(li);
+      });
+      if (depth === 0 && list.length > limit) {
+        const b = document.createElement("button"); b.className = "more";
+        b.textContent = showAll ? "show fewer" : `show all ${list.length}`;
+        b.onclick = () => { state.open[f.field + ":all"] = !showAll; render(); };
+        ul.appendChild(b);
+      }
+      return ul;
+    };
+    div.appendChild(build("", 0));
+    $("#facets").appendChild(div);
+  }
+}
+
+// ---------- results ----------
+function highlight(text) {
+  const s = esc(text);
+  if (!state.q) return s;
+  const terms = tokenize(state.q).map(t => t.replace(/[^a-z0-9]/g, "")).filter(Boolean);
+  return terms.length ? s.replace(new RegExp(`\\b(${terms.join("|")})\\b`, "gi"), "<mark>$&</mark>") : s;
+}
+function snippetFor(it) {
+  const t = String(it.text || ""); if (!t || !state.q) return "";
+  const terms = tokenize(state.q); const m = t.toLowerCase().search(new RegExp(`\\b(${terms.join("|")})\\b`));
+  if (m < 0) return "";
+  const st = Math.max(0, m - 60); return (st ? "…" : "") + t.slice(st, st + 170) + "…";
+}
+const maxCap = () => Math.max(...ITEMS.map(d => d.capacity || 0));
+function renderResults(hits, scores) {
+  const per = CFG.pageSize || 24, pages = Math.ceil(hits.length / per);
+  state.page = Math.min(state.page, Math.max(0, pages - 1));
+  $("#count").textContent = `${hits.length} of ${ITEMS.length} venues`;
+  const T = CFG.typeCards, lmax = Math.log10(maxCap());
+  $("#results").innerHTML = hits.slice(state.page * per, (state.page + 1) * per).map(i => {
+    const it = ITEMS[i], type = [...VALS[i][T.field]][0] || "";
+    const capW = it.capacity ? Math.max(3, 100 * Math.log10(it.capacity) / lmax) : 0;
+    const sn = snippetFor(it);
+    const status = it.status === "Closed" ? " · closed" : "";
+    return `<li><button class="vcard" data-i="${i}">
+      <span class="stamp${T.residual.includes(type) ? " resid" : ""}">${esc(type)}${esc(status)}</span>
+      <h4>${highlight(it.venue)}</h4>
+      ${sn ? `<p>${highlight(sn)}</p>` : ""}
+      <span class="meta"><span>${esc(it.city || "")}</span><span>${it.capacity ? "cap " + fmt(it.capacity) : "cap ?"}</span></span>
+      <span class="cap" title="sell capacity (log scale)"><i style="width:${capW}%"></i></span>
+      ${scores ? `<span class="score">bm25 ${scores.get(i).toFixed(2)}</span>` : ""}
+    </button></li>`;
+  }).join("") || `<li class="empty">No venues match. Remove a filter.</li>`;
+  $("#results").querySelectorAll(".vcard").forEach(b => b.onclick = () => showDetail(+b.dataset.i));
+  $("#pager").innerHTML = pages > 1 ? `<button ${state.page ? "" : "disabled"} id="prev">← prev</button><span>${state.page + 1} / ${pages}</span><button ${state.page < pages - 1 ? "" : "disabled"} id="next">next →</button>` : "";
+  if (pages > 1) {
+    const jump = () => $("#browse .toolbar").scrollIntoView({ behavior: "smooth" });
+    $("#prev").onclick = () => { state.page--; go(); jump(); };
+    $("#next").onclick = () => { state.page++; go(); jump(); };
+  }
+}
+
+// ---------- sticky dock: current filters, from anywhere on the page ----------
+function renderDock(n) {
+  const chips = [];
+  if (state.q) chips.push(`<button class="chip" data-q>“${esc(state.q)}” ×</button>`);
+  for (const f of CFG.facets) for (const v of state.sel[f.field] || [])
+    chips.push(`<button class="chip" data-f="${esc(f.field)}" data-v="${esc(v)}">${esc(parts(f, v).pop())} ×</button>`);
+  if (chips.length > 1) chips.push(`<button class="chip" data-all>clear</button>`);
+  $("#dock").hidden = !chips.length;
+  $("#crumbs").innerHTML = chips.join("");
+  $("#dock-go").textContent = `${n} venues ↓`;
+  $("#crumbs").querySelectorAll("button").forEach(b => b.onclick = () => {
+    if ("q" in b.dataset) { state.q = ""; $("#q").value = ""; }
+    else if ("all" in b.dataset) { state.sel = {}; state.q = ""; $("#q").value = ""; }
+    else toggle(b.dataset.f, b.dataset.v);
+    state.page = 0; go();
+  });
+}
+
+// ---------- detail ----------
+function showDetail(i) {
+  const it = ITEMS[i], D = CFG.detail;
+  const row = (k, label) => {
+    let v = it[k]; if (v == null || v === "") return "";
+    const fc = CFG.facets.find(f => f.field === k);
+    let cell;
+    if (fc) { const vals = [...VALS[i][k]].filter(x => !fc.hierarchy || ![...VALS[i][k]].some(w => w.startsWith(x + fc.hierarchy)));
+      cell = vals.map(x => `<button class="chip" data-f="${esc(k)}" data-v="${esc(x)}">${esc(fc.bins ? `${x} (${fmt(v)})` : parts(fc, x).join(" › "))}</button>`).join(""); }
+    else if (/^https?:\/\//.test(String(v))) cell = `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(String(v).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>`;
+    else if (k === "text") cell = `<span class="excerpt">${esc(String(v).slice(0, 500))}${String(v).length > 500 ? "…" : ""}</span>`;
+    else cell = esc(v);
+    return `<dt>${esc(label)}</dt><dd>${cell}</dd>`;
+  };
+  // similar: same type, nearest capacity (log), then same region
+  const T = CFG.typeCards.field, type = [...VALS[i][T]][0];
+  const reg = [...VALS[i].place][0];
+  const sim = ITEMS.map((d, j) => [j, d]).filter(([j]) => j !== i && VALS[j][T].has(type))
+    .map(([j, d]) => [j, Math.abs(Math.log10((d.capacity || 500)) - Math.log10(it.capacity || 500)) + (VALS[j].place.has(reg) ? 0 : 0.3)])
+    .sort((a, b) => a[1] - b[1]).slice(0, 6);
+  $("#detail-body").innerHTML = `<p class="label"><span>${esc(type || "")}</span>${esc(it.city || "")}</p><h2>${esc(it.venue)}</h2>
+    <dl>${D.map(([k, l]) => row(k, l)).join("")}</dl>
+    ${sim.length ? `<div class="similar"><h3>Same type, similar size</h3><ul>${sim.map(([j]) => `<li><button data-j="${j}">${esc(ITEMS[j].venue)}</button></li>`).join("")}</ul></div>` : ""}
+    <p class="hint">Click a value to browse by it.</p>`;
+  $("#detail-body").querySelectorAll("button.chip").forEach(b => b.onclick = () => {
+    state.sel = { [b.dataset.f]: [b.dataset.v] }; state.q = ""; $("#q").value = ""; state.page = 0; $("#detail").close(); go();
+    $("#browse").scrollIntoView({ behavior: "smooth" });
+  });
+  $("#detail-body").querySelectorAll(".similar button").forEach(b => b.onclick = () => showDetail(+b.dataset.j));
+  if (!$("#detail").open) $("#detail").showModal();
+}
+
+init().catch(e => { document.body.innerHTML = `<pre style="padding:1rem">Failed to load: ${esc(e.message)}\n\nServe this folder over HTTP (python3 -m http.server) rather than opening the file directly.</pre>`; });

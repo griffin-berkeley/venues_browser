@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bay Area Music Venues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+    <p class="lede" id="intro"></p>
+    <div class="stats" id="stats"></div>
+    <a class="cta" href="#browse">Browse all venues ↓</a>
+  </div>
+</header>
+
+<section class="band" id="types-section">
+  <div class="wrap">
+    <p class="label"><span>01</span> Venue type</p>
+    <h2 id="types-heading"></h2>
+    <p class="note" id="types-note"></p>
+    <div class="type-grid" id="types"></div>
+    <div id="residual"></div>
+  </div>
+</section>
+
+<section class="band" id="map-section">
+  <div class="wrap">
+    <p class="label"><span>02</span> Location</p>
+    <h2 id="map-heading"></h2>
+    <p class="note" id="map-note"></p>
+    <div class="map-wrap">
+      <div id="map" role="application" aria-label="Map of venues by city"></div>
+      <ol class="city-list" id="city-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="browse">
+  <div class="wrap">
+    <p class="label"><span>03</span> Browse + search</p>
+    <h2>Every venue</h2>
+    <form id="search-form" role="search">
+      <input id="q" type="search" placeholder="search venues (BM25) — e.g. punk, all ages, rental" aria-label="Search venues">
+      <button type="submit">Search</button>
+    </form>
+    <div class="browse">
+      <aside id="facets" aria-label="Filters"></aside>
+      <div>
+        <div class="toolbar">
+          <span id="count"></span>
+          <label>sort <select id="sort"></select></label>
+        </div>
+        <ol class="results" id="results"></ol>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap" id="footer"></footer>
+
+<div class="dock" id="dock" hidden>
+  <div class="dock-chips" id="crumbs"></div>
+  <a href="#browse" class="dock-go" id="dock-go"></a>
+</div>
+
+<dialog id="detail"><button id="close" aria-label="Close">×</button><div id="detail-body"></div></dialog>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
+<script src="bm25.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+  1/283 name  Fox Theater                              -> 521 19th Street, Oakland, 94612
+  2/283 name  The Independent                          -> 628 Divisadero Street, San Francisco, 94117
+  3/283 name  1015 Folsom                              -> 1015 Folsom Street, San Francisco, 94103
+  4/283 name  The Greek Theatre at UC Berkeley         -> Gayley Road, Berkeley, 94720
+  5/283 name  The Fillmore                             -> 1805 Geary Boulevard, San Francisco, 94115
+  6/283 name  Rickshaw Stop                            -> 155 Fell Street, San Francisco, 94102
+  7/283 name  Great American Music Hall                -> 859 O'Farrell Street, San Francisco, 94109
+  8/283 name  Cornerstone                              -> 2367 Shattuck Avenue, Berkeley, 94704
+  9/283 name  Audio                                    -> 316 11th Street, San Francisco, 94103
+ 10/283 name  Bottom of the Hill                       -> 1233 17th Street, San Francisco, 94107
+ 11/283 name  The Chapel                               -> 777 Valencia Street, San Francisco, 94110
+ 12/283 name  The Regency Ballroom                     -> 1300 Van Ness Avenue, San Francisco, 94109
+ 13/283 name  Public Works                             -> 161 Erie Street, San Francisco, 94103
+ 14/283 name  The Freight                              -> 2020 Addison Street, Berkeley, 94704
+ 15/283 none  Brick & Mortar Music Hall                -> 
+ 16/283 name  Yoshi's at Jack London Square            -> Embarcadero West, Oakland, 94607
+ 17/283 name  The UC Theatre                           -> 2036 University Avenue, Berkeley, 94704
+ 18/283 name  Oakland Arena                            -> 7000 Coliseum Way, Oakland, 94621
+ 19/283 name  The Warfield                             -> 982 Market Street, San Francisco, 94102
+ 20/283 name  Bill Graham Civic Auditorium             -> 99 Grove Street, San Francisco, 94102
+ 21/283 name  Great Northern                           -> 119 Utah Street, San Francisco, 94103
+ 22/283 name  Monarch                                  -> 101 6th Street, San Francisco, 94103
+ 23/283 name  Temple Nightclub                         -> Lake Street, San Francisco, 94118
+ 24/283 none  Starline Social Club                     -> 
+ 25/283 name  SFJAZZ Center                            -> 201 Franklin Street, San Francisco, 94102
+ 26/283 name  DNA Lounge                               -> 375 11th Street, San Francisco, 94103
+ 27/283 name  The Battery                              -> 717 Battery Street, San Francisco, 94111
+ 28/283 name  Cafe Du Nord                             -> 2170 Market Street, San Francisco, 94143
+ 29/283 name  The Masonic                              -> 1111 California Street, San Francisco, 94108
+ 30/283 name  Bimbo's 365 Club                         -> 1025 Columbus Avenue, San Francisco, 94133
+ 31/283 fuzzy 103 Harriet                              -> 103 Harriet Street, San Francisco, 94103
+ 32/283 name  Paramount Theatre                        -> 2025 Broadway, Oakland, 94612
+ 33/283 name  Love + Propaganda                        -> 85 Campton Place, San Francisco, 94108
+ 34/283 none  Swedish American Hall                    -> 
+ 35/283 name  Verso Nightclub                          -> Commercial Street, San Francisco, 94104
+ 36/283 name  Neck Of The Woods                        -> 406 Clement Street, San Francisco, 94118
+ 37/283 none  Social Hall SF                           -> 
+ 38/283 name  Davies Symphony Hall                     -> 201 Van Ness Avenue, San Francisco, 94102
+ 39/283 none  The New Parish                           -> 
+ 40/283 name  California Academy of Sciences           -> 55 Music Concourse Drive, San Francisco, 94118
+ 41/283 name  The Palace of Fine Arts                  -> 3301 Lyon Street, San Francisco, 94123
+ 42/283 name  924 Gilman                               -> 924 Gilman Street, Berkeley, 94710
+ 43/283 name  Elbo Room                                -> 311 Broadway, Oakland, 94607
+ 44/283 none  The Loom Oakland                         -> 
+ 45/283 name  Middle Harbor Shoreline Park             -> Oakland
+ 46/283 name  Hotel Utah                               -> 500 4th Street, San Francisco, 94107
+ 47/283 name  Oakland Coliseum                         -> 7000 Coliseum Way, Oakland, 94621
+ 48/283 name  Moscone Center                           -> Howard Street, San Francisco, 94105
+ 49/283 name  Crybaby                                  -> 1928 Telegraph Avenue, Oakland, 94612
+ 50/283 name  Oakland Metro Operahouse                 -> 636 3rd Street, Oakland, 94607
+ 51/283 name  The Grand                                -> 520 4th Street, San Francisco, 94107
+ 52/283 none  The Fifth Arrow                          -> 
+ 53/283 name  Hotel Zetta                              -> 55 5th Street, San Francisco, 94103
+ 54/283 name  Oracle Park                              -> 24 King Street, San Francisco, 94107
+ 55/283 name  Gray Area Art & Technology               -> 2665 Mission Street, San Francisco, 94110
+ 56/283 name  San Francisco Museum of Modern Art       -> 151 3rd Street, San Francisco, 94103
+ 57/283 name  Kanbar Hall                              -> 3200 California Street, San Francisco, 94118
+ 58/283 name  Fairmont Hotel                           -> 950 Mason Street, San Francisco, 94108
+ 59/283 name  American Steel Studios                   -> 1960 Mandela Parkway, Oakland, 94607
+ 60/283 name  Clift Hotel                              -> 495 Geary Street, San Francisco, 94102
+ 61/283 name  Fort Mason Center                        -> 2 Building B Marina Boulevard, San Francisco, 94123
+ 62/283 fuzzy 715 Harrison                             -> 715 Harrison Street, San Francisco, 94105
+ 63/283 name  Phoenix Hotel                            -> 601;605 Eddy Street, San Francisco, 94109
+ 64/283 name  The Depot                                -> Event Space, San Francisco, 94166
+ 65/283 none  The Empire Room                          -> 
+ 66/283 name  Herbst Theatre                           -> 401 Van Ness Avenue, San Francisco, 94102
+ 67/283 name  Starline Ballroom                        -> 2236 Martin Luther King Junior Way, Oakland, 94612
+ 68/283 name  F8                                       -> 1192 Folsom Street, San Francisco, 94103
+ 69/283 name  Hawthorn                                 -> 46 Grant Avenue, San Francisco, 94108
+ 70/283 name  The Palace Theater                       -> 1453 23rd Avenue, Oakland, 94601
+ 71/283 name  City View at the Metreon                 -> 662 Commercial Street, San Francisco, 94104
+ 72/283 name  Upper Sproul Plaza at UC Berkeley        -> Sproul Plaza, Berkeley, 94720
+ 73/283 name  The Bridge Yard                          -> 210 Burma Road, Oakland, 94607
+ 74/283 name  The Midway                               -> 900 Marin Street, San Francisco, 94124
+ 75/283 name  Pier 70                                  -> San Francisco, 94158
+ 76/283 none  Harlot San Francisco                     -> 
+ 77/283 none  The End Up                               -> 
+ 78/283 none  Hemlock Tavern                           -> 
+ 79/283 none  Woodminster Amphitheater                 -> 
+ 80/283 name  Boom Boom Room                           -> 1601 Fillmore Street, San Francisco, 95115
+ 81/283 none  Amnesia                                  -> 
+ 82/283 name  Underground SF                           -> 424 Haight Street, San Francisco, 94117
+ 83/283 name  Pier 48                                  -> Knuckle Wharf, San Francisco, 94158
+ 84/283 none  1-2-3-4 Go! Records                      -> 
+ 85/283 name  The Factory                              -> 2169, San Francisco
+ 86/283 name  Continental Club                         -> 1658 12th Street, Oakland, 94607
+ 87/283 none  Concourse Exhibition Center              -> 
+ 88/283 name  Zellerbach Auditorium                    -> Lower Sproul Plaza, Berkeley, 94720
+ 89/283 name  The Exploratorium                        -> The Embarcadero, San Francisco, 94111
+ 90/283 none  Thee Parkside                            -> 
+ 91/283 none  The Julia Morgan Ballroom                -> 
+ 92/283 name  Jack Adams Hall at San Francisco State U -> Malcolm X Plaza, San Francisco, 94132
+ 93/283 none  Pavilion by the Bay at Treasure Island   -> 
+ 94/283 name  Hotel Nikko                              -> 222 Mason Street, San Francisco, 94102
+ 95/283 none  Heron Arts                               -> 
+ 96/283 name  San Francisco Belle                      -> Pier 3 promenade, San Francisco, 94111
+ 97/283 name  W Hotel San Francisco                    -> 181 3rd Street, San Francisco, 94103
+ 98/283 name  The Grand                                -> 520 4th Street, San Francisco, 94107
+ 99/283 name  Halcyon                                  -> 314 11th Street, San Francisco, 94103
+100/283 none  The Black Door                           -> 
+101/283 none  Oakland Scottish Rite Center             -> 
+102/283 none  Cars Dawdyiak New                        -> 
+103/283 none  Fort Mason Festival Pavillion            -> 
+104/283 name  Club X                                   -> Country Club Drive, San Francisco, 94166
+105/283 name  The Castro                               -> San Francisco, 94114
+106/283 fuzzy 330 Ritch                                -> 330 Ritch Street, San Francisco, 94107
+107/283 name  Eli's Mile High Club                     -> 3627 Martin Luther King Junior Way, Oakland, 94609
+108/283 none  Phoenix Hotel Pool                       -> 
+109/283 none  Marianne's                               -> 
+110/283 none  Red Devil Lounge                         -> 
+111/283 none  Anna Head Hall - UC Berkeley             -> 
+112/283 none  Danzhaus                                 -> 
+113/283 name  The Rotunda                              -> 17th Street, Oakland, 94612
+114/283 none  Kappa Alpha Order - University of Califo -> 
+115/283 name  The Addition                             -> Page Street, San Francisco, 94143
+116/283 name  Bender's Bar and Grill                   -> 19th Street, San Francisco, 94110
+117/283 name  Ashkenaz                                 -> 1317 San Pablo Avenue, Berkeley, 94710
+118/283 none  Spirithaus Gallery                       -> 
+119/283 none  The Rock Steady                          -> 
+120/283 none  Riddim                                   -> 
+121/283 none  Zeta Psi - UC Berkeley                   -> 
+122/283 name  The Verdi Club                           -> 2424 Mariposa Street, San Francisco, 94110
+123/283 none  Venue550                                 -> 
+124/283 name  San Francisco Design Center              -> 101 Henry Adams Street, San Francisco, 94103
+125/283 name  Space 550                                -> Event Space, San Francisco, 94166
+126/283 name  SF Eagle                                 -> 398 12th Street, San Francisco, 94103
+127/283 none  SF Spirit Yacht                          -> 
+128/283 name  Nourse Theater                           -> 275 Hayes Street, San Francisco, 94102
+129/283 name  The Social Club                          -> 474 Valencia Street, San Francisco, 94143
+130/283 none  SOMA ARTS                                -> 
+131/283 name  Hyatt Centric Fisherman's Wharf          -> 555 North Point Street, San Francisco, 94133
+132/283 none  Regency Social Hall                      -> 
+133/283 none  Preservation Hall West at the Chapel     -> 
+134/283 name  Flour + Water                            -> 2401 Harrison Street, San Francisco, 94110
+135/283 name  Swirl                                    -> 572 Castro Street, San Francisco, 94114
+136/283 name  Sugar Factory                            -> 530 Valencia Street, San Francisco, 94110
+137/283 none  Transparent House                        -> 
+138/283 none  Thirsty Bear                             -> 
+139/283 none  NIMBY Warehouse & Makerspace             -> 
+140/283 none  Virgil's Sea Room                        -> 
+141/283 name  YBCA Forum and Galleries                 -> 3rd Street, San Francisco, 94105
+142/283 name  Westin St. Francis                       -> 335 Powell Street, San Francisco, 94102
+143/283 name  Children's Fairyland                     -> 699 Bellevue Avenue, Oakland, 94610
+144/283 none  Bar 510                                  -> 
+145/283 none  Base6 Gallery                            -> 
+146/283 name  Crissy Field                             -> San Francisco
+147/283 none  The Orange Room                          -> 
+148/283 none  Euclid Manor                             -> 
+149/283 name  Oakland Museum                           -> 1000 Oak Street, Oakland, 94607
+150/283 name  Oakland United Beerworks                 -> 205 Alice Street, Oakland, 94607
+151/283 none  Neyborly Jack London                     -> 
+152/283 none  Cigar Bar and Grill                      -> 
+153/283 none  Congregation Sherith Israel              -> 
+154/283 none  Club Six                                 -> 
+155/283 none  Commodore Cruises                        -> 
+156/283 none  Dunsuir-Hellman Mansion                  -> 
+157/283 none  Duende                                   -> 
+158/283 fuzzy Sigma Chi - University of California-Ber -> 2345 College Avenue, Berkeley, 94720
+159/283 fuzzy Sigma Alpha Epsilon - Cal Beta Chapter   -> 2722 Bancroft Way, Berkeley, 94720
+160/283 name  La Pena Cultural Center                  -> 3105 Shattuck Avenue, Berkeley, 94705
+161/283 none  Kappa Kappa Gamma - University of Califo -> 
+162/283 name  Starry Plough                            -> Prince Street, Berkeley, 94705
+163/283 none  Phi Kappa Tau - University of California -> 
+164/283 name  Phi Kappa Psi Fraternity House           -> 2424 Warring Street, Berkeley, 94720
+165/283 none  Pappy's Bar & Grill                      -> 
+166/283 none  Chi Psi - UC Berkeley                    -> 
+167/283 name  The Ritz                                 -> 400 South 1st Street, San Jose, 95113
+168/283 name  SAP Center                               -> 525 West Santa Clara Street, San Jose, 95113
+169/283 name  The Continental Bar                      -> 349 South 1st Street, San Jose, 95113
+170/283 name  Aura Nightclub                           -> 389 South 1st Street, San Jose, 95113
+171/283 name  The Rodeo Club                           -> 610 Coleman Avenue, San Jose, 95110
+172/283 name  Studio 8                                 -> 1685 Westwood Drive, San Jose, 95125
+173/283 none  The Glass House                          -> 
+174/283 none  Cafe Stritch                             -> 
+175/283 fuzzy The Blank Club                           -> 44 South Almaden Avenue, San Jose, 95113
+176/283 name  Back Bar                                 -> South Market Street, San Jose, 95172
+177/283 none  LVL 44                                   -> 
+178/283 name  The Guildhouse                           -> 420 South 1st Street, San Jose, 95113
+179/283 name  Susan and Phil Hammer Theatre Center     -> 101 Paseo de San Antonio, San Jose, 95113
+180/283 name  PayPal Park                              -> 1123 Coleman Avenue, San Jose, 95110
+181/283 name  Myth                                     -> 152 Post Street, San Jose, 95113
+182/283 name  Agenda Lounge                            -> 399 South 1st Street, San Jose, 95113
+183/283 none  Fahrenheit Restaurant and Lounge         -> 
+184/283 name  Eastridge Center                         -> San Jose
+185/283 name  Camino Brewing Co.                       -> 718 South 1st Street, San Jose, 95113
+186/283 name  ERA Lounge                               -> 386 South 1st Street, San Jose, 95113
+187/283 name  The Art Boutiki                          -> 44 Race Street, San Jose, 95126
+188/283 name  Avery Lounge                             -> 399 South 1st Street, San Jose, 95113
+189/283 name  California Theatre                       -> 345 South 1st Street, San Jose, 95113
+190/283 none  The Broken Spoke                         -> 
+191/283 none  Playback Studios                         -> 
+192/283 fuzzy Motif Nightclub                          -> 1111 Story Road, San Jose, 95122
+193/283 name  The Pagoda                               -> 2420 McLaughlin Avenue, San Jose, 95121
+194/283 name  Milano Nightclub                         -> Via Milano, San Jose, 95130
+195/283 name  Rec Room                                 -> 1 East San Fernando Street, San Jose, 95113
+196/283 none  Drumskill Drums                          -> 
+197/283 none  Amarantha House                          -> 
+198/283 none  Bing Concert Hall                        -> 
+199/283 name  Blue Lagoon                              -> 923 Pacific Avenue, Santa Cruz, 95061
+200/283 none  BlueMoon                                 -> 
+201/283 name  Books Inc. at Town & Country Palo Alto   -> Embarcadero Road, Palo Alto, 94301
+202/283 name  California's Great America               -> 4701 Great America Parkway, Santa Clara, 95054
+203/283 name  Castilleja School                        -> 1310 Bryant Street, Palo Alto, 94301
+204/283 none  Club Illusions                           -> 
+205/283 name  The Grove                                -> 400 Beach Street, Santa Cruz, 95060
+206/283 none  Ex Bingo Oasis                           -> 
+207/283 none  Expocruz                                 -> 
+208/283 none  Frost Amphitheater                       -> 
+209/283 name  GARField Park                            -> 2400 Amphitheatre Parkway, Mountain View, 94043
+210/283 name  Google - Crittenden Campus               -> Mountain View
+211/283 name  Google Campus                            -> 1505 Salado Drive, Mountain View, 94043
+212/283 name  Googleplex                               -> Charleston Road, Mountain View, 94043
+213/283 name  Hotel Paradox                            -> Ocean Street, Santa Cruz, 95061
+214/283 none  HP Corporate Campus                      -> 
+215/283 none  ID10T                                    -> 
+216/283 name  Intuit Building 20                       -> 2600 Marine Way, Mountain View, 94043
+217/283 name  Kaiser Permanente Arena                  -> Laurel Street Extension, Santa Cruz, 95061
+218/283 none  Kuumbwa Jazz Center                      -> 
+219/283 fuzzy Levi's Stadium                           -> 4900 Marie P. DeBartolo Way, Santa Clara, 95054
+220/283 name  Lytton Plaza                             -> Palo Alto
+221/283 none  Midtown Surf Shop                        -> 
+222/283 name  Moe's Alley                              -> 1535 Commercial Way, Live Oak, 95065
+223/283 none  Motiv                                    -> 
+224/283 name  Neiman Marcus                            -> 400 Stanford Shopping Center, Palo Alto, 94304
+225/283 none  Nest Labs Inc.                           -> 
+226/283 fuzzy Oshman Family Jewish Community Center    -> San Antonio Road, Palo Alto, 94043
+227/283 name  Quarry Amphitheater                      -> 516 Steinhart Way, Santa Cruz, 95064
+228/283 none  Redwood Amphitheater                     -> 
+229/283 name  Rio Theatre                              -> 1205 Soquel Avenue, Santa Cruz, 95062
+230/283 name  Santa Clara Convention Center            -> 5001 Great America Parkway, Santa Clara, 95054
+231/283 name  Santa Clara University                   -> 500 El Camino Real, Santa Clara, 95053
+232/283 name  Santa Cruz Beach Boardwalk               -> 400 Beach Street, Santa Cruz, 95060
+233/283 name  Santa Cruz Civic Auditorium              -> Church Street, Santa Cruz, 95061
+234/283 none  Santa Cruz Event Center                  -> 
+235/283 none  Santa Cruz Vets Hall                     -> 
+236/283 name  Shoreline Amphitheatre                   -> 1 Amphitheatre Parkway, Mountain View, 94043
+237/283 name  Sigma Chi - Santa Clara University       -> 284 South 10th Street, San Jose, 95112
+238/283 name  The Catalyst                             -> 1011 Pacific Avenue, Santa Cruz, 95060
+239/283 name  The Catalyst Atrium                      -> 1011 Pacific Avenue, Santa Cruz, 95060
+240/283 name  The Crepe Place                          -> 1134 Soquel Avenue, Santa Cruz, 95062
+241/283 name  The Dream Inn                            -> West Cliff Drive, Santa Cruz, 95061
+242/283 none  Meadow Recreation Center                 -> 
+243/283 none  The Snail                                -> 
+244/283 name  University of California - Santa Cruz    -> Hagar Court, Santa Cruz, 95064
+245/283 none  Vaudeville                               -> 
+246/283 none  Ventura Arena                            -> 
+247/283 none  VMware Campus- Gymnasium                 -> 
+248/283 none  Waymo HQ                                 -> 
+249/283 none  Yellow House                             -> 
+250/283 name  San Jose Civic                           -> 135 West San Carlos Street, San Jose, 95113
+251/283 none  Provident Credit Union Event Center      -> 
+252/283 name  San Jose Center for the Performing Arts  -> 255 West San Carlos Street, San Jose, 95113
+253/283 name  San Jose Improv                          -> 62 South 2nd Street, San Jose, 95113
+254/283 name  San Jose Convention Center               -> 408 South Almaden Avenue, San Jose, 95110
+255/283 name  Discovery Meadow                         -> San Jose
+256/283 name  Plaza de Cesar Chavez                    -> San Jose
+257/283 none  Arena Green East                         -> 
+258/283 name  San Pedro Square                         -> San Jose
+259/283 name  San Jose City Hall                       -> 200 East Santa Clara Street, San Jose, 95112
+260/283 none  Blanco Urban Venue                       -> 
+261/283 none  Santa Clara County Fair                  -> 
+262/283 fuzzy Signia by Hilton                         -> 170 South Market Street, San Jose, 95113
+263/283 name  St. James Park                           -> San Jose
+264/283 name  Frank H. Ogawa Plaza                     -> Oakland
+265/283 name  Lake Merritt                             -> Oakland
+266/283 name  Mosswood Park                            -> Oakland
+267/283 name  Henry J. Kaiser Center for the Arts      -> 10 10th Street, Oakland, 94612
+268/283 name  16th Street Station                      -> 1405 Wood Street, Oakland, 94607
+269/283 name  California College of the Arts           -> Oakland
+270/283 name  San Francisco Armory                     -> 1800 Mission Street, San Francisco, 94103
+271/283 name  Golden Gate Park                         -> San Francisco
+272/283 name  Yerba Buena Gardens                      -> 750, San Francisco, 94103
+273/283 none  SoMa StrEat Food Park                    -> 
+274/283 name  Make-Out Room                            -> 3225 22nd Street, San Francisco, 94110
+275/283 name  Mighty                                   -> 3650;3652;3654;3656;3658;3660;3662;3664 Sacramento Street, S
+276/283 name  Asian Art Museum                         -> 200 Larkin Street, San Francisco, 94102
+277/283 fuzzy Justin Herman Plaza                      -> San Francisco
+278/283 name  Civic Center Plaza                       -> San Francisco
+279/283 name  University of San Francisco              -> 2130 Fulton Street, San Francisco, 94117
+280/283 name  San Francisco Conservatory of Music      -> 50 Oak Street, San Francisco, 94102
+281/283 name  Ghirardelli Square                       -> Larkin Street, San Francisco, 90214
+282/283 none  The Blackbird Tavern                     -> 
+283/283 name  California Great America                 -> 4701 Great America Parkway, Santa Clara, 95054
+
+ geo_match
+name     179
+none      93
+fuzzy     11 
+wrote data/geocode.csv

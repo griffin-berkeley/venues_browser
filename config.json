@@ -1,0 +1,210 @@
+{
+  "data": "data/items.json",
+  "pageSize": 24,
+  "site": {
+    "title": "Bay Area Music Venues",
+    "kicker": "INFO 202 · Final project",
+    "titleHtml": "Bay Area<br>Music <em>Venues</em>",
+    "intro": "Places around the Bay that host live music — clubs and theaters, but also frat houses, hotel ballrooms and tech campuses. Browse them by type, place and size, or search what their websites say.",
+    "footerHtml": "Data: hand-collected venue list (name, city, sell capacity, type). Locations geocoded with OpenStreetMap Nominatim. Map tiles © OpenStreetMap contributors, © CARTO. Search: BM25 over venue names and crawled venue websites."
+  },
+  "typeCards": {
+    "field": "venue_type",
+    "heading": "What kind of room is it?",
+    "note": "",
+    "residual": [
+      "Other",
+      "Unlabeled"
+    ],
+    "questions": {}
+  },
+  "map": {
+    "heading": "Where the shows are",
+    "note": "Click a dot for details, a numbered square to zoom in, or a place on the right to filter.",
+    "center": [
+      37.6,
+      -122.15
+    ],
+    "zoom": 9,
+    "cityCoords": {
+      "San Francisco": [
+        37.7749,
+        -122.4194
+      ],
+      "Oakland": [
+        37.8044,
+        -122.2712
+      ],
+      "Berkeley": [
+        37.8715,
+        -122.273
+      ],
+      "San Jose": [
+        37.3382,
+        -121.8863
+      ],
+      "Santa Clara": [
+        37.3541,
+        -121.9552
+      ],
+      "Mountain View": [
+        37.3861,
+        -122.0839
+      ],
+      "Palo Alto": [
+        37.4419,
+        -122.143
+      ],
+      "Santa Cruz": [
+        36.9741,
+        -122.0308
+      ],
+      "Petaluma": [
+        38.2324,
+        -122.6367
+      ]
+    },
+    "basemap": "data/bay_counties.json",
+    "bounds": [
+      [
+        36.95,
+        -122.55
+      ],
+      [
+        37.92,
+        -121.82
+      ]
+    ]
+  },
+  "searchFields": [
+    "venue",
+    "text"
+  ],
+  "sortFields": [
+    {
+      "field": "venue",
+      "label": "name a–z"
+    },
+    {
+      "field": "capacity",
+      "label": "biggest first",
+      "desc": true
+    },
+    {
+      "field": "capacity",
+      "label": "smallest first"
+    }
+  ],
+  "detail": [
+    [
+      "address",
+      "Address"
+    ],
+    [
+      "place",
+      "Location"
+    ],
+    [
+      "venue_type",
+      "Venue type"
+    ],
+    [
+      "capacity",
+      "Sell capacity"
+    ],
+    [
+      "status",
+      "Still open?"
+    ],
+    [
+      "status_source",
+      "Status source"
+    ],
+    [
+      "location_precision",
+      "Map position"
+    ],
+    [
+      "url",
+      "Website"
+    ],
+    [
+      "searchable",
+      "Search coverage"
+    ],
+    [
+      "text",
+      "From their website"
+    ]
+  ],
+  "facets": [
+    {
+      "field": "venue_type",
+      "label": "Venue type",
+      "missingLabel": "Unlabeled",
+      "description": "TODO: state this facet's classificatory principle."
+    },
+    {
+      "field": "place",
+      "label": "Location",
+      "hierarchy": "/",
+      "missingLabel": "Unknown"
+    },
+    {
+      "field": "capacity",
+      "label": "Sell capacity",
+      "missingLabel": "Unknown",
+      "bins": [
+        {
+          "label": "Under 300",
+          "max": 300
+        },
+        {
+          "label": "300–999",
+          "min": 300,
+          "max": 1000
+        },
+        {
+          "label": "1,000–4,999",
+          "min": 1000,
+          "max": 5000
+        },
+        {
+          "label": "5,000+",
+          "min": 5000
+        }
+      ]
+    },
+    {
+      "field": "status",
+      "label": "Still open?",
+      "order": [
+        "Open",
+        "Closed",
+        "Not yet checked"
+      ]
+    },
+    {
+      "field": "website",
+      "label": "Web presence",
+      "collapsed": true
+    },
+    {
+      "field": "searchable",
+      "label": "Searchable text",
+      "collapsed": true,
+      "order": [
+        "Website text indexed",
+        "Website had too little text",
+        "Website refused the crawler",
+        "Crawl failed (timeout/other)",
+        "No website to crawl"
+      ]
+    },
+    {
+      "field": "location_precision",
+      "label": "Map position",
+      "collapsed": true
+    }
+  ]
+}

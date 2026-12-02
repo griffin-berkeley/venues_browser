@@ -1,0 +1,22 @@
+Venue,decision,note
+Yoshi's at Jack London Square,accept,OSM name "Yoshi's Oakland"
+103 Harriet,accept,venue name is its street address
+715 Harrison,accept,venue name is its street address
+330 Ritch,accept,venue name is its street address
+Upper Sproul Plaza at UC Berkeley,accept,OSM "Sproul Plaza"
+Sigma Chi - University of California-Berkeley,accept,OSM name in Greek letters
+Sigma Alpha Epsilon - Cal Beta Chapter,accept,OSM name in Greek letters
+The Blank Club,accept,same address (44 S Almaden Ave); OSM lists a newer business name
+Books Inc. at Town & Country Palo Alto,accept,
+Levi's Stadium,accept,apostrophe differs
+Oshman Family Jewish Community Center,accept,JCC is on the Taube Koret Campus
+Signia by Hilton,accept,
+Justin Herman Plaza,accept,renamed Embarcadero Plaza
+Sigma Chi - Santa Clara University,reject,matched San Jose State's Sigma Chi house
+Google - Crittenden Campus,reject,only a city-level point
+Temple Nightclub,reject,matched Temple Emanu-El (a synagogue)
+Verso Nightclub,reject,matched a law firm
+City View at the Metreon,reject,matched a different restaurant named City View
+The Pagoda,reject,matched Duc Vien Pagoda (a temple)
+Milano Nightclub,reject,matched a street named Via Milano
+Motif Nightclub,reject,matched a different business

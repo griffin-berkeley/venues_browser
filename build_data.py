@@ -1,0 +1,130 @@
+"""Build data/items.json for the browser from the venue spreadsheet.
+
+    python3 build_data.py                       # spreadsheet only (search = venue names)
+    python3 build_data.py --text venues_with_text.csv   # + crawled page text from the BM25 notebook
+
+The crawled-text CSV is matched to the spreadsheet by venue name.
+Cleaning is limited to: dropping exact duplicate rows, treating Sell Cap 0 as unknown,
+and trimming whitespace. Everything else (labels, cities) is passed through as-is.
+"""
+import argparse, json, math, urllib.parse
+from pathlib import Path
+import pandas as pd
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--xlsx", default="data/raw/bay_area_venues_combined.xlsx")
+ap.add_argument("--text", default="data/raw/venues_with_text.csv", help="CSV from the crawler with Venue, status, text columns")
+ap.add_argument("--out", default="data/items.json")
+ap.add_argument("--geo", default="data/geocode.csv", help="output of geocode.py (optional)")
+ap.add_argument("--status", default="data/raw/venue_status.csv", help="open/closed status sheet (optional)")
+ap.add_argument("--xlsx-out", default="data/bay_area_venues_enriched.xlsx")
+a = ap.parse_args()
+
+df = pd.read_excel(a.xlsx, dtype={"Venue": str})
+df.columns = [c.strip() for c in df.columns]
+for c in ["Venue", "Venue City", "Venue Type", "Webpage URL"]:
+    df[c] = df[c].astype("string").str.strip()
+n0 = len(df)
+df = df.drop_duplicates().reset_index(drop=True)
+print(f"{n0} rows -> {len(df)} after dropping exact duplicates")
+dups = df[df.Venue.str.lower().duplicated(keep=False)]
+if len(dups):
+    print("Same name, different fields (kept both; check these):\n", dups.to_string())
+
+text, crawl = {}, {}
+if a.text and Path(a.text).exists():
+    t = pd.read_csv(a.text, dtype=str).fillna("")
+    crawl = dict(zip(t.Venue.str.strip().str.lower(), t.status))
+    t = t[t.status == "ok"]
+    text = dict(zip(t.Venue.str.strip().str.lower(), t.text))
+    print(f"crawled text attached to {sum(v.lower() in text for v in df.Venue)} venues")
+
+def crawl_label(status):
+    if status == "ok": return "Website text indexed"
+    if status in ("no url", "error: MissingSchema", ""): return "No website to crawl"
+    if status == "too little text": return "Website had too little text"
+    if status in ("skipped domain", "blocked by robots.txt") or status.startswith("http 4"): return "Website refused the crawler"
+    return "Crawl failed (timeout/other)"
+
+# City -> region, so the City facet can be browsed hierarchically (Region/City).
+REGION = {"San Francisco": "San Francisco", "Oakland": "East Bay", "Berkeley": "East Bay",
+          "San Jose": "South Bay & Peninsula", "Santa Clara": "South Bay & Peninsula",
+          "Mountain View": "South Bay & Peninsula", "Palo Alto": "South Bay & Peninsula",
+          "Santa Cruz": "Santa Cruz", "Petaluma": "North Bay"}
+def place(city):
+    if city is None or pd.isna(city): return None
+    reg = REGION.get(city)
+    if reg is None: print("no region for city:", city); return city
+    return reg if reg == city else f"{reg}/{city}"
+
+geo = {}
+if Path(a.geo).exists():
+    g = pd.read_csv(a.geo, dtype={"osm_tags": str})
+    rv = Path("data/raw/geocode_review.csv")
+    if rv.exists():  # hand review of near-matches: accept -> exact, reject -> city only
+        rev = pd.read_csv(rv, dtype=str).fillna("")
+        dec = dict(zip(rev.Venue.str.strip().str.lower(), rev.decision.str.strip().str.lower()))
+        d = g.Venue.str.lower().map(dec)
+        g.loc[(d == "accept") & g.geo_match.isin(["fuzzy", "name"]), "geo_match"] = "reviewed"
+        g.loc[d == "reject", "geo_match"] = "none"
+    print(f"geocode: {g.geo_match.value_counts().to_dict()}")
+    geo = {(r.Venue.lower(), r["Venue City"]): r for _, r in g.iterrows()}
+status = {}
+if Path(a.status).exists():
+    st = pd.read_csv(a.status, dtype=str).fillna("")
+    status = {r.Venue.strip().lower(): r for _, r in st.iterrows()}
+
+def osm_closed(tags, url):
+    """OSM 'disused:' tags mark a business that stopped operating at that spot. ('was:' tags only record
+    a former use, e.g. a theatre that used to be a cinema, so they are ignored.) Skip it when the disused
+    business clearly is a different one: its website differs from the venue's."""
+    try: t = json.loads(tags) if isinstance(tags, str) else {}
+    except ValueError: return False
+    if not any(k.startswith(("disused:", "abandoned:")) and k.split(":")[1] in ("amenity", "shop", "leisure") for k in t):
+        return False
+    dom = lambda u: urllib.parse.urlparse(u).netloc.replace("www.", "") if u else ""
+    old_site = t.get("disused:website") or t.get("abandoned:website")
+    return not (old_site and url and dom(old_site) != dom(url)) and not (old_site and not url)
+
+items = []
+for i, r in df.iterrows():
+    cap = r["Sell Cap"]
+    it = {
+        "id": f"v{i:03d}",
+        "venue": r["Venue"],
+        "city": r["Venue City"] if pd.notna(r["Venue City"]) else None,
+        "place": place(r["Venue City"]),
+        "venue_type": r["Venue Type"] if pd.notna(r["Venue Type"]) else None,
+        "capacity": None if (cap is None or (isinstance(cap, float) and math.isnan(cap)) or cap == 0) else int(cap),
+        "url": r["Webpage URL"] if pd.notna(r["Webpage URL"]) else None,
+    }
+    it["website"] = "Has website" if it["url"] else "No website found"
+    gr = geo.get((r["Venue"].lower(), r["Venue City"]))
+    if gr is not None and gr.geo_match in ("name", "reviewed", "fuzzy"):
+        it.update(lat=round(float(gr.lat), 6), lon=round(float(gr.lon), 6),
+                  address=gr.address if isinstance(gr.address, str) else None)
+    it["location_precision"] = {"name": "Address (OSM name match)", "reviewed": "Address (hand-checked match)", "fuzzy": "Address (unchecked match)"}.get(
+        getattr(gr, "geo_match", None), "City only")
+    sr = status.get(r["Venue"].lower())
+    if sr is not None and sr.status:
+        it["status"], it["status_source"] = sr.status, sr.status_source
+    elif gr is not None and osm_closed(gr.osm_tags, it["url"]):
+        it["status"], it["status_source"] = "Closed", "OpenStreetMap lifecycle tag - verify"
+    else:
+        it["status"] = "Not yet checked"
+    if text.get(r["Venue"].lower()):
+        it["text"] = text[r["Venue"].lower()]
+    if crawl:
+        it["searchable"] = crawl_label(crawl.get(r["Venue"].lower(), ""))
+    items.append({k: v for k, v in it.items() if v is not None})
+
+json.dump(items, open(a.out, "w"), ensure_ascii=False, indent=1)
+
+# Enriched copy of the original spreadsheet with the new columns appended
+enr = df.copy()
+for col, key in [("Address", "address"), ("Latitude", "lat"), ("Longitude", "lon"),
+                 ("Location precision", "location_precision"), ("Still open?", "status"), ("Status source", "status_source")]:
+    enr[col] = [it.get(key) for it in items]
+enr.to_excel(a.xlsx_out, index=False)
+print(f"wrote {a.xlsx_out}")
+print(f"wrote {len(items)} venues to {a.out}")

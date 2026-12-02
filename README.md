@@ -1,0 +1,80 @@
+# Bay Area Music Venues — Faceted Browser
+
+A static, scrolling faceted browser with BM25 search and a map over 283 Bay Area venues. The page is one filter state shown four ways:
+
+1. **Hero** with statistics computed from the data.
+2. **Venue-type cards**, with the residual categories (Other, Unlabeled) shown separately as dashed boxes.
+3. **Map** (Leaflet, bundled in `vendor/`): each venue at its geocoded address (solid) or near its city centre if none was found (hollow), clustered when they overlap, with a region/city list beside it.
+4. **Sidebar facets + search + results**, with a detail view per venue.
+
+Clicking anything filters everything; a sticky dock shows the active filters from anywhere on the page. Map tiles (CARTO) and fonts (Google Fonts) need internet; everything else works offline.
+
+## Run
+
+```bash
+python3 -m http.server 8000
+```
+Open http://localhost:8000. (Opening `index.html` directly won't work: browsers block `fetch` on `file://`.)
+
+## Publish with GitHub Pages
+
+Repository → Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`. The site appears at `https://<user>.github.io/<repo>/` with full map tiles.
+
+## Data pipeline
+
+```bash
+pip install pandas openpyxl
+python3 geocode.py                                      # addresses + coordinates (OSM Nominatim, ~15 min, cached/resumable)
+python3 build_data.py                                   # -> data/items.json + data/bay_area_venues_enriched.xlsx
+                                                        # (reads data/raw/venues_with_text.csv for search text if present)
+```
+
+| file | contents |
+|---|---|
+| `data/raw/bay_area_venues_combined.xlsx` | the hand-collected collection (name, city, sell cap, type, URL) |
+| `data/raw/venues_with_text.csv` | crawler output from the BM25 notebook (status + page text per venue); drives search and the Searchable text facet |
+| `data/raw/geocode_review.csv` | hand decisions on geocoder near-matches (accept / reject) |
+| `data/raw/venue_status.csv` | **Still open?** per venue: `status`, `status_source`, `status_note`, `checked_on`. Edit this by hand, then rebuild. |
+| `data/geocode.csv` | geocoder output per venue: address, lat/lon, OSM feature, and `geo_match` (`name` = OSM name matched, `fuzzy` = nearby result with a different name, check it; `none` = not found) |
+| `data/bay_area_venues_enriched.xlsx` | the original spreadsheet plus Address, Latitude, Longitude, Location precision, Still open?, Status source |
+| `data/items.json` | what the browser loads |
+
+`build_data.py` drops exact-duplicate rows, treats a Sell Cap of 0 as unknown, maps each city to a region (`REGION` dict), and merges the geocode and status files. A venue with no status row is "Not yet checked"; one whose OSM feature carries a lifecycle tag (`disused:*`, `was:*`, `end_date`) is marked Closed with that source.
+
+The first-pass statuses marked `AI first pass - verify` came from a language model's general knowledge (as of mid-2026), not from a checked source. Verify them before relying on them.
+
+## Files
+
+| file | role |
+|---|---|
+| `config.json` | site text, type cards (`typeCards.questions` can give each type a one-line prompt), map settings, facets, search fields, sort options, detail fields |
+| `app.js` | facet engine and UI |
+| `bm25.js` | BM25 search, identical to the course notebook (tokenizer `[a-z0-9]+(?:'[a-z]+)?`, `idf = log(N/df)`, k1=1.2, b=0.75; document = venue name + crawled text) |
+| `build_data.py` | spreadsheet + geocodes + status (+ crawled text) → `data/items.json` |
+| `geocode.py` | Nominatim lookup, 1 request/s, cached in `data/geocode_cache.json` |
+| `vendor/` | Leaflet 1.9.4 and Leaflet.markercluster 1.5.3 |
+| `data/bay_counties.json` | county outlines (US Census, via us-atlas 3.0.1) drawn under the tiles, so the map still reads offline |
+
+## Facet options (`config.json` → `facets[]`)
+
+| key | meaning |
+|---|---|
+| `field`, `label`, `description` | column, display name, the principle shown under the heading |
+| `multi`, `delimiter` | item may take several values (list, or a delimited string) |
+| `hierarchy` | path separator, e.g. `"East Bay/Oakland"` with `"/"`; picking a child replaces its parent |
+| `bins` | numeric ranges `[{"label","min","max"}]` (min inclusive, max exclusive) |
+| `missingLabel` | residual bucket for items with no value, always listed last |
+| `order` | `"count"` (default), `"alpha"`, or an explicit list for ordinal facets |
+| `limit`, `collapsed`, `hideZero` | display options |
+
+## Interaction model
+
+- Values within a facet are OR'd; facets are AND'd.
+- Counts are disjunctive (each facet's counts ignore its own selection); zero-count values stay visible, greyed out.
+- Search and facets compose: the query sets the candidate pool, facets narrow it, counts follow the query.
+- The full state (filters, query, sort, page) lives in the URL hash, so any view is a shareable link.
+- Clicking a value in a venue's detail view browses by that value.
+
+## Search vs. the BM25 notebook
+
+The browser uses the notebook's exact BM25 formula, but it indexes all 283 venues (those without crawled text by name only), whereas the notebook indexed only the venues with crawled text. Collection statistics (N, document frequencies, average length) therefore differ, and so do some rankings: on the 10 evaluation queries, 6–10 of each top 10 are the same. Very short name-only documents get a length-normalization boost when a query word is in the name. The relevance judgments and precision@10 in the notebook refer to the notebook's index.
