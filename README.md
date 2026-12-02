@@ -95,3 +95,11 @@ Every venue that is a business (clubs, bars, small rooms, theaters, event spaces
 ## Search vs. the BM25 notebook
 
 The browser uses the notebook's exact BM25 formula, but it indexes all 283 venues (those without crawled text by name only), whereas the notebook indexed only the venues with crawled text. Collection statistics (N, document frequencies, average length) therefore differ, and so do some rankings: on the 10 evaluation queries, 6–10 of each top 10 are the same. Very short name-only documents get a length-normalization boost when a query word is in the name. The relevance judgments and precision@10 in the notebook refer to the notebook's index.
+
+## Ideas saved for later
+
+- **Text-message interludes between sections.** iMessage-style bubbles that play when scrolled into view
+  (my message, "Delivered", typing dots, then the reply). The code is still in `app.js` (`renderChats`) and
+  `style.css` (text-message interludes). The first conversation is stored in `config.json` under
+  `chats_saved_for_later`; rename that key back to `chats` to switch it on.
+- **Stage-dive banner.** Commented out in `index.html`; uncomment the banner block and the `stagedive.js` script tag.

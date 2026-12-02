@@ -530,7 +530,7 @@
     ],
     "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label."
   },
-  "chats": [
+  "chats_saved_for_later": [
     {
       "before": "types-section",
       "messages": [
