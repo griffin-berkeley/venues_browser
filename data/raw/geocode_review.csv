@@ -20,3 +20,23 @@ City View at the Metreon,reject,matched a different restaurant named City View
 The Pagoda,reject,matched Duc Vien Pagoda (a temple)
 Milano Nightclub,reject,matched a street named Via Milano
 Motif Nightclub,reject,matched a different business
+100 Wisconsin Street,accept,venue name is its street address
+1275 Connecticut,accept,venue name is its street address
+1772 Market Street,accept,venue name is its street address
+222 Hyde,accept,venue name is its street address
+60 6th Street,accept,venue name is its street address
+F8 / 1192 Folsom,accept,OSM name F8
+Slim's,accept,Slim's was at 333 11th St; OSM now shows the current tenant
+BOO! San Francisco,reject,matched Peek-A-Boo Factory
+Holiday Inn Civic Center,reject,matched a different Holiday Inn Express
+Lyft - San Francisco Office,reject,street only
+Mobile Lounge,reject,matched T-Mobile store
+San Francisco Warehouse,reject,matched an unrelated Presidio building
+Slide Nightclub,reject,matched Esmeralda Slide Park
+Sloane,reject,matched W&J Sloane Building
+The Foundry,reject,matched a South San Francisco business
+The Sub,reject,matched a Caltrans substation
+The Village,reject,matched a different 'The Village'
+Vessel,reject,matched Coast Guard Vessel Traffic Service
+Icon,reject,matched an unrelated business on Market St
+Seals Plaza,reject,unclear match

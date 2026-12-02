@@ -18,7 +18,7 @@ from pathlib import Path
 import urllib.parse, urllib.request
 import pandas as pd
 
-XLSX = "data/raw/bay_area_venues_combined.xlsx"
+XLSX = "data/raw/venues_all.xlsx"  # original collection + SF show list (merge_sf_list.py)
 CACHE = Path("data/geocode_cache.json")
 OUT = Path("data/geocode.csv")
 UA = "info202-venue-browser/0.1 (class project)"

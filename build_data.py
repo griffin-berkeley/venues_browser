@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--xlsx", default="data/raw/bay_area_venues_combined.xlsx")
+ap.add_argument("--xlsx", default="data/raw/venues_all.xlsx", help="output of merge_sf_list.py (original collection + SF show list)")
 ap.add_argument("--text", default="data/raw/venues_with_text.csv", help="CSV from the crawler with Venue, status, text columns")
 ap.add_argument("--out", default="data/items.json")
 ap.add_argument("--geo", default="data/geocode.csv", help="output of geocode.py (optional)")
@@ -103,6 +103,9 @@ for i, r in df.iterrows():
         "url": r["Webpage URL"] if pd.notna(r["Webpage URL"]) else None,
     }
     it["website"] = "Has website" if it["url"] else "No website found"
+    if "List source" in df.columns and pd.notna(r["List source"]):
+        it["list_source"] = r["List source"]
+        if pd.notna(r["Shows listed"]) and int(r["Shows listed"]): it["shows_listed"] = int(r["Shows listed"])
     gr = geo.get((r["Venue"].lower(), r["Venue City"]))
     if gr is not None and gr.geo_match in ("name", "reviewed", "fuzzy"):
         it.update(lat=round(float(gr.lat), 6), lon=round(float(gr.lon), 6),
@@ -119,6 +122,8 @@ for i, r in df.iterrows():
         it["status"] = sr.status
         if sr.status_note: it["status_note"] = sr.status_note
         if sr.status_source: it["status_source"] = sr.status_source
+    elif "Marked closed" in df.columns and pd.notna(r["Marked closed"]) and bool(r["Marked closed"]):
+        it["status"], it["status_source"] = "Closed", "Marked [Closed] in the SF show list"
     elif gr is not None and osm_closed(gr.osm_tags, it["url"]):
         it["status"], it["status_source"] = "Closed", "OpenStreetMap lifecycle tag - verify"
     else:

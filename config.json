@@ -126,6 +126,11 @@
     {
       "field": "capacity",
       "label": "smallest first"
+    },
+    {
+      "field": "shows_listed",
+      "label": "most shows listed",
+      "desc": true
     }
   ],
   "detail": [
@@ -168,6 +173,14 @@
     [
       "address_note",
       "Address note"
+    ],
+    [
+      "list_source",
+      "List source"
+    ],
+    [
+      "shows_listed",
+      "Shows in SF show list"
     ],
     [
       "url",
@@ -229,7 +242,8 @@
         "Closing or at risk",
         "Closed",
         "Renamed / now another venue",
-        "Unclear"
+        "Unclear",
+        "Not yet checked"
       ],
       "description": "Checked Dec 2026 against news coverage, venue websites and listings. 'No closure reports' is not a guarantee it is open."
     },
@@ -260,6 +274,16 @@
         "Address (researched online)",
         "Address (unchecked match)",
         "City only"
+      ]
+    },
+    {
+      "field": "list_source",
+      "label": "List source",
+      "collapsed": true,
+      "order": [
+        "Original collection",
+        "Original collection + SF show list",
+        "SF show list"
       ]
     }
   ],
