@@ -99,7 +99,7 @@
     // starts sharp at the top of the page; scrolling drives most of it, time adds a slow shimmer
     const ph = s / 150, wave = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
     const fog = reduce ? 0 : Math.min(1, 0.88 * wave(ph + 0.9 * Math.sin(ph * 0.43)) ** 2 + 0.14 * wave(t * 0.0009) ** 2);
-    const blur = fog * 9, ghost = fog * 20, swell = 1 + fog * 0.4, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
+    const blur = fog * 13, ghost = fog * 28, swell = 1 + fog * 0.5, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
     const r = STEP * 0.44 * swell, path = new Path2D(), halo = new Path2D();
     for (const [x, y] of DOTS) {
       const X = TW / 2 + (x - TW / 2) * breathe, Y = TH / 2 + (y - TH / 2) * breathe;
