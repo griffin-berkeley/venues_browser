@@ -124,14 +124,14 @@
     const r = STEP * 0.44 * swell;
     tx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
     tx.clearRect(0, 0, TW, TH);
-    const lv = Math.min(TL - 1, Math.round(fog * (TL - 1))), sc = r / T_R;
+    const lv = Math.min(TL - 1, Math.round(fog * 0.38 * (TL - 1))), sc = r / T_R;   // softest ~40%: dots stay readable as dots
     // soft ink copies first (the "double vision" ghosts), faint blue/green misprint, then the main ink dots
     const off = 1.5 + ghost;
-    const layers = [[TSPR.blue, -off, off * 0.2, 0.35 * fog + 0.12], [TSPR.green, off, -off * 0.25, 0.35 * fog + 0.12],
-                    [TSPR.ink, ghost * 0.7, -ghost * 0.15, 0.4 * fog], [TSPR.ink, 0, 0, 1]];
+    const layers = [[TSPR.blue, -off, off * 0.2, 0.3 * fog + 0.3], [TSPR.green, off, -off * 0.25, 0.3 * fog + 0.3],
+                    [TSPR.ink, ghost * 0.7, -ghost * 0.15, 0.3 * fog], [TSPR.ink, 0, 0, 1]];
     for (const [set, dx, dy, a] of layers) {
       if (a < 0.02) continue;
-      const img = set[Math.min(TL - 1, lv + (set === TSPR.ink && dx === 0 ? 0 : 3))], h = T_HALF * sc;
+      const img = set[Math.min(TL - 1, lv + (set === TSPR.ink && dx === 0 ? 0 : 2))], h = T_HALF * sc;
       tx.globalAlpha = a;
       for (const [x, y] of DOTS) {
         const X = TW / 2 + (x - TW / 2) * breathe + dx, Y = TH / 2 + (y - TH / 2) * breathe + dy;
