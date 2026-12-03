@@ -2,9 +2,8 @@
 // - bars near the pointer swell (and turn red); faster movement = louder
 // - click / tap sends a pulse rippling outward
 // - idles with a slow wobble; pauses off-screen; static under prefers-reduced-motion
-(() => {
-  const cv = document.getElementById("wave");
-  if (!cv) return;
+// Runs once per <canvas class="wave"> on the page (intro and the end of section 04).
+document.querySelectorAll("canvas.wave").forEach(cv => {
   const ctx = cv.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const BAR = 5, GAP = 3;
@@ -72,7 +71,7 @@
     ptr.x = x; ptr.lastX = x; ptr.lastT = now;
   }, { passive: true });
   document.addEventListener("pointerleave", () => { ptr.x = -1e4; ptr.lastX = null; });
-  cv.closest(".hero").addEventListener("pointerdown", e => {
+  (cv.closest(".hero, .band") || cv.parentElement).addEventListener("pointerdown", e => {
     pulses.push({ x: local(e), t0: performance.now() });
     ptr.energy = Math.min(1, ptr.energy + 0.4);
     start();
@@ -82,4 +81,4 @@
   const ro = new ResizeObserver(size); ro.observe(cv);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); if (reduce) draw(0); });
   readColors(); size(); start();
-})();
+});
