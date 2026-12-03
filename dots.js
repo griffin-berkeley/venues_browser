@@ -113,17 +113,13 @@
     // power 1.4 (was 2) lets the blur build up sooner after you start scrolling; still sharp at the very top
     const fog = reduce ? 0 : Math.min(1, 0.88 * wave(ph + 0.9 * Math.sin(ph * 0.43)) ** 1.4 + 0.14 * wave(t * 0.0009) ** 2);
     const blur = fog * 13, ghost = fog * 28, swell = 1 + fog * 0.5, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
-    const r = STEP * 0.44 * swell, path = new Path2D(), halo = new Path2D();
+    const r = STEP * 0.44 * swell, path = new Path2D();
     for (const [x, y] of DOTS) {
       const X = TW / 2 + (x - TW / 2) * breathe, Y = TH / 2 + (y - TH / 2) * breathe;
       path.moveTo(X + r, Y); path.arc(X, Y, r, 0, 6.2832);
-      halo.rect(X - STEP * 0.75, Y - STEP * 0.75, STEP * 1.5, STEP * 1.5);
     }
     tx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
     tx.clearRect(0, 0, TW, TH);
-    // a paper-coloured block behind the letters hides the background field, so the title reads clearly
-    tx.fillStyle = css("--paper") || "#fff";
-    tx.filter = "blur(6px)"; tx.fill(halo); tx.filter = "none"; tx.fill(halo);
     tx.fillStyle = INK;
     // misprinted colour plates: blue and green copies, slightly off-register, pulling apart as it blurs
     const off = 2.5 + ghost;
@@ -139,7 +135,7 @@
   if (tc) new IntersectionObserver(([e]) => { titleOn = e.isIntersecting; }).observe(tc);
 
   // ---------- 3. headings focus in ----------
-  const heads = document.querySelectorAll(".band h2, .hero h2");
+  const heads = document.querySelectorAll(".band h2");
   if (!reduce) {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), { rootMargin: "-12% 0px -12% 0px" });
     heads.forEach(h => { h.classList.add("focus-in"); io.observe(h); });
@@ -216,6 +212,19 @@
     });
   }
 
+  // ---------- 7. intro heading drifts in and out of focus ----------
+  // "you wanna go out?" pulses between sharp and blurred as you scroll past it (same idea as the dot title).
+  const introH = document.getElementById("intro-heading");
+  function focusIntro(s, t) {
+    if (!introH) return;
+    const r = introH.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const ph = s / 110, w = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
+    const fog = Math.min(1, 0.85 * w(ph + 0.7 * Math.sin(ph * 0.5) + 1.2) ** 1.3 + 0.15 * w(t * 0.0011) ** 2);
+    introH.style.filter = `blur(${(fog * 9).toFixed(2)}px)`;
+    introH.style.letterSpacing = `${(-0.035 + fog * 0.02).toFixed(3)}em`;
+  }
+
   // ---------- run ----------
   const redrawStill = () => { drawField(0, 0); drawTitle(0, 0); shapeRail(0, 0); };
   sizeField();
@@ -238,6 +247,7 @@
     updateTrip(s, t);
     shapeRail(t, s);
     rollCards();
+    focusIntro(sm, t);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
