@@ -67,6 +67,7 @@ Every venue that is a business (clubs, bars, small rooms, theaters, event spaces
 | `bm25.js` | BM25 search, identical to the course notebook (tokenizer `[a-z0-9]+(?:'[a-z]+)?`, `idf = log(N/df)`, k1=1.2, b=0.75; document = venue name + crawled text) |
 | `data/raw/excluded_events.csv` | festivals, fairs, party series and one-off events dropped from the collection (used by `classify_unlabeled.py` and `build_data.py`) |
 | `hw3_confusions.py` | reruns the HW3 notebook setup on `data/raw/hw3_own_text_name_only.tsv` and lists the venues predicted "club" per true label → `data/hw3_club_confusions.json` |
+| `holdout_test.py` | holds out 100 hand-labeled venues, trains the HW3 classifier on the rest and compares → `data/holdout_test.csv`, `data/holdout_test_summary.json` |
 | `classify_unlabeled.py` | HW3 classifier (venue name, binary unigrams, logistic regression) trained on labeled venues; predicts a type for each unlabeled one. Needs `pip install scikit-learn` |
 | `build_data.py` | spreadsheet + geocodes + status (+ crawled text) → `data/items.json` |
 | `geocode.py` | Nominatim lookup, 1 request/s, cached in `data/geocode_cache.json` |

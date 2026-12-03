@@ -1,0 +1,101 @@
+Venue,Venue City,hand_label,predicted,confidence,correct
+Oracle Park,San Francisco,Arena/Stadium,Other,0.634,False
+PayPal Park,San Jose,Arena/Stadium,Other,0.634,False
+The Verdi Club,San Francisco,Small Room,Club,0.608,False
+Jack Adams Hall at San Francisco State University,San Francisco,Theater,Private event venue,0.543,False
+Bimbo's 365 Club,San Francisco,Small Room,Club,0.514,False
+Continental Club,Oakland,Private event venue,Club,0.514,False
+Concourse Exhibition Center,San Francisco,Private event venue,Other,0.494,False
+SFJAZZ Center,San Francisco,Small Room,Other,0.494,False
+The Greek Theatre at UC Berkeley,Berkeley,Theater,Private event venue,0.478,False
+San Jose Improv,San Jose,Theater,Other,0.402,False
+Davies Symphony Hall,San Francisco,Concert hall,Private event venue,0.388,False
+SF Eagle,San Francisco,Club,Other,0.373,False
+Cornerstone,Berkeley,Small Room,Other,0.356,False
+Amnesia,San Francisco,Club,Other,0.356,False
+Marianne's,San Francisco,Bar/Resturant,Other,0.356,False
+Monarch,San Francisco,Club,Other,0.356,False
+Duende,Oakland,Bar/Resturant,Other,0.356,False
+Thee Parkside,San Francisco,Bar/Resturant,Other,0.356,False
+Playback Studios,San Jose,Private event venue,Other,0.356,False
+Venue550,San Francisco,Private event venue,Other,0.356,False
+Love + Propaganda,San Francisco,Club,Other,0.356,False
+Audio,San Francisco,Club,Other,0.356,False
+Blue Lagoon,Santa Cruz,Bar/Resturant,Other,0.356,False
+Ashkenaz,Berkeley,Small Room,Other,0.356,False
+103 Harriet,San Francisco,Club,Other,0.356,False
+Cafe Du Nord,San Francisco,Small Room,Other,0.356,False
+Space 550,San Francisco,Private event venue,Other,0.356,False
+Levi's Stadium,Santa Clara,Arena/Stadium,Other,0.356,False
+Camino Brewing Co.,San Jose,Bar/Resturant,Other,0.356,False
+1015 Folsom,San Francisco,Club,Other,0.356,False
+Thirsty Bear,San Francisco,Bar/Resturant,Other,0.356,False
+Fox Theater,Oakland,Theater,Other,0.356,False
+Studio 8,San Jose,Private event venue,Other,0.356,False
+YBCA Forum and Galleries,San Francisco,Private event venue,Bar/Resturant,0.312,False
+Bottom of the Hill,San Francisco,Small Room,Other,0.307,False
+San Jose Civic,San Jose,Theater,Other,0.306,False
+Starline Ballroom,Oakland,Private event venue,Other,0.3,False
+The Bridge Yard,Oakland,Private event venue,Club,0.258,False
+The Castro,San Francisco,Theater,Club,0.258,False
+The Palace Theater,Oakland,Theater,Club,0.258,False
+The Depot,San Francisco,Small Room,Club,0.258,False
+The Masonic,San Francisco,Theater,Club,0.258,False
+The Broken Spoke,San Jose,Concert hall,Club,0.258,False
+The Addition,San Francisco,Bar/Resturant,Club,0.258,False
+The Pagoda,San Jose,Bar/Resturant,Club,0.258,False
+Oakland Museum,Oakland,Other,Private event venue,0.243,False
+Elbo Room,Oakland,Bar/Resturant,Club,0.237,False
+Anna Head Hall - UC Berkeley,Berkeley,Private event venue,Private event venue,0.798,True
+W Hotel San Francisco,San Francisco,Other,Other,0.772,True
+Kappa Alpha Order - University of California - Berkeley,Berkeley,Private event venue,Private event venue,0.718,True
+Google - Crittenden Campus,Mountain View,Other,Other,0.654,True
+Phoenix Hotel,San Francisco,Other,Other,0.654,True
+Phoenix Hotel Pool,San Francisco,Other,Other,0.654,True
+Frank H. Ogawa Plaza,Oakland,Other,Other,0.643,True
+Regency Social Hall,San Francisco,Private event venue,Private event venue,0.636,True
+GARField Park,Mountain View,Other,Other,0.634,True
+St. James Park,San Jose,Other,Other,0.634,True
+Middle Harbor Shoreline Park,Oakland,Other,Other,0.634,True
+Sigma Chi - Santa Clara University,Santa Clara,Other,Other,0.607,True
+Books Inc. at Town & Country Palo Alto,Palo Alto,Other,Other,0.599,True
+Club Six,San Francisco,Club,Club,0.514,True
+Henry J. Kaiser Center for the Arts,Oakland,Other,Other,0.512,True
+San Jose Convention Center,San Jose,Other,Other,0.505,True
+Moscone Center,San Francisco,Other,Other,0.494,True
+Temple Nightclub,San Francisco,Club,Club,0.465,True
+Aura Nightclub,San Jose,Club,Club,0.465,True
+Verso Nightclub,San Francisco,Club,Club,0.465,True
+Paramount Theatre,Oakland,Theater,Theater,0.454,True
+Chi Psi - UC Berkeley,Berkeley,Private event venue,Private event venue,0.445,True
+California Academy of Sciences,San Francisco,Other,Other,0.437,True
+California College of the Arts,Oakland,Other,Other,0.433,True
+Amarantha House,Palo Alto,Other,Other,0.401,True
+Bar 510,Oakland,Bar/Resturant,Bar/Resturant,0.37,True
+Agenda Lounge,San Jose,Club,Club,0.359,True
+Red Devil Lounge,San Francisco,Club,Club,0.359,True
+16th Street Station,Oakland,Other,Other,0.356,True
+Discovery Meadow,San Jose,Other,Other,0.356,True
+Googleplex,Mountain View,Other,Other,0.356,True
+Commodore Cruises,San Francisco,Other,Other,0.356,True
+Expocruz,Santa Cruz,Other,Other,0.356,True
+Signia by Hilton,San Jose,Other,Other,0.356,True
+Neiman Marcus,Palo Alto,Other,Other,0.356,True
+Vaudeville,Mountain View,Other,Other,0.356,True
+BlueMoon,Santa Cruz,Other,Other,0.356,True
+Lake Merritt,Oakland,Other,Other,0.356,True
+Congregation Sherith Israel,San Francisco,Other,Other,0.356,True
+Waymo HQ,Mountain View,Other,Other,0.356,True
+Pier 70,San Francisco,Other,Other,0.356,True
+Midtown Surf Shop,Santa Cruz,Other,Other,0.356,True
+1-2-3-4 Go! Records,Oakland,Other,Other,0.356,True
+Cars Dawdyiak New,San Francisco,Other,Other,0.356,True
+The UC Theatre,Berkeley,Theater,Theater,0.352,True
+The Glass House,San Jose,Private event venue,Private event venue,0.338,True
+Oakland Arena,Oakland,Arena/Stadium,Arena/Stadium,0.337,True
+Phi Kappa Psi Fraternity House,Berkeley,Private event venue,Private event venue,0.329,True
+The Empire Room,San Francisco,Club,Club,0.304,True
+The Factory,San Francisco,Club,Club,0.258,True
+The Ritz,San Jose,Club,Club,0.258,True
+The End Up,San Francisco,Club,Club,0.258,True
+Rec Room,San Jose,Club,Club,0.237,True
