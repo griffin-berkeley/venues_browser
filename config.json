@@ -262,8 +262,7 @@
       "order": [
         "Open",
         "Closed"
-      ],
-      "description": "Checked Dec 2026 against news coverage, venue websites and listings. Open includes venues with no closure reports and assumed-open campus and civic sites; Closed includes renamed venues and ones with no current record. Each venue's evidence note has the detail."
+      ]
     },
     {
       "field": "website",
