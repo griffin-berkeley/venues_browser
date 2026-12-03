@@ -412,3 +412,14 @@ body:has(.dive-bar) .dock{bottom:146px}
 .facet-slider h3{cursor:default}
 .facet-slider h3 small{font:700 12px var(--mono)}
 .facet-slider .cap-slider{margin-top:10px}
+
+/* "what did the machine mistake for a club?" drop-down under the confusion matrix */
+.cm-mist{margin-top:22px;border-top:1px solid var(--line)}
+.cm-mist ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 28px}
+.cm-grp h4{margin:0 0 8px;font:900 14px/1.2 var(--display);font-stretch:125%;text-transform:uppercase}
+.cm-grp h4 small{display:block;font:12px var(--mono);text-transform:none;color:var(--ink-2);margin-top:3px}
+.cm-grp p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.cm-grp p>*{font:12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:4px 9px;background:var(--paper)}
+.cm-grp p button{cursor:pointer}
+.cm-grp p button:hover{background:var(--hot);color:#fff;border-color:transparent}
+.cm-note{display:block;font:400 10px/1.5 var(--pixel);text-transform:uppercase;color:var(--ink-2);margin-top:8px}

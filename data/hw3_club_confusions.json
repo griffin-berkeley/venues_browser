@@ -1,0 +1,166 @@
+{
+ "arena_stadium": {
+  "n": 6,
+  "names": [
+   "bill graham civic auditorium"
+  ]
+ },
+ "bar_restaurant": {
+  "n": 26,
+  "names": [
+   "eli's mile high club",
+   "virgil's sea room",
+   "fahrenheit restaurant and lounge",
+   "elbo room",
+   "the addition",
+   "the pagoda",
+   "marianne's",
+   "flour water",
+   "starry plough",
+   "duende",
+   "linden street brewery",
+   "myth",
+   "sugar factory",
+   "thirsty bear",
+   "camino brewing co",
+   "swirl",
+   "thee parkside",
+   "hemlock tavern"
+  ]
+ },
+ "club": {
+  "n": 47,
+  "names": [
+   "slide nightclub",
+   "aura nightclub",
+   "motif nightclub",
+   "milano nightclub",
+   "grand nightclub",
+   "verso nightclub",
+   "temple nightclub",
+   "dna lounge",
+   "red devil lounge",
+   "agenda lounge",
+   "era lounge",
+   "the blank club",
+   "the empire room",
+   "club x",
+   "starline social club",
+   "the rodeo club",
+   "the depot",
+   "the black door",
+   "the ritz",
+   "the battery",
+   "the midway",
+   "the grand",
+   "club six",
+   "rec room",
+   "the end up",
+   "underground sf",
+   "boom boom room",
+   "the rock steady",
+   "the public works",
+   "the factory",
+   "danzhaus",
+   "sf eagle",
+   "monarch",
+   "love propaganda",
+   "crybaby",
+   "lvl 44",
+   "103 harriet",
+   "audio",
+   "manor west",
+   "hawthorn",
+   "amnesia",
+   "slide",
+   "great northern",
+   "f8",
+   "beat box",
+   "1015 folsom"
+  ]
+ },
+ "concert_hall": {
+  "n": 6,
+  "names": [
+   "the fillmore",
+   "the regency ballroom",
+   "the broken spoke"
+  ]
+ },
+ "other": {
+  "n": 40,
+  "names": [
+   "the exploratorium",
+   "hyatt centric fisherman's wharf",
+   "sf spirit yacht",
+   "euclid manor",
+   "fort mason festival pavillion",
+   "congregation sherith israel",
+   "commodore cruises",
+   "crissy field",
+   "pier 70",
+   "pier 48",
+   "base6 gallery",
+   "1-2-3-4 go records",
+   "westin st francis",
+   "cars dawdyiak new",
+   "children's fairyland",
+   "middle harbor shoreline park"
+  ]
+ },
+ "private_event_venue": {
+  "n": 36,
+  "names": [
+   "the social club",
+   "the orange room",
+   "the guildhouse",
+   "the rotunda",
+   "the bridge yard",
+   "715 harrison",
+   "sigma alpha epsilon - cal beta chapter",
+   "studio 8",
+   "venue550",
+   "nimby warehouse makerspace",
+   "dunsuir-hellman mansion",
+   "spirithaus gallery",
+   "space 550",
+   "playback studios",
+   "330 ritch",
+   "starline ballroom",
+   "american steel studios"
+  ]
+ },
+ "small_room": {
+  "n": 23,
+  "names": [
+   "the verdi club",
+   "avery lounge",
+   "bimbo's 365 club",
+   "continental club",
+   "the independent",
+   "the chapel",
+   "the art boutiki",
+   "the new parish",
+   "the freight",
+   "ashkenaz",
+   "924 gilman",
+   "rickshaw stop",
+   "cornerstone",
+   "cafe stritch",
+   "riddim",
+   "cafe du nord"
+  ]
+ },
+ "theater": {
+  "n": 16,
+  "names": [
+   "the palace theater",
+   "the castro",
+   "the warfield",
+   "the masonic",
+   "zellerbach auditorium",
+   "woodminster amphitheater",
+   "fox theater"
+  ]
+ }
+}

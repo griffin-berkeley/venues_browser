@@ -537,6 +537,29 @@ async function renderPredictions() {
     $("#pred-cm").innerHTML = `<h3 class="pred-sub">${esc(P.cm_heading || "Category confusion on hand-labeled venues")}</h3>` + confusionFigure();
     watchGlow();
   }
+  // venues the HW3 model wrongly called "club", grouped by their hand label (same order as the matrix rows)
+  const CM = P.club_mistakes;
+  if (CM && $("#pred-cm")) {
+    let D = null;
+    try { D = await (await fetch(CM.data)).json(); } catch (e) { /* optional */ }
+    if (D) {
+      const key = l => l.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "");
+      const norm = v => v.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const byName = new Map(ITEMS.map((it, i) => [norm(it.venue), i]));
+      const groups = CFG.essay.confusion_matrix.labels.filter(l => key(l) !== "club" && D[key(l)] && D[key(l)].names.length)
+        .map(l => { const g = D[key(l)];
+          return `<li class="cm-grp"><h4>${esc(l)} <small>${g.names.length} of ${g.n} predicted club</small></h4><p>${g.names.map(nm => {
+            const i = byName.get(norm(nm)); return i == null ? `<span>${esc(nm)}</span>` : `<button type="button" data-i="${i}">${esc(ITEMS[i].venue)}</button>`;
+          }).join("")}</p></li>`; });
+      const total = groups.length ? Object.entries(D).filter(([k]) => k !== "club").reduce((a, [, g]) => a + g.names.length, 0) : 0;
+      const wrap = document.createElement("details");
+      wrap.className = "pdrop cm-mist";
+      wrap.innerHTML = `<summary><span>${esc(CM.heading)}</span><span class="pdrop-n">${total} venues</span></summary>
+        <ul>${groups.join("")}</ul><small class="cm-note">${esc(CM.note || "")}</small>`;
+      $("#pred-cm").appendChild(wrap);
+      wrap.querySelectorAll("button[data-i]").forEach(b => b.onclick = () => showDetail(+b.dataset.i));
+    }
+  }
   // every prediction, most confident first
   // every machine guess, most confident first, folded into a click-to-open drop-down
   const line = i => { const it = ITEMS[i];

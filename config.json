@@ -528,7 +528,12 @@
       "[Placeholder.] Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod."
     ],
     "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label.",
-    "cm_heading": "Category confusion on hand-labeled venues (HW3)"
+    "cm_heading": "Category confusion on hand-labeled venues (HW3)",
+    "club_mistakes": {
+      "heading": "what did the machine mistake for a club?",
+      "data": "data/hw3_club_confusions.json",
+      "note": "HW3 cross-validated predictions on the 200-venue hand-labeled sample, venue names as they appear in that sample."
+    }
   },
   "chats_saved_for_later": [
     {
