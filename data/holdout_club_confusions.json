@@ -1,0 +1,63 @@
+{
+ "arena_stadium": {
+  "n": 4,
+  "names": []
+ },
+ "bar_restaurant": {
+  "n": 10,
+  "names": [
+   "The Addition",
+   "The Pagoda",
+   "Elbo Room"
+  ]
+ },
+ "club": {
+  "n": 18,
+  "names": [
+   "Club Six",
+   "Temple Nightclub",
+   "Aura Nightclub",
+   "Verso Nightclub",
+   "Agenda Lounge",
+   "Red Devil Lounge",
+   "The Empire Room",
+   "The Factory",
+   "The Ritz",
+   "The End Up",
+   "Rec Room"
+  ]
+ },
+ "concert_hall": {
+  "n": 2,
+  "names": [
+   "The Broken Spoke"
+  ]
+ },
+ "other": {
+  "n": 33,
+  "names": []
+ },
+ "private_event_venue": {
+  "n": 15,
+  "names": [
+   "Continental Club",
+   "The Bridge Yard"
+  ]
+ },
+ "small_room": {
+  "n": 8,
+  "names": [
+   "The Verdi Club",
+   "Bimbo's 365 Club",
+   "The Depot"
+  ]
+ },
+ "theater": {
+  "n": 10,
+  "names": [
+   "The Castro",
+   "The Palace Theater",
+   "The Masonic"
+  ]
+ }
+}

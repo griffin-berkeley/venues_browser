@@ -521,12 +521,20 @@ async function renderPredictions() {
   const idx = ITEMS.map((it, i) => it.predicted_type ? i : -1).filter(i => i >= 0)
     .sort((a, b) => ITEMS[b].prediction_confidence - ITEMS[a].prediction_confidence);
   if (S) $("#pred-stats").dataset.n = 4;
-  if (S) $("#pred-stats").innerHTML = [
+  // held-out test (holdout_test.py): the model never saw these 100 hand-labeled venues while training
+  let H = null;
+  if (P.holdout) try { H = await (await fetch(P.holdout)).json(); } catch (e) { /* optional */ }
+  if (S) $("#pred-stats").innerHTML = (H ? [
+    [fmt(H.tested_on), `hand-labeled venues tested (trained on ${H.trained_on})`],
+    [pct(H.accuracy), "matched the hand label", true],
+    [pct(H.baseline.accuracy), `baseline: always "${H.baseline.label}"`],
+    [fmt(S.predicted), "machine labeled venues"],
+  ] : [
     [fmt(S.predicted), "machine labeled venues"],
     [pct(S.cv_accuracy), `model accuracy on labeled venues (${S.cv_folds}-fold)`, true],
     [pct(S.majority_baseline.accuracy), `baseline: always "${S.majority_baseline.label}"`],
     [pct(S.mean_confidence), "average confidence"],
-  ].map(([b, s, hot]) => `<div class="stat${hot ? " hot" : ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  ]).map(([b, s, hot]) => `<div class="stat${hot ? " hot" : ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
   // predicted type counts
   const cnt = new Map(); idx.forEach(i => cnt.set(ITEMS[i].predicted_type, (cnt.get(ITEMS[i].predicted_type) || 0) + 1));
   const rows = [...cnt.entries()].sort((a, b) => b[1] - a[1]), max = rows.length ? rows[0][1] : 1;

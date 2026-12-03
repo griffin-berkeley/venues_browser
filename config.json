@@ -405,7 +405,7 @@
       "total": 200
     },
     "confusion_matrix": {
-      "caption": "HW3 classifier · confusion matrix, row-normalized (true label → predicted label)",
+      "caption": "Held-out test: HW3 classifier trained on 168 hand-labeled venues, tested on 100 others · row-normalized (true label → predicted label)",
       "labels": [
         "Arena/Stadium",
         "Bar/Restaurant",
@@ -417,6 +417,89 @@
         "Theater"
       ],
       "rows": [
+        [
+          0.25,
+          0.0,
+          0.0,
+          0.0,
+          0.75,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.1,
+          0.3,
+          0.0,
+          0.6,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.61,
+          0.0,
+          0.39,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.97,
+          0.03,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.07,
+          0.13,
+          0.0,
+          0.4,
+          0.4,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.38,
+          0.0,
+          0.62,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.3,
+          0.0,
+          0.3,
+          0.2,
+          0.0,
+          0.2
+        ]
+      ],
+      "highlight_col": "Club",
+      "hw3_rows": [
         [
           0,
           0,
@@ -497,8 +580,7 @@
           0.06,
           0.38
         ]
-      ],
-      "highlight_col": "Club"
+      ]
     }
   },
   "predictions": {
@@ -512,12 +594,13 @@
       "[Placeholder.] Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod."
     ],
     "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label.",
-    "cm_heading": "Category confusion on hand-labeled venues (HW3)",
+    "cm_heading": "Category confusion on 100 held-out hand-labeled venues",
     "club_mistakes": {
       "heading": "what did the machine mistake for a club?",
-      "data": "data/hw3_club_confusions.json",
-      "note": "HW3 cross-validated predictions on the 200-venue hand-labeled sample, venue names as they appear in that sample."
-    }
+      "data": "data/holdout_club_confusions.json",
+      "note": "Held-out test: 100 hand-labeled venues the model had not seen, most confident first."
+    },
+    "holdout": "data/holdout_test_summary.json"
   },
   "chats_saved_for_later": [
     {
