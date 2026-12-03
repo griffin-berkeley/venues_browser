@@ -507,7 +507,7 @@
     "summary": "data/predicted_types_summary.json",
     "draft": true,
     "paragraphs": [
-      "Almost every other category is confused with the club. When the machine classifier predicted category membership, with the exception of arenas and stadiums, every other cateogry had at least 40% of it's members classified as a club. So what is the club? ",
+      "Almost every other category is confused with the club. When the machine classifier predicted category membership, with the exception of arenas and stadiums, every other category had at least 40% of its members classified as a club. So what is the club? ",
       "This reveals that nightclubs are a highly porous venue category, or at least the names don't have enough coherence to define the category clearly.",
       "[Placeholder.] Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod."
     ],
