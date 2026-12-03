@@ -365,10 +365,14 @@ function fitToHits() {
 
 // ---------- 03: sidebar facets ----------
 function renderFacets(base) {
-  $("#facets").innerHTML = "";
+  // rebuild every filter except the capacity slider, which must stay in the page so a drag isn't interrupted
+  const box = $("#facets"), keep = BCAP_NODE && BCAP_NODE.parentNode === box ? BCAP_NODE : null;
+  [...box.children].forEach(ch => { if (ch !== keep) ch.remove(); });
+  let afterSlider = false;
+  const place = node => { if (keep && !afterSlider) box.insertBefore(node, keep); else box.appendChild(node); };
   for (const f of CFG.facets) {
     if (f.sidebar === false) continue;
-    if (f.slider) { if (BCAP_NODE) $("#facets").appendChild(BCAP_NODE); continue; }
+    if (f.slider) { if (BCAP_NODE && !keep) box.appendChild(BCAP_NODE); afterSlider = true; continue; }
     const c = counts(base, f.field), selected = state.sel[f.field] || [];
     const all = new Set(); VALS.forEach(o => o[f.field].forEach(v => all.add(v)));
     const collapsed = state.open[f.field] === undefined ? !!f.collapsed : !state.open[f.field];
@@ -407,7 +411,7 @@ function renderFacets(base) {
       return ul;
     };
     div.appendChild(build("", 0));
-    $("#facets").appendChild(div);
+    place(div);
   }
 }
 
