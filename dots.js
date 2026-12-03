@@ -250,7 +250,7 @@
     if (!introH) return;
     const r = introH.getBoundingClientRect();
     if (r.bottom < -200 || r.top > innerHeight + 200) return;
-    const ph = s / 110, w = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
+    const ph = s / 150, w = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
     const fog = Math.min(1, 0.85 * w(ph + 0.7 * Math.sin(ph * 0.5) + 1.2) ** 1.3 + 0.15 * w(t * 0.0011) ** 2);
     introH.style.filter = `blur(${(fog * 9).toFixed(2)}px)`;
     introH.style.letterSpacing = `${(-0.035 + fog * 0.02).toFixed(3)}em`;

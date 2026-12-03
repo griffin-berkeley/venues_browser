@@ -54,7 +54,7 @@ h2{text-shadow:calc(-.03em - var(--trip)*.1em) 0 rgba(53,87,230,.55),calc(.03em 
 .note{font:400 16px/1.55 var(--body);max-width:640px;color:var(--ink-2);margin:-18px 0 36px}
 .note:empty{display:none}
 /* headings swim into focus when they scroll into view (dots.js adds the classes) */
-h2.focus-in{filter:blur(14px);opacity:.25;transform:scale(1.05);transform-origin:left center;transition:filter 1.1s cubic-bezier(.2,.7,.2,1),opacity 1.1s,transform 1.1s}
+h2.focus-in{filter:blur(14px);opacity:.25;transform:scale(1.05);transform-origin:left center;transition:filter 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.6s,transform 1.6s}
 h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 
 /* ---------- hero ---------- */
