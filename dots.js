@@ -15,7 +15,6 @@
   // ---------- 1. background field ----------
   const fc = document.getElementById("field"), fx = fc && fc.getContext("2d");
   const SCALE = 0.6;                  // render below screen resolution: the dots are soft anyway
-  const LEVELS = [0, 1.6, 3.6, 7];   // blur steps (render px), chosen by distance from the focal plane
   const N = 30, PTS = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) PTS.push({ u: i / (N - 1) * 2 - 1, v: j / (N - 1) * 2 - 1, px: null, py: null });
   let FW = 0, FH = 0;
@@ -25,23 +24,33 @@
     fc.width = FW; fc.height = FH;
     PTS.forEach(p => { p.px = p.py = null; });
   }
-  // one dot (or, when it moved since the last frame, a capsule from its old to its new position)
-  function capsule(path, x, y, ox, oy, r) {
-    const dx = (ox - x) * 4, dy = (oy - y) * 4, len = Math.hypot(dx, dy); // exaggerate motion into a streak
-    if (len < 0.8) { path.moveTo(x + r, y); path.arc(x, y, r, 0, 6.2832); return; }
-    const a = Math.atan2(dy, dx);
-    path.moveTo(x + Math.cos(a + 1.5708) * r, y + Math.sin(a + 1.5708) * r);
-    path.arc(x, y, r, a + 1.5708, a + 4.7124);
-    path.arc(x + dx, y + dy, r, a - 1.5708, a + 1.5708);
-    path.closePath();
+
+  // Smooth focus: instead of sorting dots into a few blur steps (which made them pop between levels),
+  // pre-draw one dot at many finely spaced blur strengths and give each dot the nearest one.
+  // Blur is measured relative to the dot's size, so near and far dots soften the same way.
+  const SPR_R = 12, LV = 32, KMAX = 1.1;   // sprite dot radius, number of blur steps, max blur (x radius)
+  let SPR = [], SPR_HALF = 0;
+  function buildSprites() {
+    const pad = Math.ceil(SPR_R * KMAX * 2.2) + 2, size = 2 * (SPR_R + pad);
+    SPR_HALF = size / 2;
+    SPR = Array.from({ length: LV }, (_, i) => {
+      const c = document.createElement("canvas"); c.width = c.height = size;
+      const x = c.getContext("2d"), k = KMAX * i / (LV - 1);
+      x.fillStyle = INK; if (k > 0) x.filter = `blur(${(k * SPR_R).toFixed(2)}px)`;
+      x.beginPath(); x.arc(size / 2, size / 2, SPR_R, 0, 6.2832); x.fill();
+      return c;
+    });
   }
+  buildSprites();
+
   function drawField(s, t) {
-    if (!fx) return;
+    if (!fx || !SPR.length) return;
     const yaw = s * 0.0011 + t * 0.00004, pitch = 1.0 + 0.28 * Math.sin(s * 0.0006), roll = 0.3 * Math.sin(s * 0.0004 + 1);
     const focus = 2.5 + 0.9 * Math.sin(s * 0.0013 + t * 0.00025);
     const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
     const F = Math.max(FW, FH) * 0.85, CAM = 2.6;
-    const paths = LEVELS.map(() => new Path2D());
+    fx.setTransform(1, 0, 0, 1, 0, 0);
+    fx.clearRect(0, 0, FW, FH);
     for (const p of PTS) {
       const x = p.u * 1.7, z = p.v * 1.7, y = 0.14 * Math.sin(p.u * 3 + s * 0.002) * Math.cos(p.v * 2.5 + t * 0.0003);
       const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw;   // yaw
@@ -50,17 +59,20 @@
       const d = z2 + CAM;
       if (d < 0.35) { p.px = p.py = null; continue; }
       const X = FW / 2 + x3 * F / d, Y = FH / 2 + y3 * F / d, r = 0.02 * F / d;
-      const k = Math.min(LEVELS.length - 1, Math.floor(Math.abs(d - focus) * 2.2));
-      capsule(paths[k], X, Y, p.px ?? X, p.py ?? Y, r);
+      // continuous blur level from distance to the (drifting) focal plane
+      const lv = Math.min(1, Math.abs(d - focus) * 0.8 / KMAX) * (LV - 1), l0 = Math.floor(lv), fr = lv - l0, l1 = Math.min(LV - 1, l0 + 1);
+      // motion streak: stretch the dot along its movement since the last frame (scroll is smoothed, so this stays gentle)
+      const dx = p.px == null ? 0 : (X - p.px) * 3, dy = p.py == null ? 0 : (Y - p.py) * 3, len = Math.min(r * 6, Math.hypot(dx, dy));
       p.px = X; p.py = Y;
+      const sc = r / SPR_R;
+      if (len > 0.5) {
+        const a = Math.atan2(dy, dx), ca = Math.cos(a), sa = Math.sin(a), st = 1 + len / (2 * SPR_HALF * sc);
+        fx.setTransform(ca * sc * st, sa * sc * st, -sa * sc, ca * sc, X - dx * Math.min(1, len / Math.hypot(dx, dy)) / 2, Y - dy * Math.min(1, len / Math.hypot(dx, dy)) / 2);
+      } else fx.setTransform(sc, 0, 0, sc, X, Y);
+      fx.drawImage(SPR[fr < 0.5 ? l0 : l1], -SPR_HALF, -SPR_HALF);   // 32 fine steps: the change per step is too small to see
     }
-    fx.clearRect(0, 0, FW, FH);
-    fx.fillStyle = INK;
-    paths.forEach((path, k) => { fx.filter = LEVELS[k] ? `blur(${LEVELS[k]}px)` : "none"; fx.fill(path); });
-    fx.filter = "none";
+    fx.setTransform(1, 0, 0, 1, 0, 0);
   }
-
-
 
   // ---------- 2. dot-matrix title ----------
   const tc = document.getElementById("title-dots"), tx = tc && tc.getContext("2d");
@@ -213,12 +225,15 @@
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readInk(); if (reduce) redrawStill(); });
   new MutationObserver(() => { readInk(); if (reduce) redrawStill(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (reduce) { redrawStill(); return; }
-  let t0 = null;
+  let t0 = null, tPrev = null, sm = scrollY;
   const frame = now => {
-    if (t0 == null) t0 = now;
-    const s = scrollY, t = now - t0;
-    drawField(s, t);
-    if (titleOn) drawTitle(s, t);
+    if (t0 == null) t0 = tPrev = now;
+    const s = scrollY, t = now - t0, dt = Math.min(64, now - tPrev); tPrev = now;
+    // ease toward the real scroll position (time-based, so it's the same at any frame rate)
+    sm += (s - sm) * (1 - Math.exp(-dt / 140));
+    if (Math.abs(s - sm) < 0.05) sm = s;
+    drawField(sm, t);
+    if (titleOn) drawTitle(sm, t);
     updateTrip(s, t);
     shapeRail(t, s);
     rollCards();
