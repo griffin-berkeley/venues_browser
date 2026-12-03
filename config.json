@@ -154,7 +154,7 @@
     ],
     [
       "place",
-      "Location"
+      "City"
     ],
     [
       "venue_type",
@@ -177,28 +177,12 @@
       "Still open?"
     ],
     [
-      "status_note",
-      "Status evidence"
-    ],
-    [
-      "status_source",
-      "Status source"
-    ],
-    [
-      "location_precision",
-      "Map position"
-    ],
-    [
       "address_source",
       "Address source"
     ],
     [
       "address_note",
       "Address note"
-    ],
-    [
-      "list_source",
-      "List source"
     ],
     [
       "shows_listed",

@@ -578,7 +578,8 @@ function showDetail(i) {
     let v = it[k]; if (v == null || v === "") return "";
     const fc = CFG.facets.find(f => f.field === k);
     let cell;
-    if (fc) { const vals = [...VALS[i][k]].filter(x => !fc.hierarchy || ![...VALS[i][k]].some(w => w.startsWith(x + fc.hierarchy)));
+    if (k === "capacity") cell = esc(fmt(v));   // the actual sell capacity, not its bucket
+    else if (fc) { const vals = [...VALS[i][k]].filter(x => !fc.hierarchy || ![...VALS[i][k]].some(w => w.startsWith(x + fc.hierarchy)));
       cell = vals.map(x => `<button class="chip" data-f="${esc(k)}" data-v="${esc(x)}">${esc(fc.bins ? `${x} (${fmt(v)})` : parts(fc, x).join(" › "))}</button>`).join(""); }
     else if (/^https?:\/\//.test(String(v))) cell = `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(String(v).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>`;
     else if (k === "text") cell = `<span class="excerpt">${esc(String(v).slice(0, 500))}${String(v).length > 500 ? "…" : ""}</span>`;
