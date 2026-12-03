@@ -295,7 +295,7 @@ async function initMap() {
   // density heatmap of the venues currently shown, under the dots; same dark blue -> green -> yellow ramp as the confusion matrix
   if (L.heatLayer) {
     MAP.createPane("heat").style.zIndex = 350;
-    HEAT = L.heatLayer([], { radius: 76, blur: 60, maxZoom: 12, max: 3.2, minOpacity: 0.18,
+    HEAT = L.heatLayer([], { radius: 76, blur: 60, maxZoom: 12, max: 3.2, minOpacity: 0.26,
       gradient: { 0.2: "#1c2b6b", 0.45: "#3557e6", 0.65: "#2a96a0", 0.82: "#2fbf8a", 1: "#fde725" } });
     // keep the glow on land: after each redraw, erase everything outside the county shapes
     const redraw = HEAT._redraw;

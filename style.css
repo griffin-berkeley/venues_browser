@@ -139,7 +139,7 @@ h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 .heat-toggle{display:flex;align-items:center;gap:4px;margin:6px 0 0;padding-top:5px;border-top:1px solid #000;cursor:pointer;white-space:nowrap}
 .heat-toggle input{margin:0 2px 0 0;accent-color:#3557e6}
 .map-hint .k.heat{width:34px;height:9px;border-radius:5px;background:linear-gradient(90deg,#1c2b6b,#3557e6,#2a96a0,#2fbf8a,#fde725)}
-.leaflet-heatmap-layer{opacity:.8}
+.leaflet-heatmap-layer{opacity:.9}
 .closed-toggle{border-top:0;margin-top:2px;padding-top:0}
 .map-hint .k.closed-k{width:12px;height:12px;border-radius:50%;background:#e4c9c9;border:2px solid #9a9a9a}
 .tdot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #000;margin-right:5px;vertical-align:-1px}
