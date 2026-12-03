@@ -131,15 +131,31 @@
                     [TSPR.ink, ghost * 0.7, -ghost * 0.15, 0.3 * fog], [TSPR.ink, 0, 0, 1]];
     for (const [set, dx, dy, a] of layers) {
       if (a < 0.02) continue;
-      const img = set[Math.min(TL - 1, lv + (set === TSPR.ink && dx === 0 ? 0 : 2))], h = T_HALF * sc;
+      const base = lv + (set === TSPR.ink && dx === 0 ? 0 : 2), h = T_HALF * sc;
       tx.globalAlpha = a;
       for (const [x, y] of DOTS) {
         const X = TW / 2 + (x - TW / 2) * breathe + dx, Y = TH / 2 + (y - TH / 2) * breathe + dy;
-        tx.drawImage(img, X - h, Y - h, 2 * h, 2 * h);
+        // mouse: dots near the cursor smear a little more (more when it moves fast) and the colour plates spread
+        let l = base, ox = 0;
+        if (TP.on) { const d2 = ((X - TP.x) ** 2 + (Y - TP.y) ** 2) / (TP.R * TP.R);
+          if (d2 < 4) { const g = Math.exp(-d2) * (0.35 + TP.energy); l += Math.round(g * 5); ox = g * 6 * Math.sign(dx); } }
+        tx.drawImage(set[Math.min(TL - 1, l)], X - h + ox, Y - h, 2 * h, 2 * h);
       }
     }
     tx.globalAlpha = 1;
   }
+  // pointer over the title (like the soundwave): position, and an "energy" that rises with speed and decays
+  const TP = { on: false, x: 0, y: 0, lx: null, lt: 0, energy: 0, R: 140 };
+  if (tc && !reduce) {
+    addEventListener("pointermove", e => {
+      const r = tc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
+      TP.on = x > -100 && y > -100 && x < r.width + 100 && y < r.height + 100;
+      if (TP.lx != null) TP.energy = Math.min(1, TP.energy + Math.hypot(x - TP.lx, y - TP.y) / Math.max(8, now - TP.lt) * 0.1);
+      TP.x = x; TP.y = y; TP.lx = x; TP.lt = now;
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { TP.on = false; TP.lx = null; });
+  }
+
   // title dot sprites: ink, blue and green, from sharp to very soft
   const T_R = 16, TL = 24, T_KMAX = 2.2, T_HALF = Math.ceil(16 * (1 + T_KMAX * 1.6)) + 2;
   let TSPR = { ink: [], blue: [], green: [] };
@@ -259,6 +275,7 @@
     sm += (s - sm) * (1 - Math.exp(-dt / 140));
     if (Math.abs(s - sm) < 0.05) sm = s;
     drawField(sm, t);
+    TP.energy *= 0.94;
     if (titleOn) drawTitle(sm, t);
     updateTrip(s, t);
     shapeRail(t, s);
