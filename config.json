@@ -279,7 +279,8 @@
         "Website refused the crawler",
         "Crawl failed (timeout/other)",
         "No website to crawl"
-      ]
+      ],
+      "sidebar": false
     },
     {
       "field": "location_precision",
@@ -291,7 +292,8 @@
         "Address (researched online)",
         "Address (unchecked match)",
         "City only"
-      ]
+      ],
+      "sidebar": false
     },
     {
       "field": "list_source",
@@ -301,12 +303,14 @@
         "Original collection",
         "Original collection + SF show list",
         "SF show list"
-      ]
+      ],
+      "sidebar": false
     },
     {
       "field": "predicted_type",
       "label": "Predicted type (machine labeled only)",
-      "collapsed": true
+      "collapsed": true,
+      "sidebar": false
     },
     {
       "field": "type_combined",
