@@ -590,7 +590,7 @@
     "draft": false,
     "paragraphs": [
       "Almost every other category is confused with the club. When the machine classifier predicted category membership, with the exception of arenas and stadiums, every other category had at least some of its members labeled as a club. So what is the club? ",
-      "This reveals that nightclubs are a highly porous venue category, or at least the names don't have enough coherence to define the category clearly.",
+      "This reveals that nightclubs are a highly porous venue category, or at least the names don't have enough coherence to define the category clearly such that the presence of the word club throws it off entirely.",
       "However, contextualizing this with the high prevalence of the \"other\" label - 40% of all venues and 33% of the classifier's predictions - perhaps indicates that music venues are not amenable to this sort of Aristotelian classification scheme of mutually exclusive labels "
     ],
     "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label.",
