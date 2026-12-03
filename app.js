@@ -241,6 +241,7 @@ function renderTypes(base) {
 //   2. CARTO raster tiles, which cover the vector layer whenever they load;
 //   3. venue dots, clustered when they overlap.
 const MAPC = { red: "#e4202a", ink: "#111", paper: "#fff" };
+let LAND = null;
 let CLUSTER, HEAT, SHOW_CLOSED = true;   // map key toggle: show closed venues (greyed out) or hide them
 // washed-out version of a colour: 70% of the way to light grey
 const greyed = hex => { const n = parseInt(hex.slice(1), 16), g = 0xc4, k = 0.7;
@@ -257,6 +258,7 @@ async function initMap() {
   MAP.createPane("base").style.zIndex = 150;
   try {
     const geo = await (await fetch(M.basemap)).json();
+    LAND = geo;   // county shapes (shoreline-clipped) also mask the heatmap to land
     L.geoJSON(geo, { pane: "base", interactive: false,
       style: { color: "#9a9890", weight: 1, fillColor: "#f4f2ec", fillOpacity: 1 } }).addTo(MAP);
     for (const [city, ll] of Object.entries(M.cityCoords))
@@ -293,6 +295,17 @@ async function initMap() {
     MAP.createPane("heat").style.zIndex = 350;
     HEAT = L.heatLayer([], { radius: 76, blur: 60, maxZoom: 12, max: 3.2, minOpacity: 0.18,
       gradient: { 0.2: "#1c2b6b", 0.45: "#3557e6", 0.65: "#2a96a0", 0.82: "#2fbf8a", 1: "#fde725" } });
+    // keep the glow on land: after each redraw, erase everything outside the county shapes
+    const redraw = HEAT._redraw;
+    HEAT._redraw = function () {
+      redraw.call(this);
+      if (!LAND || !this._canvas) return;
+      const ctx = this._canvas.getContext("2d"), path = new Path2D();
+      const ring = r => r.forEach(([lon, lat], k) => { const p = MAP.latLngToContainerPoint([lat, lon]); k ? path.lineTo(p.x, p.y) : path.moveTo(p.x, p.y); });
+      for (const f of LAND.features) { const g = f.geometry;
+        (g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []).forEach(poly => poly.forEach(ring)); }
+      ctx.save(); ctx.globalCompositeOperation = "destination-in"; ctx.fill(path, "evenodd"); ctx.restore();
+    };
     // the plugin always attaches its canvas to the overlay pane; we move it to our own pane (under the dots),
     // so it has to go back there before the plugin can detach it
     const showHeat = on => {
