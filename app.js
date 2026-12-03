@@ -13,8 +13,8 @@ const fmt = n => Number(n).toLocaleString();
 const idx = (arr, v) => { const k = arr.indexOf(v); return k < 0 ? 1e9 : k; };
 
 async function init() {
-  CFG = await (await fetch("config.json")).json();
-  ITEMS = await (await fetch(CFG.data)).json();
+  CFG = await (await fetch("config.json", { cache: "no-cache" })).json();   // always pick up edits
+  ITEMS = await (await fetch(CFG.data, { cache: "no-cache" })).json();
   VALS = ITEMS.map(it => {
     const o = {};
     for (const f of CFG.facets) {
