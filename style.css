@@ -17,10 +17,8 @@
   --trip:0;   /* 0..1, set by dots.js from scroll speed */
   --rail:0px;   /* the banner now runs across the top (see --bar) */
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#000; --paper-2:#1a1a1a; --ink:#fff; --ink-2:#9a9a9a; --line:#fff; --red:#fff; --red-ink:#000; --hl:#fff; --hl-ink:#000;
-}}
-:root[data-theme="dark"]{--paper:#000;--paper-2:#1a1a1a;--ink:#fff;--ink-2:#9a9a9a;--line:#fff;--red:#fff;--red-ink:#000;--hl:#fff;--hl-ink:#000}
+/* always the light look (white page, black dots), whatever the viewer's system theme */
+:root,:root[data-theme="dark"]{color-scheme:light}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
