@@ -241,7 +241,10 @@ function renderTypes(base) {
 //   2. CARTO raster tiles, which cover the vector layer whenever they load;
 //   3. venue dots, clustered when they overlap.
 const MAPC = { red: "#e4202a", ink: "#111", paper: "#fff" };
-let CLUSTER, HEAT;
+let CLUSTER, HEAT, SHOW_CLOSED = true;   // map key toggle: show closed venues (greyed out) or hide them
+// washed-out version of a colour: 70% of the way to light grey
+const greyed = hex => { const n = parseInt(hex.slice(1), 16), g = 0xc4, k = 0.7;
+  return "#" + [16, 8, 0].map(sh => Math.round(((n >> sh) & 255) * (1 - k) + g * k).toString(16).padStart(2, "0")).join(""); };
 const OPEN_REGIONS = new Set();   // map sidebar: which place regions are expanded
 let CITY_OPEN = false;            // map sidebar: whole City list folded away by default
 const typeColor = v => (CFG.map.typeColors || {})[v] || "#8c8c8c";
@@ -273,6 +276,7 @@ async function initMap() {
     const vals = [...all].sort((x, y) => (T.residual.includes(x) - T.residual.includes(y)) || n(y) - n(x));
     d.innerHTML = `<ul class="map-key">${vals.map(v => `<li><span class="k dot" style="background:${typeColor(v)}"></span>${esc(v)}</li>`).join("")}</ul>
       <label class="heat-toggle"><input type="checkbox" id="heat-on" checked> <span class="k heat"></span> venue density heatmap</label>
+      <label class="heat-toggle closed-toggle"><input type="checkbox" id="closed-on" checked> <span class="k dot closed-k"></span> closed venues (greyed out)</label>
       <p class="map-key-foot"><span class="k ring mach"></span> blue ring = machine labeled<br><span class="k ring"></span> dashed = city only (no address)</p>`;
     L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
     return d; };
@@ -297,6 +301,8 @@ async function initMap() {
     showHeat(true);
     const cb = document.getElementById("heat-on"); if (cb) cb.onchange = () => showHeat(cb.checked);
   }
+  { const cc = document.getElementById("closed-on"); if (cc) cc.onchange = () => { SHOW_CLOSED = cc.checked; render(); };
+  }
   ITEMS.forEach((it, i) => {
     let ll = it.lat != null ? [it.lat, it.lon] : (M.cityCoords[it.city] || null);
     if (!ll) return;
@@ -305,12 +311,14 @@ async function initMap() {
       const a = i * 2.399963, r = 0.004 + 0.0012 * Math.sqrt(i % 40);
       ll = [ll[0] + r * Math.sin(a), ll[1] + r * 1.25 * Math.cos(a)];
     }
-    const type = itemType(i), mach = !!it.machine_labeled;
-    const m = L.circleMarker(ll, { radius: mach ? 8 : 7, weight: mach ? 3 : 2, color: mach ? (M.machineBorder || "#3557e6") : MAPC.ink,
-      fillOpacity: approx ? 0.55 : 1, fillColor: typeColor(type), dashArray: approx ? "3 2" : null });
-    m.bindTooltip(`${esc(it.venue)} · ${esc(type)}${mach ? " (machine labeled)" : ""}${approx ? " · city only" : ""}`, { className: "vtip", direction: "top", offset: [0, -6] });
+    const type = itemType(i), mach = !!it.machine_labeled, closed = /^Closed/.test(it.status || "");
+    // closed venues keep their type colour but washed out toward grey, with a grey outline
+    const m = L.circleMarker(ll, { radius: mach ? 8 : 7, weight: mach ? 3 : 2,
+      color: closed ? "#9a9a9a" : mach ? (M.machineBorder || "#3557e6") : MAPC.ink,
+      fillOpacity: closed ? 0.7 : approx ? 0.55 : 1, fillColor: closed ? greyed(typeColor(type)) : typeColor(type), dashArray: approx ? "3 2" : null });
+    m.bindTooltip(`${esc(it.venue)} · ${esc(type)}${mach ? " (machine labeled)" : ""}${closed ? " · closed" : ""}${approx ? " · city only" : ""}`, { className: "vtip", direction: "top", offset: [0, -6] });
     m.on("click", () => showDetail(i));
-    MARKERS[i] = { m, approx };
+    MARKERS[i] = { m, approx, closed };
   });
   MAP.fitBounds(M.bounds); // opening view; a lone outlier (Petaluma) shouldn't zoom everything out
   render();
@@ -319,7 +327,7 @@ function renderMap(base) {
   if (CLUSTER) {
     const hitSet = new Set(base.filter(i => matches(i)));
     CLUSTER.clearLayers();
-    const show = MARKERS.filter((mk, i) => mk && hitSet.has(i)).map(mk => mk.m);
+    const show = MARKERS.filter((mk, i) => mk && hitSet.has(i) && (SHOW_CLOSED || !mk.closed)).map(mk => mk.m);
     CLUSTER.addLayers ? CLUSTER.addLayers(show) : show.forEach(m => CLUSTER.addLayer(m));
     if (HEAT) HEAT.setLatLngs(show.map(m => m.getLatLng()));   // heat follows the active filters
   }
