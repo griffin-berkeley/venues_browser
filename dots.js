@@ -180,24 +180,26 @@
     if (q !== tripShown) { tripShown = q; document.documentElement.style.setProperty("--trip", q); }
   }
 
-  // ---------- 6. cards on a rotating drum ----------
-  // Each small card sits on the surface of an invisible drum whose axis is behind the page. A card is flat
-  // when it is mid-screen, tilts back (bottom edge away) below the middle and rolls away (top edge back) above it.
-  // Angle grows with distance from the middle, capped so text stays readable.
-  const ROLL_SEL = ".tcard, .resid, .stats .stat, .results > li, .plist ol li";
-  const docTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
-  function rollCards(s) {
-    const mid = innerHeight / 2, MAX = innerWidth < 600 ? 22 : 35, R = innerWidth < 600 ? 220 : 320;
+  // ---------- 6. section panels on a rotating drum ----------
+  // Each white section panel rides the surface of an invisible drum. While a panel covers the middle of the
+  // screen it is flat (so it reads normally); as it comes up from below it tilts back hinged on its top edge,
+  // and as it leaves over the top it tips back hinged on its bottom edge. Capped at a subtle angle.
+  const ROLL_SEL = ".band > .wrap, .hero > .panel";
+  function rollCards() {
+    const mid = innerHeight / 2, MAX = innerWidth < 600 ? 22 : 35;
     document.querySelectorAll(ROLL_SEL).forEach(el => {
-      if (!el.offsetParent) return;                       // hidden (e.g. a closed drop-down)
-      const cy = docTop(el) - s + el.offsetHeight / 2;    // untransformed position, so the tilt can't feed back
-      if (cy < -innerHeight || cy > innerHeight * 2) return;
-      const d = Math.max(-1, Math.min(1, (cy - mid) / mid));
-      const a = -d * MAX;
-      // tilt in place and sink back by the drum's curvature, so cards keep their spot in the grid
-      const sink = R * (1 - Math.cos(a * Math.PI / 180));
-      el.style.transform = `perspective(1400px) translateZ(${(-sink).toFixed(1)}px) rotateX(${a.toFixed(2)}deg)`;
-      el.style.opacity = (1 - 0.3 * d * d).toFixed(3);
+      const top = el.offsetTop + (el.offsetParent ? el.offsetParent.getBoundingClientRect().top : 0);   // untransformed
+      const bottom = top + el.offsetHeight;
+      let d = 0, origin = "50% 0%";
+      if (top > mid) d = Math.min(1, (top - mid) / mid);                                   // still coming up
+      else if (bottom < mid) { d = Math.max(-1, (bottom - mid) / mid); origin = "50% 100%"; }   // rolling away
+      if (Math.abs(d) < 0.001) { el.style.transform = ""; return; }     // flat while reading
+      // the viewer's eye sits at the middle of the screen: put the section's perspective point there
+      const host = el.parentElement, ht = host.getBoundingClientRect().top;
+      host.style.perspective = "1600px";
+      host.style.perspectiveOrigin = `50% ${(mid - ht).toFixed(0)}px`;
+      el.style.transformOrigin = origin;
+      el.style.transform = `rotateX(${(-d * MAX).toFixed(2)}deg)`;
     });
   }
 
@@ -219,7 +221,7 @@
     if (titleOn) drawTitle(s, t);
     updateTrip(s, t);
     shapeRail(t, s);
-    rollCards(s);
+    rollCards();
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
