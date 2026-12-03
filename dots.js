@@ -30,16 +30,24 @@
   // Blur is measured relative to the dot's size, so near and far dots soften the same way.
   const SPR_R = 12, LV = 32, KMAX = 1.1;   // sprite dot radius, number of blur steps, max blur (x radius)
   let SPR = [], SPR_HALF = 0;
+  // A blurred dot drawn with a radial gradient (works in every browser; canvas `filter: blur()` doesn't
+  // run in Safari, which is why the title showed hard coloured dots there). k = blur as a share of radius.
+  function softDot(col, R, k, size) {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const x = c.getContext("2d"), m = size / 2;
+    if (k < 0.02) { x.fillStyle = col; x.beginPath(); x.arc(m, m, R, 0, 6.2832); x.fill(); return c; }
+    const inner = Math.max(0, R * (1 - k)), outer = R * (1 + k * 1.6);
+    const g = x.createRadialGradient(m, m, inner, m, m, outer);
+    // a blurred disc keeps roughly its ink: centre fades as the edge spreads
+    const peak = Math.min(1, 1 / (1 + 0.9 * k * k));
+    g.addColorStop(0, col); g.addColorStop(0.5, col); g.addColorStop(1, "rgba(0,0,0,0)");
+    x.globalAlpha = peak; x.fillStyle = g; x.beginPath(); x.arc(m, m, outer, 0, 6.2832); x.fill();
+    return c;
+  }
   function buildSprites() {
-    const pad = Math.ceil(SPR_R * KMAX * 2.2) + 2, size = 2 * (SPR_R + pad);
+    const pad = Math.ceil(SPR_R * KMAX * 1.8) + 2, size = 2 * (SPR_R + pad);
     SPR_HALF = size / 2;
-    SPR = Array.from({ length: LV }, (_, i) => {
-      const c = document.createElement("canvas"); c.width = c.height = size;
-      const x = c.getContext("2d"), k = KMAX * i / (LV - 1);
-      x.fillStyle = INK; if (k > 0) x.filter = `blur(${(k * SPR_R).toFixed(2)}px)`;
-      x.beginPath(); x.arc(size / 2, size / 2, SPR_R, 0, 6.2832); x.fill();
-      return c;
-    });
+    SPR = Array.from({ length: LV }, (_, i) => softDot(INK, SPR_R, KMAX * i / (LV - 1), size));
   }
   buildSprites();
 
@@ -112,26 +120,34 @@
     const ph = s / 150, wave = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
     // power 1.4 (was 2) lets the blur build up sooner after you start scrolling; still sharp at the very top
     const fog = reduce ? 0 : Math.min(1, 0.88 * wave(ph + 0.9 * Math.sin(ph * 0.43)) ** 1.4 + 0.14 * wave(t * 0.0009) ** 2);
-    const blur = fog * 13, ghost = fog * 28, swell = 1 + fog * 0.5, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
-    const r = STEP * 0.44 * swell, path = new Path2D();
-    for (const [x, y] of DOTS) {
-      const X = TW / 2 + (x - TW / 2) * breathe, Y = TH / 2 + (y - TH / 2) * breathe;
-      path.moveTo(X + r, Y); path.arc(X, Y, r, 0, 6.2832);
-    }
+    const ghost = fog * 22, swell = 1 + fog * 0.35, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
+    const r = STEP * 0.44 * swell;
     tx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
     tx.clearRect(0, 0, TW, TH);
-    tx.fillStyle = INK;
-    // misprinted colour plates: blue and green copies, slightly off-register, pulling apart as it blurs
-    const off = 2.5 + ghost;
-    for (const [col, dx, dy] of [["#3557e6", -off, off * 0.2], ["#2fbf8a", off, -off * 0.25]]) {
-      tx.save(); tx.globalAlpha = 0.55 + 0.25 * fog; tx.fillStyle = col;
-      tx.filter = `blur(${(blur * 1.3).toFixed(1)}px)`; tx.translate(dx, dy); tx.fill(path); tx.restore();
+    const lv = Math.min(TL - 1, Math.round(fog * (TL - 1))), sc = r / T_R;
+    // soft ink copies first (the "double vision" ghosts), faint blue/green misprint, then the main ink dots
+    const off = 1.5 + ghost;
+    const layers = [[TSPR.blue, -off, off * 0.2, 0.35 * fog + 0.12], [TSPR.green, off, -off * 0.25, 0.35 * fog + 0.12],
+                    [TSPR.ink, ghost * 0.7, -ghost * 0.15, 0.4 * fog], [TSPR.ink, 0, 0, 1]];
+    for (const [set, dx, dy, a] of layers) {
+      if (a < 0.02) continue;
+      const img = set[Math.min(TL - 1, lv + (set === TSPR.ink && dx === 0 ? 0 : 3))], h = T_HALF * sc;
+      tx.globalAlpha = a;
+      for (const [x, y] of DOTS) {
+        const X = TW / 2 + (x - TW / 2) * breathe + dx, Y = TH / 2 + (y - TH / 2) * breathe + dy;
+        tx.drawImage(img, X - h, Y - h, 2 * h, 2 * h);
+      }
     }
-    tx.fillStyle = INK;
-    tx.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : "none";
-    tx.fill(path);
-    tx.filter = "none";
+    tx.globalAlpha = 1;
   }
+  // title dot sprites: ink, blue and green, from sharp to very soft
+  const T_R = 16, TL = 24, T_KMAX = 2.2, T_HALF = Math.ceil(16 * (1 + T_KMAX * 1.6)) + 2;
+  let TSPR = { ink: [], blue: [], green: [] };
+  function buildTitleSprites() {
+    for (const [k, col] of [["ink", INK], ["blue", "#3557e6"], ["green", "#2fbf8a"]])
+      TSPR[k] = Array.from({ length: TL }, (_, i) => softDot(col, T_R, T_KMAX * i / (TL - 1), 2 * T_HALF));
+  }
+  buildTitleSprites();
   if (tc) new IntersectionObserver(([e]) => { titleOn = e.isIntersecting; }).observe(tc);
 
   // ---------- 3. headings focus in ----------
