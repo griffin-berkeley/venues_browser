@@ -168,8 +168,9 @@
   // ---------- 3. headings focus in ----------
   const heads = document.querySelectorAll(".band h2");
   if (!reduce) {
-    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), { rootMargin: "-12% 0px -12% 0px" });
-    heads.forEach(h => { h.classList.add("focus-in"); io.observe(h); });
+    const inIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), { rootMargin: "-12% 0px -12% 0px" });
+    const outIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.classList.remove("in"); }), { threshold: 0 });
+    heads.forEach(h => { h.classList.add("focus-in"); inIO.observe(h); outIO.observe(h); });
   }
 
   // ---------- 4. side rail: highlight the section in view ----------
@@ -216,8 +217,8 @@
     const v = Math.abs(s - lastS) / Math.max(8, t - lastT);   // px per ms
     lastS = s; lastT = t;
     trip += (Math.min(1, v / 2.5) - trip) * (v / 2.5 > trip ? 0.25 : 0.04);
-    const q = Math.round(trip * 50) / 50;
-    if (q !== tripShown) { tripShown = q; document.documentElement.style.setProperty("--trip", q); }
+    const q = Math.round(trip * 10) / 10;
+    if (Math.abs(q - tripShown) >= 0.1 || (q === 0 && tripShown !== 0)) { tripShown = q; heads.forEach(h => h.style.setProperty("--trip", q)); }
   }
 
   // ---------- 6. section panels on a rotating drum ----------
@@ -227,33 +228,42 @@
   const ROLL_SEL = ".band > .wrap, .hero > .panel";
   function rollCards() {
     const mid = innerHeight / 2, MAX = innerWidth < 600 ? 22 : 35;
-    document.querySelectorAll(ROLL_SEL).forEach(el => {
-      const top = el.offsetTop + (el.offsetParent ? el.offsetParent.getBoundingClientRect().top : 0);   // untransformed
-      const bottom = top + el.offsetHeight;
-      let d = 0, origin = "50% 0%";
-      if (top > mid) d = Math.min(1, (top - mid) / mid);                                   // still coming up
-      else if (bottom < mid) { d = Math.max(-1, (bottom - mid) / mid); origin = "50% 100%"; }   // rolling away
-      if (Math.abs(d) < 0.001) { el.style.transform = ""; return; }     // flat while reading
-      // the viewer's eye sits at the middle of the screen: put the section's perspective point there
+    const els = [...document.querySelectorAll(ROLL_SEL)];
+    const m = els.map(el => {   // read phase
       const host = el.parentElement, ht = host.getBoundingClientRect().top;
-      host.style.perspective = "1600px";
-      host.style.perspectiveOrigin = `50% ${(mid - ht).toFixed(0)}px`;
-      el.style.transformOrigin = origin;
-      el.style.transform = `rotateX(${(-d * MAX).toFixed(2)}deg)`;
+      const top = ht + el.offsetTop - (el.offsetParent === host ? 0 : host.offsetTop), bottom = top + el.offsetHeight;
+      return { el, host, ht, top, bottom };
     });
+    for (const { el, host, ht, top, bottom } of m) {   // write phase
+      let d = 0, origin = "50% 0%";
+      if (top > mid) d = Math.min(1, (top - mid) / mid);                                         // still coming up
+      else if (bottom < mid) { d = Math.max(-1, (bottom - mid) / mid); origin = "50% 100%"; }   // rolling away
+      const tf = Math.abs(d) < 0.001 ? "" : `rotateX(${(-d * MAX).toFixed(2)}deg)`;
+      if (el._tf === tf) continue;
+      el._tf = tf;
+      if (tf) {
+        host.style.perspective = "1600px";
+        host.style.perspectiveOrigin = `50% ${(mid - ht).toFixed(0)}px`;
+        el.style.transformOrigin = origin;
+      }
+      el.style.transform = tf;
+    }
   }
+
 
   // ---------- 7. intro heading drifts in and out of focus ----------
   // "you wanna go out?" pulses between sharp and blurred as you scroll past it (same idea as the dot title).
   const introH = document.getElementById("intro-heading");
+  const IF = { v: 0, shown: -1 };
   function focusIntro(s, t) {
     if (!introH) return;
     const r = introH.getBoundingClientRect();
     if (r.bottom < -200 || r.top > innerHeight + 200) return;
     const ph = s / 150, w = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
     const fog = Math.min(1, 0.85 * w(ph + 0.7 * Math.sin(ph * 0.5) + 1.2) ** 1.3 + 0.15 * w(t * 0.0011) ** 2);
-    introH.style.filter = `blur(${(fog * 9).toFixed(2)}px)`;
-    introH.style.letterSpacing = `${(-0.035 + fog * 0.02).toFixed(3)}em`;
+    IF.v += (fog - IF.v) * 0.1;
+    const b = Math.round(IF.v * 9 * 10) / 10;
+    if (b !== IF.shown) { IF.shown = b; introH.style.filter = b > 0.05 ? `blur(${b}px)` : "none"; }
   }
 
   // ---------- run ----------

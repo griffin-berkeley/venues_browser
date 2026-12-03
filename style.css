@@ -54,7 +54,7 @@ h2{text-shadow:calc(-.03em - var(--trip)*.1em) 0 rgba(53,87,230,.55),calc(.03em 
 .note{font:400 16px/1.55 var(--body);max-width:640px;color:var(--ink-2);margin:-18px 0 36px}
 .note:empty{display:none}
 /* headings swim into focus when they scroll into view (dots.js adds the classes) */
-h2.focus-in{filter:blur(14px);opacity:.25;transform:scale(1.05);transform-origin:left center;transition:filter 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.6s,transform 1.6s}
+h2.focus-in{will-change:filter,transform,opacity;backface-visibility:hidden;filter:blur(14px);opacity:.25;transform:scale(1.05);transform-origin:left center;transition:filter 1.6s cubic-bezier(.2,.7,.2,1),opacity 1.6s,transform 1.6s}
 h2.focus-in.in{filter:blur(.6px);opacity:1;transform:none}
 
 /* ---------- hero ---------- */
@@ -423,3 +423,6 @@ body:has(.dive-bar) .dock{bottom:146px}
 .cm-grp p button{cursor:pointer}
 .cm-grp p button:hover{background:var(--hot);color:#fff;border-color:transparent}
 .cm-note{display:block;font:400 10px/1.5 var(--pixel);text-transform:uppercase;color:var(--ink-2);margin-top:8px}
+
+#intro-heading{will-change:filter}
+.band>.wrap,.hero>.panel{will-change:transform}
