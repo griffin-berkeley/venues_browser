@@ -120,32 +120,31 @@
     const ph = s / 150, wave = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
     // power 1.4 (was 2) lets the blur build up sooner after you start scrolling; still sharp at the very top
     const fog = reduce ? 0 : Math.min(1, 0.88 * wave(ph + 0.9 * Math.sin(ph * 0.43)) ** 1.4 + 0.14 * wave(t * 0.0009) ** 2);
-    const ghost = fog * 22, swell = 1 + fog * 0.35, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
+    TF.v += (fog - TF.v) * 0.12;   // eased blur amount: glides instead of stepping
+    const swell = 1 + TF.v * 0.35, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
     const r = STEP * 0.44 * swell;
     tx.setTransform(tdpr, 0, 0, tdpr, 0, 0);
     tx.clearRect(0, 0, TW, TH);
-    const lv = Math.min(TL - 1, Math.round(fog * 0.38 * (TL - 1))), sc = r / T_R;   // softest ~40%: dots stay readable as dots
-    // soft ink copies first (the "double vision" ghosts), faint blue/green misprint, then the main ink dots
-    const off = 1.5 + ghost;
-    const layers = [[TSPR.blue, -off, off * 0.2, 0.3 * fog + 0.3], [TSPR.green, off, -off * 0.25, 0.3 * fog + 0.3],
-                    [TSPR.ink, ghost * 0.7, -ghost * 0.15, 0.3 * fog], [TSPR.ink, 0, 0, 1]];
-    for (const [set, dx, dy, a] of layers) {
-      if (a < 0.02) continue;
-      const base = lv + (set === TSPR.ink && dx === 0 ? 0 : 2), h = T_HALF * sc;
+    const f = TF.v, lv = f * 0.38 * (TL - 1), sc = r / T_R, h = T_HALF * sc;   // softest ~40%: dots stay readable
+    // two clean layers: a faint blue/green misprint underneath, then the ink dots (no extra ghost copy)
+    const off = 1.5 + f * 18;
+    const layers = [[TSPR.blue, -off, off * 0.2, 0.22 * f + 0.22, 3], [TSPR.green, off, -off * 0.25, 0.22 * f + 0.22, 3], [TSPR.ink, 0, 0, 1, 0]];
+    const lens = TP.lens;   // eased mouse influence, 0..1
+    for (const [set, dx, dy, a, extra] of layers) {
       tx.globalAlpha = a;
       for (const [x, y] of DOTS) {
         const X = TW / 2 + (x - TW / 2) * breathe + dx, Y = TH / 2 + (y - TH / 2) * breathe + dy;
-        // mouse: dots near the cursor smear a little more (more when it moves fast) and the colour plates spread
-        let l = base, ox = 0;
-        if (TP.on) { const d2 = ((X - TP.x) ** 2 + (Y - TP.y) ** 2) / (TP.R * TP.R);
-          if (d2 < 4) { const g = Math.exp(-d2) * (0.35 + TP.energy); l += Math.round(g * 5); ox = g * 6 * Math.sign(dx); } }
-        tx.drawImage(set[Math.min(TL - 1, l)], X - h + ox, Y - h, 2 * h, 2 * h);
+        // mouse: a soft patch of extra blur that follows the (eased) cursor
+        let l = lv + extra;
+        if (lens > 0.01) { const d2 = ((X - TP.sx) ** 2 + (Y - TP.sy) ** 2) / (TP.R * TP.R); if (d2 < 5) l += Math.exp(-d2) * lens * 9; }
+        tx.drawImage(set[Math.min(TL - 1, Math.round(l))], X - h, Y - h, 2 * h, 2 * h);
       }
     }
     tx.globalAlpha = 1;
   }
   // pointer over the title (like the soundwave): position, and an "energy" that rises with speed and decays
-  const TP = { on: false, x: 0, y: 0, lx: null, lt: 0, energy: 0, R: 140 };
+  const TP = { on: false, x: 0, y: 0, sx: 0, sy: 0, lx: null, lt: 0, energy: 0, lens: 0, R: 140 };
+  const TF = { v: 0 };
   if (tc && !reduce) {
     addEventListener("pointermove", e => {
       const r = tc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
@@ -157,7 +156,7 @@
   }
 
   // title dot sprites: ink, blue and green, from sharp to very soft
-  const T_R = 16, TL = 24, T_KMAX = 2.2, T_HALF = Math.ceil(16 * (1 + T_KMAX * 1.6)) + 2;
+  const T_R = 16, TL = 64, T_KMAX = 2.2, T_HALF = Math.ceil(16 * (1 + T_KMAX * 1.6)) + 2;
   let TSPR = { ink: [], blue: [], green: [] };
   function buildTitleSprites() {
     for (const [k, col] of [["ink", INK], ["blue", "#3557e6"], ["green", "#2fbf8a"]])
@@ -275,7 +274,10 @@
     sm += (s - sm) * (1 - Math.exp(-dt / 140));
     if (Math.abs(s - sm) < 0.05) sm = s;
     drawField(sm, t);
-    TP.energy *= 0.94;
+    TP.energy *= 0.95;
+    // the cursor's blur patch eases in, out and along, so it never jumps
+    TP.lens += ((TP.on ? 0.35 + TP.energy : 0) - TP.lens) * 0.08;
+    TP.sx += (TP.x - TP.sx) * 0.18; TP.sy += (TP.y - TP.sy) * 0.18;
     if (titleOn) drawTitle(sm, t);
     updateTrip(s, t);
     shapeRail(t, s);
