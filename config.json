@@ -38,7 +38,7 @@
   },
   "typeCards": {
     "field": "type_combined",
-    "heading": "What kind of room is it?",
+    "heading": "What's the venue like?",
     "note": "",
     "residual": [
       "Other",
@@ -48,7 +48,7 @@
     "handField": "venue_type"
   },
   "map": {
-    "heading": "Where the shows are",
+    "heading": "where's the show?",
     "note": "Click a dot for details, a numbered square to zoom in, or a place on the right to filter.",
     "center": [
       37.6,
@@ -503,12 +503,12 @@
   },
   "predictions": {
     "kicker": "Machine labeled venues",
-    "heading": "what would the classifier call them?",
+    "heading": "what even is a club?",
     "summary": "data/predicted_types_summary.json",
     "draft": true,
     "paragraphs": [
-      "[Placeholder: replace with your analysis.] Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.",
-      "[Placeholder.] Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Maecenas faucibus mollis interdum, nullam quis risus eget urna mollis ornare vel eu leo.",
+      "Almost every other category is confused with the club. When the machine classifier predicted category membership, with the exception of arenas and stadiums, every other cateogry had at least 40% of it's members classified as a club. So what is the club? ",
+      "This reveals that nightclubs are a highly porous venue category, or at least the names don't have enough coherence to define the category clearly.",
       "[Placeholder.] Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod."
     ],
     "caption": "HW3 classifier (venue name only, binary unigrams, logistic regression C=1.0) trained on every hand-labeled venue, applied to the venues without a hand label.",
