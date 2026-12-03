@@ -263,9 +263,10 @@ async function initMap() {
       L.marker(ll, { pane: "base", interactive: false,
         icon: L.divIcon({ className: "city-label", html: esc(city), iconSize: null }) }).addTo(MAP);
   } catch (e) { /* tiles alone are fine */ }
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19, subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · county outlines: US Census',
+  // OpenStreetMap's own tiles: free, no API key (CARTO's now asks for one); greyed out by CSS
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · county outlines: US Census',
   }).addTo(MAP);
   MAP.on("click", () => MAP.scrollWheelZoom.enable()); // opt in, so scrolling the page never gets trapped
   MAP.on("mouseout", () => MAP.scrollWheelZoom.disable());
