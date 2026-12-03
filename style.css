@@ -409,3 +409,6 @@ body:has(.dive-bar) .dock{bottom:146px}
 .squig{display:none}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+.facet-slider h3{cursor:default}
+.facet-slider h3 small{font:700 12px var(--mono)}
+.facet-slider .cap-slider{margin-top:10px}

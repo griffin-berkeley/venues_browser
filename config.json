@@ -253,7 +253,8 @@
           "label": "5,000+",
           "min": 5000
         }
-      ]
+      ],
+      "slider": true
     },
     {
       "field": "status",
