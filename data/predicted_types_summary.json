@@ -1,12 +1,12 @@
 {
  "model": "HW3 setup: venue name only, binary unigrams (min_df=2), logistic regression C=1.0",
- "trained_on": 270,
+ "trained_on": 269,
  "predicted": 57,
- "cv_accuracy": 0.511,
+ "cv_accuracy": 0.498,
  "cv_folds": 5,
  "majority_baseline": {
   "label": "Other",
-  "accuracy": 0.33
+  "accuracy": 0.331
  },
  "predicted_counts": {
   "Other": 42,

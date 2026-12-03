@@ -146,6 +146,10 @@ for i, r in df.iterrows():
         it["machine_labeled"] = True
         it["prediction_note"] = f'{float(pr["confidence"]):.0%} confident; runner-up {pr["runner_up"]} ({float(pr["runner_up_p"]):.0%})'
     it.setdefault("type_combined", it["venue_type"])
+    # two outcomes only: open (incl. no closure reports, assumed-open campus/civic sites) or closed
+    # (incl. renamed and no-current-record venues); the evidence note keeps the detail
+    it["status"] = {"No closure reports": "Open", "Open (assumed)": "Open", "Closed (assumed)": "Closed",
+                    "Renamed / now another venue": "Closed"}.get(it["status"], it["status"])
     if text.get(r["Venue"].lower()):
         it["text"] = text[r["Venue"].lower()]
     if crawl:
