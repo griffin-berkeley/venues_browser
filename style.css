@@ -409,3 +409,8 @@ body:has(.dive-bar) .dock{bottom:146px}
 .squig{display:none}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+
+/* rolling cards (dots.js): each card carries its own full border and sits apart from its neighbours,
+   so tilting one never leaves a gap in a shared grid line */
+.type-grid,.results,.stats{border:0;gap:10px}
+.tcard,.vcard,.stat{border:1px solid var(--line)}

@@ -180,6 +180,27 @@
     if (q !== tripShown) { tripShown = q; document.documentElement.style.setProperty("--trip", q); }
   }
 
+  // ---------- 6. cards on a rotating drum ----------
+  // Each small card sits on the surface of an invisible drum whose axis is behind the page. A card is flat
+  // when it is mid-screen, tilts back (bottom edge away) below the middle and rolls away (top edge back) above it.
+  // Angle grows with distance from the middle, capped so text stays readable.
+  const ROLL_SEL = ".tcard, .resid, .stats .stat, .results > li, .plist ol li";
+  const docTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  function rollCards(s) {
+    const mid = innerHeight / 2, MAX = innerWidth < 600 ? 22 : 35, R = innerWidth < 600 ? 220 : 320;
+    document.querySelectorAll(ROLL_SEL).forEach(el => {
+      if (!el.offsetParent) return;                       // hidden (e.g. a closed drop-down)
+      const cy = docTop(el) - s + el.offsetHeight / 2;    // untransformed position, so the tilt can't feed back
+      if (cy < -innerHeight || cy > innerHeight * 2) return;
+      const d = Math.max(-1, Math.min(1, (cy - mid) / mid));
+      const a = -d * MAX;
+      // tilt in place and sink back by the drum's curvature, so cards keep their spot in the grid
+      const sink = R * (1 - Math.cos(a * Math.PI / 180));
+      el.style.transform = `perspective(1400px) translateZ(${(-sink).toFixed(1)}px) rotateX(${a.toFixed(2)}deg)`;
+      el.style.opacity = (1 - 0.3 * d * d).toFixed(3);
+    });
+  }
+
   // ---------- run ----------
   const redrawStill = () => { drawField(0, 0); drawTitle(0, 0); shapeRail(0, 0); };
   sizeField();
@@ -198,6 +219,7 @@
     if (titleOn) drawTitle(s, t);
     updateTrip(s, t);
     shapeRail(t, s);
+    rollCards(s);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
