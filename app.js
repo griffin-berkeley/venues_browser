@@ -183,6 +183,7 @@ function renderStatic() {
   $("#title").textContent = S.title;
   $("#title").dataset.lines = JSON.stringify(S.titleLines || S.title.split(" "));
   document.dispatchEvent(new Event("title-ready"));
+  $("#intro-heading").textContent = S.introHeading || "";
   $("#intro").textContent = S.intro || "";
   $("#footer").innerHTML = S.footerHtml || "";
   $("#types-heading").textContent = CFG.typeCards.heading || "";

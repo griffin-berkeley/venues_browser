@@ -33,7 +33,8 @@
       "Bay Area",
       "Music",
       "Venues"
-    ]
+    ],
+    "introHeading": "you wanna go out?"
   },
   "typeCards": {
     "field": "type_combined",

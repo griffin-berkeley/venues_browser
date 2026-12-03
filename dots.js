@@ -110,7 +110,8 @@
     // "fog": 0 = sharp, 1 = fully out of focus. An uneven wave of scroll, plus slow breathing over time.
     // starts sharp at the top of the page; scrolling drives most of it, time adds a slow shimmer
     const ph = s / 150, wave = k => 0.5 + 0.5 * Math.sin(k - Math.PI / 2);
-    const fog = reduce ? 0 : Math.min(1, 0.88 * wave(ph + 0.9 * Math.sin(ph * 0.43)) ** 2 + 0.14 * wave(t * 0.0009) ** 2);
+    // power 1.4 (was 2) lets the blur build up sooner after you start scrolling; still sharp at the very top
+    const fog = reduce ? 0 : Math.min(1, 0.88 * wave(ph + 0.9 * Math.sin(ph * 0.43)) ** 1.4 + 0.14 * wave(t * 0.0009) ** 2);
     const blur = fog * 13, ghost = fog * 28, swell = 1 + fog * 0.5, breathe = 1 + (reduce ? 0 : 0.012 * Math.sin(t * 0.0013));
     const r = STEP * 0.44 * swell, path = new Path2D(), halo = new Path2D();
     for (const [x, y] of DOTS) {
@@ -138,7 +139,7 @@
   if (tc) new IntersectionObserver(([e]) => { titleOn = e.isIntersecting; }).observe(tc);
 
   // ---------- 3. headings focus in ----------
-  const heads = document.querySelectorAll(".band h2");
+  const heads = document.querySelectorAll(".band h2, .hero h2");
   if (!reduce) {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), { rootMargin: "-12% 0px -12% 0px" });
     heads.forEach(h => { h.classList.add("focus-in"); io.observe(h); });
