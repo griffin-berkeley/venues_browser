@@ -580,6 +580,10 @@
           0.06,
           0.38
         ]
+      ],
+      "highlight_cols": [
+        "Club",
+        "Other"
       ]
     }
   },
